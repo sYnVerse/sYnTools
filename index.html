@@ -30,6 +30,98 @@
         catch (e) {}
       })();
     </script>
+    <script>
+      (function () {
+        var COOLDOWN_KEY = 'syntools-recovery-ts';
+        var COOLDOWN_MS = 15000;
+        var FALLBACK_TIMEOUT_MS = 5000;
+        var reloading = false;
+        var hadController = Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
+
+        function canRecover() {
+          try {
+            var last = Number(sessionStorage.getItem(COOLDOWN_KEY) || 0);
+            return !last || (Date.now() - last) > COOLDOWN_MS;
+          }
+          catch (e) {
+            return false;
+          }
+        }
+
+        function markRecovery() {
+          try {
+            sessionStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+          }
+          catch (e) {}
+        }
+
+        function doReload() {
+          window.location.reload();
+        }
+
+        function recoverFromStaleBundle() {
+          if (reloading || window.__SYNTOOLS_BOOTED__ || navigator.onLine === false || !canRecover()) {
+            return;
+          }
+          reloading = true;
+          markRecovery();
+
+          var tasks = [];
+          try {
+            if ('caches' in window && typeof caches.delete === 'function') {
+              tasks.push(caches.delete('app-chunks').catch(function () {}));
+            }
+            if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistration === 'function') {
+              tasks.push(
+                navigator.serviceWorker.getRegistration().then(function (reg) {
+                  if (reg && typeof reg.update === 'function') {
+                    return reg.update();
+                  }
+                }).catch(function () {})
+              );
+            }
+          }
+          catch (e) {}
+
+          if (tasks.length > 0 && typeof Promise !== 'undefined' && typeof Promise.all === 'function') {
+            Promise.all(tasks).then(doReload, doReload);
+          }
+          else {
+            doReload();
+          }
+        }
+
+        if (hadController) {
+          window.__SYNTOOLS_SW_CONTROLLER_RELOAD__ = true;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (!reloading) {
+              reloading = true;
+              markRecovery();
+              doReload();
+            }
+          });
+        }
+
+        window.addEventListener('error', function (event) {
+          var target = event && event.target;
+          if (!target || target.tagName !== 'SCRIPT') {
+            return;
+          }
+          var src = (target.getAttribute && target.getAttribute('src')) || target.src || '';
+          if (src.indexOf('/assets/') !== -1) {
+            recoverFromStaleBundle();
+          }
+        }, true);
+
+        if (hadController) {
+          setTimeout(function () {
+            if (!window.__SYNTOOLS_BOOTED__ && navigator.onLine !== false) {
+              recoverFromStaleBundle();
+            }
+          }, FALLBACK_TIMEOUT_MS);
+        }
+      })();
+    </script>
     <link rel="icon" href="favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>sYnTools - Engineering. Security. Automation.</title>

@@ -130,14 +130,16 @@ export default defineConfig({
       workbox: {
         skipWaiting: true,
         clientsClaim: true,
-        // Precache only the app shell so the service worker doesn't download every
-        // tool chunk and WASM binary (~160 MB) on first visit; hashed assets are
-        // cached on demand as tools are opened. Set VITE_PWA_FULL_PRECACHE=true to
-        // restore full offline precaching of everything.
+        cleanupOutdatedCaches: true,
+        // Precache only static stylesheet shell assets so the service worker doesn't
+        // download every tool chunk and WASM binary (~160 MB) on first visit or serve
+        // stale index.html Cache-First after a deploy. HTML navigations use NetworkFirst
+        // below, and hashed assets are cached on demand as tools are opened. Set
+        // VITE_PWA_FULL_PRECACHE=true to restore full offline precaching of JS/WASM/CSS.
         globPatterns:
           process.env.VITE_PWA_FULL_PRECACHE === 'true' && !process.env.VITE_VERCEL_DEPLOY
-            ? ['**\/*.{js,wasm,css,html}']
-            : ['**\/*.{css,html}'],
+            ? ['**/*.{js,wasm,css}']
+            : ['**/*.css'],
         maximumFileSizeToCacheInBytes: 25 * 1024 ** 2,
         // Runtimes and data that only one tool needs and that are far too big to download up front, even for a full
         // precache: ffmpeg core (~31 MB), the ONNX runtime used by the transformers.js tools (~21 MB), tesseract
@@ -150,10 +152,40 @@ export default defineConfig({
           '**/tesseract-core-*',
           '**/*.traineddata*',
         ],
-        // Relative, like every other precache entry: workbox resolves them against the
-        // service worker's own URL, so the same sw.js works under any deployment path.
-        navigateFallback: 'index.html',
+        // Disabled so HTML navigations are not short-circuited Cache-First by precached
+        // index.html. They go through the NetworkFirst `app-pages` runtime cache below.
+        navigateFallback: null,
         runtimeCaching: [
+          {
+            urlPattern: ({ sameOrigin, request }) => sameOrigin && request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'app-pages',
+              networkTimeoutSeconds: 3,
+              cacheableResponse: { statuses: [200] },
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) => {
+                    if (!response || !response.ok) {
+                      return null;
+                    }
+                    const contentType = (response.headers.get('content-type') || '').toLowerCase();
+                    if (!contentType.includes('text/html')) {
+                      return null;
+                    }
+                    return response;
+                  },
+                  handlerDidError: async () => {
+                    const cache = await caches.open('app-pages');
+                    const cached =
+                      (await cache.match(new URL('./', self.registration.scope).href)) ||
+                      (await cache.match(new URL('index.html', self.registration.scope).href));
+                    return cached || Response.error();
+                  },
+                },
+              ],
+            },
+          },
           {
             urlPattern: ({ sameOrigin, request }) =>
               sameOrigin && (request.destination === 'script' || request.destination === 'worker'),
@@ -162,6 +194,20 @@ export default defineConfig({
               cacheName: 'app-chunks',
               expiration: { maxEntries: 2000, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [0, 200] },
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) => {
+                    if (!response || !response.ok) {
+                      return null;
+                    }
+                    const contentType = (response.headers.get('content-type') || '').toLowerCase();
+                    if (contentType.includes('text/html')) {
+                      return null;
+                    }
+                    return response;
+                  },
+                },
+              ],
             },
           },
           {
@@ -171,6 +217,20 @@ export default defineConfig({
               cacheName: 'app-wasm',
               expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [0, 200] },
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) => {
+                    if (!response || !response.ok) {
+                      return null;
+                    }
+                    const contentType = (response.headers.get('content-type') || '').toLowerCase();
+                    if (contentType.includes('text/html')) {
+                      return null;
+                    }
+                    return response;
+                  },
+                },
+              ],
             },
           },
         ],
