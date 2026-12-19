@@ -11,3 +11,9 @@ updates:
       production:
         patterns:
           - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    target-branch: "sYn-local-config"
