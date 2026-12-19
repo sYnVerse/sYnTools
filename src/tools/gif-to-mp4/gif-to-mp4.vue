@@ -4,9 +4,6 @@ import { ref } from 'vue';
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 
 import ffmpegClassWorkerUrl from '@ffmpeg/ffmpeg/worker?worker&url';
-// Shipped with the app (single-threaded ESM build). The worker above is a module worker, so it `import()`s the core.
-import ffmpegCoreUrl from '@ffmpeg/core?url';
-import ffmpegWasmUrl from '@ffmpeg/core/wasm?url';
 
 const { t } = useI18n();
 
@@ -21,11 +18,22 @@ const loading = ref(false);
 const error = ref('');
 const loop = ref(5);
 
+async function fetchBlobUrl(url: string, mimeType: string): Promise<string> {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
+  }
+  const buf = await res.arrayBuffer();
+  return URL.createObjectURL(new Blob([buf], { type: mimeType }));
+}
+
 async function loadFFmpeg() {
   if (!ffmpeg.loaded) {
+    const baseURL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
+
     await ffmpeg.load({
-      coreURL: ffmpegCoreUrl,
-      wasmURL: ffmpegWasmUrl,
+      coreURL: await fetchBlobUrl(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
+      wasmURL: await fetchBlobUrl(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
       classWorkerURL: ffmpegClassWorkerUrl,
     });
   }
