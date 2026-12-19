@@ -5,8 +5,6 @@ import { FFmpeg } from '@ffmpeg/ffmpeg';
 
 import ffmpegClassWorkerUrl from '@ffmpeg/ffmpeg/worker?worker&url';
 
-import { toBlobURL } from '@ffmpeg/util';
-
 const { t } = useI18n();
 
 const logs = ref<string[]>([]);
@@ -20,13 +18,22 @@ const loading = ref(false);
 const error = ref('');
 const loop = ref(5);
 
+async function fetchBlobUrl(url: string, mimeType: string): Promise<string> {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ${url}: ${res.status} ${res.statusText}`);
+  }
+  const buf = await res.arrayBuffer();
+  return URL.createObjectURL(new Blob([buf], { type: mimeType }));
+}
+
 async function loadFFmpeg() {
   if (!ffmpeg.loaded) {
     const baseURL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm';
 
     await ffmpeg.load({
-      coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
-      wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
+      coreURL: await fetchBlobUrl(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
+      wasmURL: await fetchBlobUrl(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
       classWorkerURL: ffmpegClassWorkerUrl,
     });
   }

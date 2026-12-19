@@ -23,6 +23,7 @@ patchedDependencies:
   node-forge@1.4.0: patches/node-forge@1.4.0.patch
   esm-potrace-wasm: patches/esm-potrace-wasm.patch
   run-pace: patches/run-pace.patch
+  curlconverter@4.12.0: patches/curlconverter@4.12.0.patch
 
 # pnpm 11 requires an explicit decision for every dependency build script.
 # true  = script is needed (native binaries / functional postinstall)
@@ -59,5 +60,13 @@ minimumReleaseAgeExclude:
   - underscore@1.13.8
   - ip-address@10.1.1
   - uuid@11.1.1
-  - '@iplookup/country-extra@1.0.20260711'
+  - '@iplookup/country-extra@1.0.20260711 || 1.0.20261218'
   - nanoid@6.0.0
+  - ethers@6.18.0
+  - htmlfy@1.1.1
+  - js-base64@3.9.11
+  - markdown-it@15.1.1
+  - cronstrue@3.71.0
+  - '@tabler/icons-vue@3.60.0'
+  - '@tabler/icons@3.60.0'
+  - countries-and-timezones@3.13.0
