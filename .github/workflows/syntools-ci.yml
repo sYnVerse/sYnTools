@@ -1,0 +1,159 @@
+name: sYnTools CI
+
+on:
+  push:
+    branches:
+      - sYn-local-config
+  pull_request:
+    branches:
+      - sYn-local-config
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: syntools-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-typecheck:
+    name: Lint & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '12.6.0'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '12.6.0'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run unit tests
+        run: TZ=UTC pnpm test:unit -- --run
+
+  build:
+    name: Build & Cloudflare Asset Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '12.6.0'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build production bundle
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: pnpm build
+
+      - name: Check dist assets stay within Cloudflare 25 MiB limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAX_BYTES=26214400
+          oversized=$(find dist -type f -size +"${MAX_BYTES}c" -printf '%s\t%p\n' | sort -nr)
+          if [ -n "$oversized" ]; then
+            echo "ERROR: The following files in dist/ exceed the Cloudflare Workers Static Assets 25 MiB (${MAX_BYTES} bytes) limit:" >&2
+            while IFS=$'\t' read -r size path; do
+              printf '  %s bytes  %s\n' "$size" "$path" >&2
+            done <<< "$oversized"
+            exit 1
+          fi
+          echo "OK: All files in dist/ are within the 25 MiB (${MAX_BYTES} bytes) limit."
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+
+  e2e-smoke:
+    name: E2E Core Smoke (Chromium)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '12.6.0'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run core E2E smoke tests
+        run: TZ=UTC pnpm exec playwright test src/syntools-core.e2e.spec.ts src/components/NavbarButtons.e2e.spec.ts --project=chromium
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
