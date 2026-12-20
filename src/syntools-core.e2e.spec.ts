@@ -18,6 +18,34 @@ test.describe('sYnTools core shell & navigation', () => {
     expect(pageErrors, `Unexpected page errors: ${pageErrors.map((e) => e.message).join('; ')}`).toEqual([]);
   });
 
+  test('sets __SYNTOOLS_BOOTED__ and dismisses the splash screen cleanly', async ({ page }) => {
+    const pageErrors: Error[] = [];
+    page.on('pageerror', (error) => {
+      pageErrors.push(error);
+    });
+
+    await page.goto('/');
+
+    await expect(page.locator('.hero-wrapper')).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const win = window as unknown as {
+            __SYNTOOLS_BOOTED__?: boolean;
+            __VPSS__?: { hidden?: boolean; getElement?: () => Element | null };
+          };
+          const splashEl = win.__VPSS__?.getElement?.() ?? null;
+          return {
+            booted: Boolean(win.__SYNTOOLS_BOOTED__),
+            splashHidden: win.__VPSS__ ? Boolean(win.__VPSS__.hidden) || !splashEl : true,
+          };
+        }),
+      )
+      .toEqual({ booted: true, splashHidden: true });
+
+    expect(pageErrors, `Unexpected page errors: ${pageErrors.map((e) => e.message).join('; ')}`).toEqual([]);
+  });
+
   test('supports sidebar category toggle, collapse/expand, and tool route navigation', async ({ page }) => {
     const pageErrors: Error[] = [];
     page.on('pageerror', (error) => {

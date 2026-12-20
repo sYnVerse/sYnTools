@@ -55,15 +55,20 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   // lazily imported chunk it reaches for has already been swept from the cache. A first
   // install claims the page too, and must not reload: only a *replacement* means the page
   // and its worker have diverged.
-  const hadController = Boolean(navigator.serviceWorker.controller);
-  let reloading = false;
+  // If index.html already wired the controllerchange listener for an existing
+  // controller, skip attaching a second one here to avoid double-reloading.
+  const win = window as unknown as { __SYNTOOLS_SW_CONTROLLER_RELOAD__?: boolean };
+  if (!win.__SYNTOOLS_SW_CONTROLLER_RELOAD__) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloading = false;
 
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hadController && !reloading) {
-      reloading = true;
-      window.location.reload();
-    }
-  });
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloading) {
+        reloading = true;
+        window.location.reload();
+      }
+    });
+  }
 
   const registerServiceWorker = () => {
     navigator.serviceWorker
@@ -97,6 +102,8 @@ app.use(store, 'pomodoro-store');
 app.use(Vue3Katex);
 
 app.mount('#app');
+
+(window as unknown as { __SYNTOOLS_BOOTED__?: boolean }).__SYNTOOLS_BOOTED__ = true;
 
 // Hide the inlined splash once the app shell and router are ready (PWA-safe).
 router.isReady().then(() => {
