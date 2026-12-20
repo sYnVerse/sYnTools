@@ -131,15 +131,16 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        // Precache only static stylesheet shell assets so the service worker doesn't
-        // download every tool chunk and WASM binary (~160 MB) on first visit or serve
-        // stale index.html Cache-First after a deploy. HTML navigations use NetworkFirst
-        // below, and hashed assets are cached on demand as tools are opened. Set
-        // VITE_PWA_FULL_PRECACHE=true to restore full offline precaching of JS/WASM/CSS.
+        // Leave default precaching empty so installing a new service worker does not trigger
+        // a ~135-request parallel burst for per-tool CSS files, download every tool chunk and
+        // WASM binary (~160 MB) on first visit, or serve stale index.html Cache-First after a
+        // deploy. HTML navigations use NetworkFirst below, and JS/CSS/WASM assets are cached on
+        // demand as tools are opened. Set VITE_PWA_FULL_PRECACHE=true to restore full offline
+        // precaching of JS/WASM/CSS.
         globPatterns:
           process.env.VITE_PWA_FULL_PRECACHE === 'true' && !process.env.VITE_VERCEL_DEPLOY
             ? ['**/*.{js,wasm,css}']
-            : ['**/*.css'],
+            : [],
         maximumFileSizeToCacheInBytes: 25 * 1024 ** 2,
         // Runtimes and data that only one tool needs and that are far too big to download up front, even for a full
         // precache: ffmpeg core (~31 MB), the ONNX runtime used by the transformers.js tools (~21 MB), tesseract
@@ -193,6 +194,29 @@ export default defineConfig({
             options: {
               cacheName: 'app-chunks',
               expiration: { maxEntries: 2000, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+              plugins: [
+                {
+                  cacheWillUpdate: async ({ response }) => {
+                    if (!response || !response.ok) {
+                      return null;
+                    }
+                    const contentType = (response.headers.get('content-type') || '').toLowerCase();
+                    if (contentType.includes('text/html')) {
+                      return null;
+                    }
+                    return response;
+                  },
+                },
+              ],
+            },
+          },
+          {
+            urlPattern: ({ sameOrigin, request }) => sameOrigin && request.destination === 'style',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'app-styles',
+              expiration: { maxEntries: 500, maxAgeSeconds: 60 * 60 * 24 * 30 },
               cacheableResponse: { statuses: [0, 200] },
               plugins: [
                 {

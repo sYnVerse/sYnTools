@@ -26,6 +26,9 @@ import { toolsSettings } from './tools-settings';
 
 import store from './tools/pomodoro-timer/app/store';
 
+const RECOVERY_COOLDOWN_KEY = 'syntools-recovery-ts';
+const RECOVERY_COOLDOWN_MS = 60000;
+
 window.addEventListener('vite:preloadError', (event: Event) => {
   console.error('Vite preload error, forcing page reload:', event);
   event.preventDefault(); // Prevent the original error from being thrown again
@@ -33,7 +36,20 @@ window.addEventListener('vite:preloadError', (event: Event) => {
   // navigation, and an immediate reload would race (and abort) that navigation.
   // If the page is really navigating away, its timers die with it and no reload
   // happens; on a genuine chunk-load failure the reload still runs.
-  setTimeout(() => window.location.reload(), 100);
+  // Guard with the same sessionStorage cooldown used in index.html so a 429 or
+  // transient network error cannot trigger a reload loop.
+  setTimeout(() => {
+    try {
+      const last = Number(sessionStorage.getItem(RECOVERY_COOLDOWN_KEY) || 0);
+      if (last && Date.now() - last <= RECOVERY_COOLDOWN_MS) {
+        return;
+      }
+      sessionStorage.setItem(RECOVERY_COOLDOWN_KEY, String(Date.now()));
+    } catch {
+      return;
+    }
+    window.location.reload();
+  }, 100);
 });
 
 installAbortSignalPolyfill();
