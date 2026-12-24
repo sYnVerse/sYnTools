@@ -1,5 +1,5 @@
 import { URL, fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import wasm from 'vite-plugin-wasm';
 import { splashScreen } from 'vite-plugin-splash-screen';
@@ -21,7 +21,6 @@ import IconsResolver from 'unplugin-icons/resolver';
 import VueI18n from '@intlify/unplugin-vue-i18n/vite';
 
 import fs from 'node:fs';
-import fg from 'fast-glob';
 import Sitemap from 'vite-plugin-sitemap';
 
 import { visualizer } from 'rollup-plugin-visualizer';
@@ -36,7 +35,6 @@ import { visualizer } from 'rollup-plugin-visualizer';
 // image leaves it at `/` and rewrites the tag per request from the BASE_URL environment
 // variable instead (see nginx.conf), which is why one image can serve any subpath.
 const baseUrl = normalizeBaseUrl(process.env.BASE_URL);
-const hostname = process.env.HOSTNAME;
 
 function normalizeBaseUrl(value: string | undefined): string {
   const trimmed = (value ?? '').replace(/^\/+|\/+$/g, '');
@@ -89,6 +87,42 @@ function baseHref(base: string): Plugin {
 // first use (see src/plugins/i18n.plugin.ts). VITE_AVAILABLE_LOCALES filters the locales
 // offered at runtime instead of trimming the build.
 const includeLocales = [resolve(__dirname, 'src/tools/*/locales/**'), resolve(__dirname, 'locales/**')];
+
+// Extract primary tool routes directly from src/tools/*/index.ts using Node fs/path so
+// vite.config.ts never imports src/tools/index.ts (which pulls in Vue/browser modules).
+function getToolRoutes(): string[] {
+  const routes = new Set<string>(['/', '/about']);
+  const toolsDir = resolve(__dirname, 'src/tools');
+  const excludedRoutes = new Set<string>(['/404']);
+
+  const entries = fs.readdirSync(toolsDir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of entries) {
+    if (!entry.isDirectory()) {
+      continue;
+    }
+
+    const indexPath = join(toolsDir, entry.name, 'index.ts');
+    if (!fs.existsSync(indexPath)) {
+      continue;
+    }
+
+    const content = fs.readFileSync(indexPath, 'utf-8');
+    const pathMatch = content.match(/\bpath:\s*['"`]([^'"`]+)['"`]/);
+    if (!pathMatch?.[1]) {
+      continue;
+    }
+
+    const rawPath = pathMatch[1].trim();
+    const normalizedPath = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
+    if (excludedRoutes.has(normalizedPath) || normalizedPath.includes('/:')) {
+      continue;
+    }
+
+    routes.add(normalizedPath);
+  }
+
+  return Array.from(routes);
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -322,29 +356,13 @@ export default defineConfig({
       minDurationMs: 400,
     }),
     visualizer(),
-    hostname
-      ? Sitemap({
-          hostname,
-          generateRobotsTxt: true,
-          robots: [{ userAgent: '*', allow: '/' }],
-          dynamicRoutes: (() => {
-            const paths = ['/', '/about'];
-            fg.sync('src/tools/*/index.ts').forEach((file) => {
-              const content = fs.readFileSync(file, 'utf-8');
-              const pathMatch = content.match(/path:\s*['"`]([^'"`]+)['"`]/);
-              if (pathMatch) {
-                paths.push(pathMatch[1]);
-              }
-              const redirectMatch = content.match(/redirectFrom:\s*\[([^\]]+)\]/);
-              if (redirectMatch?.[1]) {
-                const redirectPaths = redirectMatch[1].match(/['"`]([^'"`]+)['"`]/g);
-                redirectPaths?.forEach((p) => paths.push(p.replace(/['"`]/g, '')));
-              }
-            });
-            return paths;
-          })(),
-        })
-      : undefined,
+    Sitemap({
+      hostname: 'https://tools.christran.io',
+      dynamicRoutes: getToolRoutes(),
+      exclude: ['/404'],
+      generateRobotsTxt: true,
+      robots: [{ userAgent: '*', allow: '/' }],
+    }),
   ],
   // Relative, so a built asset is addressed from the chunk that imports it rather than
   // from a path fixed at build time. This is what makes the output portable across
