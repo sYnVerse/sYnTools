@@ -21,10 +21,10 @@ test.describe('sYnTools core shell & navigation', () => {
     await expect(footer).toBeVisible();
     const versionLink = footer.locator('a[href="https://github.com/sYnVerse/sYnTools/tree/sYn-local-config"]');
     await expect(versionLink).toHaveText(/^\s*v\d+\.\d+\.\d+\s*$/);
-    const shaLink = footer.locator('a[href^="https://github.com/sYnVerse/sYnTools/tree/"]').nth(1);
+    const shaLink = footer.locator('a[href^="https://github.com/sYnVerse/sYnTools/commit/"]');
     await expect(shaLink).toHaveText(/^\s*[0-9a-f]{7}\s*$/i);
     const shaText = (await shaLink.textContent())?.trim();
-    await expect(shaLink).toHaveAttribute('href', `https://github.com/sYnVerse/sYnTools/tree/${shaText}`);
+    await expect(shaLink).toHaveAttribute('href', `https://github.com/sYnVerse/sYnTools/commit/${shaText}`);
 
     expect(pageErrors, `Unexpected page errors: ${pageErrors.map((e) => e.message).join('; ')}`).toEqual([]);
   });
@@ -156,6 +156,31 @@ test.describe('sYnTools core shell & navigation', () => {
     await expect(description).toHaveCount(1);
     await expect(description).toHaveAttribute('content', /\S+/);
     await expect(page.getByRole('heading', { name: 'sYnTools', level: 1 })).toBeVisible();
+
+    expect(pageErrors, `Unexpected page errors: ${pageErrors.map((e) => e.message).join('; ')}`).toEqual([]);
+  });
+
+  test('keeps all sidebar categories collapsed on / even with stale localStorage state', async ({ page }) => {
+    const pageErrors: Error[] = [];
+    page.on('pageerror', (error) => {
+      pageErrors.push(error);
+    });
+
+    await page.addInitScript(() => {
+      localStorage.setItem('menu-tool-option:collapsed-categories', JSON.stringify({ Crypto: false }));
+    });
+
+    await page.goto('/');
+
+    const sider = page.locator('.n-layout-sider');
+    await expect(sider.locator('.category-container .category-button').first()).toBeVisible();
+    const menuContainers = sider.locator('.category-container .menu-container');
+    const count = await menuContainers.count();
+    expect(count).toBeGreaterThan(0);
+
+    for (let i = 0; i < count; i += 1) {
+      await expect(menuContainers.nth(i)).toHaveClass(/\bcollapsed\b/);
+    }
 
     expect(pageErrors, `Unexpected page errors: ${pageErrors.map((e) => e.message).join('; ')}`).toEqual([]);
   });
