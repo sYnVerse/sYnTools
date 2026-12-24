@@ -49,6 +49,21 @@ function resolveBuildCommitSha(): string {
   }
 }
 
+function resolveBuildVersion(): string {
+  try {
+    const commitDate = execFileSync('git', ['show', '-s', '--format=%cs', 'HEAD'], {
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(commitDate)) {
+      return commitDate.replace(/-/g, '.');
+    }
+  } catch {
+    // Fall back to the build date below when git metadata is unavailable.
+  }
+  return new Date().toISOString().slice(0, 10).replace(/-/g, '.');
+}
+
 // Where the app will be served from. The build itself is path-agnostic -- `base` below is
 // relative, so every asset URL is resolved against the file that references it -- and this
 // only seeds the `<base href>` in index.html, which is what the app and the browser read
@@ -418,7 +433,7 @@ export default defineConfig({
     },
   },
   define: {
-    'import.meta.env.PACKAGE_VERSION': JSON.stringify(process.env.npm_package_version),
+    'import.meta.env.PACKAGE_VERSION': JSON.stringify(resolveBuildVersion()),
     'import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA': JSON.stringify(resolveBuildCommitSha()),
   },
   test: {

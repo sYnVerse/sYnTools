@@ -76,7 +76,7 @@ const tools = computed<ToolCategory[]>(() => [
                 target="_blank"
                 rel="noopener"
                 type="primary"
-                :href="`https://github.com/sYnVerse/sYnTools/tree/${commitSha}`"
+                :href="`https://github.com/sYnVerse/sYnTools/commit/${commitSha}`"
               >
                 {{ commitSha }}
               </c-link>
