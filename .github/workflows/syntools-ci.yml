@@ -205,4 +205,9 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4 deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/wrangler-cli
+          (cd /tmp/wrangler-cli && npm install --no-save wrangler@4)
+          /tmp/wrangler-cli/node_modules/.bin/wrangler deploy
