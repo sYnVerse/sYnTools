@@ -1,11 +1,3 @@
-<script setup lang="ts">
-import { useHead } from '@vueuse/head';
-
-const { t } = useI18n();
-
-useHead({ title: t('404.page.text.page-not-found-it-tools') });
-</script>
-
 <template>
   <div mt-20 flex flex-col items-center>
     <span text-90px lh-1 op-50>

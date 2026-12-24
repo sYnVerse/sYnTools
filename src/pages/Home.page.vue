@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import IconDragDrop from '~icons/tabler/drag-drop';
 import IconHeart from '~icons/tabler/heart';
-import { useHead } from '@vueuse/head';
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import Draggable from 'vuedraggable';
 import ColoredCard from '../components/ColoredCard.vue';
@@ -13,44 +12,6 @@ import { config } from '@/config';
 const { t } = useI18n();
 
 const toolStore = useToolStore();
-const desc = t(
-  'home.page.text.collection-of-handy-online-tools-for-developers-with-great-ux-it-tools-is-a-free-and-open-source-collection-of-handy-online-tools-for-developers-and-people-working-in-it',
-);
-const title = t('home.page.text.it-tools-handy-online-tools-for-developers');
-
-useHead({
-  title,
-  meta: [
-    {
-      itemprop: 'name',
-      content: title,
-    } as never,
-    {
-      property: 'og:title',
-      content: title,
-    },
-    {
-      property: 'twitter:title',
-      content: title,
-    },
-    {
-      name: 'description',
-      content: desc,
-    },
-    {
-      itemprop: 'description',
-      content: desc,
-    } as never,
-    {
-      property: 'og:description',
-      content: desc,
-    },
-    {
-      property: 'twitter:description',
-      content: desc,
-    },
-  ],
-});
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
 const isOrderingFavorites = ref(false);

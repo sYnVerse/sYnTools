@@ -5,7 +5,7 @@
   backHome: Back home
   page:
     text:
-      page-not-found-it-tools: Page not found - sYnTools
+      page-not-found-it-tools: Page Not Found {'|'} sYnTools
 about:
   alltools-title: All {toolsCount} Tools
   tools:
@@ -13,8 +13,8 @@ about:
     desc: Description
     category: Category
   page:
-    document-title: About - sYnTools
-    meta-description: sYnTools is Chris Tran's self-hosted fork of it-tools at tools.christran.io.
+    document-title: About {'|'} sYnTools
+    meta-description: About sYnTools — Chris Tran's privacy-first, browser-based collection of developer, networking, and security utilities at tools.christran.io.
     eyebrow: tools.christran.io
     title: sYnTools
     tagline: Engineering. Security. Automation.
@@ -158,9 +158,7 @@ home:
   page:
     text:
       collection-of-handy-online-tools-for-developers-with-great-ux-it-tools-is-a-free-and-open-source-collection-of-handy-online-tools-for-developers-and-people-working-in-it:
-        Collection of handy online tools for developers, with great UX. IT Tools
-        is a free and open-source collection of handy online tools for
-        developers & people working in IT.
+        Privacy-first, browser-based collection of developer, networking, security, and IT utilities. Fast, free, and runs locally in your browser.
       it-tools-handy-online-tools-for-developers: sYnTools - Engineering. Security. Automation.
 tools:
   crop-image:
