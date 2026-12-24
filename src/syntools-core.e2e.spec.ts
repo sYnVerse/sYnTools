@@ -137,7 +137,13 @@ test.describe('sYnTools core shell & navigation', () => {
     // About route renders sYnTools About content
     await navbar.getByRole('link', { name: 'About', exact: true }).click();
     await expect(page).toHaveURL(/\/about$/);
-    await expect(page).toHaveTitle(/About - sYnTools/i);
+    await expect(page).toHaveTitle(/About \| sYnTools/i);
+    const canonical = page.locator('link[rel="canonical"]');
+    await expect(canonical).toHaveCount(1);
+    await expect(canonical).toHaveAttribute('href', 'https://tools.christran.io/about');
+    const description = page.locator('meta[name="description"]');
+    await expect(description).toHaveCount(1);
+    await expect(description).toHaveAttribute('content', /\S+/);
     await expect(page.getByRole('heading', { name: 'sYnTools', level: 1 })).toBeVisible();
 
     expect(pageErrors, `Unexpected page errors: ${pageErrors.map((e) => e.message).join('; ')}`).toEqual([]);

@@ -1,22 +1,10 @@
 <script setup lang="ts">
-import { useHead } from '@vueuse/head';
 import { useThemeVars } from 'naive-ui';
 import { useStyleStore } from '@/stores/style.store';
 
 const { t } = useI18n();
-const title = t('about.page.document-title');
 const themeVars = useThemeVars();
 const styleStore = useStyleStore();
-
-useHead({
-  title,
-  meta: [
-    {
-      name: 'description',
-      content: t('about.page.meta-description'),
-    },
-  ],
-});
 
 // Brand accent from christran.io; pick the shade that keeps AA contrast on the current theme bg.
 const accent = computed(() => (styleStore.isDarkTheme ? '#7B9EFF' : '#3D5FD9'));

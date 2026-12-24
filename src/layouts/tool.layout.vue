@@ -3,8 +3,6 @@ import DeviceDesktop from '~icons/tabler/device-desktop';
 import World from '~icons/tabler/world';
 
 import { useRoute } from 'vue-router';
-import { useHead } from '@vueuse/head';
-import type { HeadObject } from '@vueuse/head';
 
 // Async: keeps markdown-it (~50 KB gzip with its dependency tree) out of the
 // startup bundle; it loads with the first tool page instead.
@@ -16,45 +14,6 @@ import FavoriteButton from '@/components/FavoriteButton.vue';
 import type { Tool } from '@/tools/tools.types';
 
 const route = useRoute();
-
-const head = computed<HeadObject>(() => ({
-  title: `${route.meta.name} - sYnTools`,
-  meta: [
-    {
-      itemprop: 'name',
-      content: `${route.meta.name} - sYnTools`,
-    },
-    {
-      property: 'og:title',
-      content: `${route.meta.name} - sYnTools`,
-    },
-    {
-      property: 'twitter:title',
-      content: `${route.meta.name} - sYnTools`,
-    },
-    {
-      name: 'description',
-      content: route.meta?.description as string,
-    },
-    {
-      itemprop: 'description',
-      content: route.meta?.description as string,
-    },
-    {
-      property: 'og:description',
-      content: route.meta?.description as string,
-    },
-    {
-      property: 'twitter:description',
-      content: route.meta?.description as string,
-    },
-    {
-      name: 'keywords',
-      content: ((route.meta.keywords ?? []) as string[]).join(','),
-    },
-  ],
-}));
-useHead(head);
 const { t } = useI18n();
 
 const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));

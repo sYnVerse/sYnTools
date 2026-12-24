@@ -8,8 +8,10 @@ import { layouts } from './layouts';
 import { useStyleStore } from './stores/style.store';
 import { useAppTheme } from './ui/theme/themes';
 import { getITToolsSetting } from './composable/queryParams';
+import { useRouteHead } from './composable/useRouteHead';
 
 const route = useRoute();
+useRouteHead();
 const layout = computed(() => route?.meta?.layout ?? layouts.base);
 const styleStore = useStyleStore();
 
