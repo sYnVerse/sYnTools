@@ -356,13 +356,15 @@ export default defineConfig({
       minDurationMs: 400,
     }),
     visualizer(),
-    Sitemap({
-      hostname: 'https://tools.christran.io',
-      dynamicRoutes: getToolRoutes(),
-      exclude: ['/404'],
-      generateRobotsTxt: true,
-      robots: [{ userAgent: '*', allow: '/' }],
-    }),
+    !process.env.VITEST
+      ? Sitemap({
+          hostname: process.env.HOSTNAME || 'https://tools.christran.io',
+          dynamicRoutes: getToolRoutes(),
+          exclude: ['/404'],
+          generateRobotsTxt: true,
+          robots: [{ userAgent: '*', allow: '/' }],
+        })
+      : undefined,
   ],
   // Relative, so a built asset is addressed from the chunk that imports it rather than
   // from a path fixed at build time. This is what makes the output portable across
