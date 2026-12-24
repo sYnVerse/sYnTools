@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="theme-color" content="#f1f5f9" />
+    <meta name="theme-color" content="#0B1021" />
     <style>
       html { color-scheme: light; }
       html.dark { color-scheme: dark; }
@@ -138,6 +138,7 @@
 
     <meta name="msapplication-TileColor" content="#0B1021" />
 
+    <meta property="og:site_name" content="sYnTools" />
     <meta property="og:url" content="https://tools.christran.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="sYnTools - Engineering. Security. Automation." />
@@ -145,16 +146,49 @@
       property="og:description"
       content="Privacy-first, browser-based collection of developer, networking, security, and IT utilities. Fast, free, and runs locally in your browser."
     />
-    <meta property="og:image" content="https://tools.christran.io/logo.png" />
+    <meta property="og:image" content="https://tools.christran.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="sYnTools — Privacy-first browser utilities for networking, security, and IT"
+    />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="sYnTools - Engineering. Security. Automation." />
     <meta
       name="twitter:description"
       content="Privacy-first, browser-based collection of developer, networking, security, and IT utilities. Fast, free, and runs locally in your browser."
     />
-    <meta name="twitter:image" content="https://tools.christran.io/logo.png" />
-    <meta name="twitter:image:alt" content="sYnTools" />
+    <meta name="twitter:image" content="https://tools.christran.io/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="sYnTools — Privacy-first browser utilities for networking, security, and IT"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "sYnTools",
+        "url": "https://tools.christran.io",
+        "description": "Privacy-first, browser-based collection of developer, networking, security, and IT utilities. Fast, free, and runs locally in your browser.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "image": "https://tools.christran.io/og-image.png",
+        "author": {
+          "@type": "Person",
+          "name": "Chris Tran",
+          "url": "https://christran.io",
+          "sameAs": [
+            "https://christran.io",
+            "https://github.com/sYnVerse",
+            "https://linkedin.com/in/synchris"
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

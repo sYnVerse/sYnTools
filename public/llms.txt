@@ -1,0 +1,27 @@
+# sYnTools
+
+> Privacy-first, browser-based collection of developer, networking, security, and IT utilities built by Chris Tran (`sYnVerse`).
+
+**Live site:** https://tools.christran.io/
+**Source code:** https://github.com/sYnVerse/sYnTools
+**Portfolio:** https://christran.io
+
+## Architecture & Privacy
+
+sYnTools runs client-side in your browser using JavaScript and WebAssembly (WASM) modules. Inputs, keys, configs, and files are processed locally with zero server-side processing and zero tracking.
+
+## Tool Categories
+
+- **Networking & Subnetting** — IPv4/IPv6 calculators, CIDR/subnet visualizers, MAC/port lookups, and DNS/network helpers.
+- **Security & Cryptography** — Password and token generators, hashing, encryption/decryption (including WASM-backed tools), certificate/JWT inspection, and encoding utilities.
+- **Data & Converters** — JSON/YAML/TOML/XML formatters and converters, base/unit conversions, CSV/SQL helpers, and timestamp tools.
+- **Development & DevOps** — Regex testers, cron expression parsers, Docker/shell/git utilities, diff viewers, and ZFS/storage calculators.
+- **Text & Web** — Markdown/HTML helpers, URL/string encoders, slug/case formatters, QR/barcode generators, and color/media utilities.
+
+## Key Links
+
+- [Home](https://tools.christran.io/)
+- [About](https://tools.christran.io/about)
+- [Sitemap](https://tools.christran.io/sitemap.xml)
+- [Chris Tran](https://christran.io)
+- [GitHub Repository](https://github.com/sYnVerse/sYnTools)
