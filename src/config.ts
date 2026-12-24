@@ -48,6 +48,8 @@ export const config = figue({
     ...import.meta.env,
     // Because the string 'import.meta.env.PACKAGE_VERSION' is statically replaced during build time (see 'define' in vite.config.ts)
     PACKAGE_VERSION: import.meta.env.PACKAGE_VERSION,
+    // Because the string 'import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA' is statically replaced during build time (see 'define' in vite.config.ts)
+    VITE_VERCEL_GIT_COMMIT_SHA: import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA,
     BASE_URL: appBaseUrl,
   })
   .validate()

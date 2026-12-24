@@ -15,6 +15,17 @@ test.describe('sYnTools core shell & navigation', () => {
     await expect(page.locator('.hero-wrapper')).toContainText('sYnTools');
     await expect(page.locator('.it-tool-link').first()).toBeVisible();
     expect(await page.locator('.it-tool-link').count()).toBeGreaterThan(0);
+
+    // Sidebar footer displays CalVer version and 7-char commit SHA link
+    const footer = page.locator('.n-layout-sider .footer');
+    await expect(footer).toBeVisible();
+    const versionLink = footer.locator('a[href="https://github.com/sYnVerse/sYnTools/tree/sYn-local-config"]');
+    await expect(versionLink).toHaveText(/^\s*v\d+\.\d+\.\d+\s*$/);
+    const shaLink = footer.locator('a[href^="https://github.com/sYnVerse/sYnTools/tree/"]').nth(1);
+    await expect(shaLink).toHaveText(/^\s*[0-9a-f]{7}\s*$/i);
+    const shaText = (await shaLink.textContent())?.trim();
+    await expect(shaLink).toHaveAttribute('href', `https://github.com/sYnVerse/sYnTools/tree/${shaText}`);
+
     expect(pageErrors, `Unexpected page errors: ${pageErrors.map((e) => e.message).join('; ')}`).toEqual([]);
   });
 

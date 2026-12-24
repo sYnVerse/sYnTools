@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { URL, fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
@@ -24,6 +25,29 @@ import fs from 'node:fs';
 import Sitemap from 'vite-plugin-sitemap';
 
 import { visualizer } from 'rollup-plugin-visualizer';
+
+function resolveBuildCommitSha(): string {
+  const candidates = [
+    process.env.VITE_VERCEL_GIT_COMMIT_SHA,
+    process.env.WORKERS_CI_COMMIT_SHA,
+    process.env.CF_PAGES_COMMIT_SHA,
+    process.env.GITHUB_SHA,
+  ];
+  for (const candidate of candidates) {
+    const trimmed = candidate?.trim();
+    if (trimmed) {
+      return trimmed;
+    }
+  }
+  try {
+    return execFileSync('git', ['rev-parse', '--short=7', 'HEAD'], {
+      encoding: 'utf-8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  } catch {
+    return '';
+  }
+}
 
 // Where the app will be served from. The build itself is path-agnostic -- `base` below is
 // relative, so every asset URL is resolved against the file that references it -- and this
@@ -395,6 +419,7 @@ export default defineConfig({
   },
   define: {
     'import.meta.env.PACKAGE_VERSION': JSON.stringify(process.env.npm_package_version),
+    'import.meta.env.VITE_VERCEL_GIT_COMMIT_SHA': JSON.stringify(resolveBuildCommitSha()),
   },
   test: {
     exclude: [...configDefaults.exclude, '**/*.e2e.spec.ts'],
