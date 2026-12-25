@@ -48,12 +48,16 @@ describe('sentry-privacy', () => {
       user: { id: '123', email: 'a@b.com' },
       extra: { pastedJson: '{"secret":"value"}' },
       message: `Failed parsing ${sampleJwt}`,
+      exception: {
+        values: [{ type: 'Error', value: `Invalid token Bearer secret-tok ${sampleJwt}` }],
+      },
       request: {
         url: 'https://tools.christran.io/jwt?token=abc#hash',
         headers: { authorization: 'Bearer secret' },
         cookies: { sid: 'abc' },
         data: { input: 'secret' },
         query_string: 'token=abc',
+        env: { SECRET: 'value' },
         method: 'POST',
       },
       contexts: {
@@ -78,6 +82,7 @@ describe('sentry-privacy', () => {
     expect(event.user).toBeUndefined();
     expect(event.extra).toBeUndefined();
     expect(event.message).toBe('Failed parsing [Filtered JWT]');
+    expect(event.exception?.values?.[0]?.value).toBe('Invalid token Bearer [Filtered] [Filtered JWT]');
     expect(event.request).toEqual({
       url: 'https://tools.christran.io/jwt',
       method: 'POST',

@@ -96,6 +96,41 @@ export function scrubBreadcrumb(breadcrumb: SentryBreadcrumb): SentryBreadcrumb 
   return breadcrumb;
 }
 
+function scrubExceptionValues(exception: SentryEvent['exception']): void {
+  const values = exception?.values;
+  if (!values) {
+    return;
+  }
+  for (const item of values) {
+    if (typeof item.value === 'string') {
+      item.value = redactSecretValues(item.value);
+    }
+  }
+}
+
+function scrubRequest(request: NonNullable<SentryEvent['request']>): void {
+  delete request.headers;
+  delete request.cookies;
+  delete request.data;
+  delete request.query_string;
+  delete request.env;
+  if (typeof request.url === 'string') {
+    request.url = stripUrlQueryAndHash(request.url);
+  }
+}
+
+function scrubContexts(
+  contexts: NonNullable<SentryEvent['contexts']>,
+): NonNullable<SentryEvent['contexts']> {
+  const cleanedContexts: NonNullable<SentryEvent['contexts']> = {};
+  for (const [contextName, contextValue] of Object.entries(contexts)) {
+    if (contextValue && typeof contextValue === 'object') {
+      cleanedContexts[contextName] = scrubRecord(contextValue);
+    }
+  }
+  return cleanedContexts;
+}
+
 export function scrubEvent(event: SentryEvent): SentryEvent {
   delete event.user;
   delete event.extra;
@@ -104,33 +139,14 @@ export function scrubEvent(event: SentryEvent): SentryEvent {
     event.message = redactSecretValues(event.message);
   }
 
-  if (event.exception?.values) {
-    for (const exception of event.exception.values) {
-      if (typeof exception.value === 'string') {
-        exception.value = redactSecretValues(exception.value);
-      }
-    }
-  }
+  scrubExceptionValues(event.exception);
 
   if (event.request) {
-    delete event.request.headers;
-    delete event.request.cookies;
-    delete event.request.data;
-    delete event.request.query_string;
-    delete event.request.env;
-    if (typeof event.request.url === 'string') {
-      event.request.url = stripUrlQueryAndHash(event.request.url);
-    }
+    scrubRequest(event.request);
   }
 
   if (event.contexts && typeof event.contexts === 'object') {
-    const cleanedContexts: typeof event.contexts = {};
-    for (const [contextName, contextValue] of Object.entries(event.contexts)) {
-      if (contextValue && typeof contextValue === 'object') {
-        cleanedContexts[contextName] = scrubRecord(contextValue);
-      }
-    }
-    event.contexts = cleanedContexts;
+    event.contexts = scrubContexts(event.contexts);
   }
 
   if (Array.isArray(event.breadcrumbs)) {
