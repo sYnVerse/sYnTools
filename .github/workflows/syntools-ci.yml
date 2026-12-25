@@ -92,6 +92,10 @@ jobs:
       - name: Build production bundle
         env:
           NODE_OPTIONS: '--max-old-space-size=6144'
+          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+          SENTRY_AUTH_TOKEN: ${{ github.event_name != 'pull_request' && secrets.SENTRY_AUTH_TOKEN || '' }}
+          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT || 'syntools' }}
         run: pnpm build
 
       - name: Check dist assets stay within Cloudflare 25 MiB limit
