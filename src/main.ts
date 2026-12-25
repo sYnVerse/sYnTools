@@ -129,7 +129,7 @@ if (sentryDsn) {
       }),
     ],
     tracesSampleRate: import.meta.env.DEV ? 1.0 : 0.1,
-    replaysSessionSampleRate: 0.1,
+    replaysSessionSampleRate: 0,
     replaysOnErrorSampleRate: 1.0,
     // Privacy-first client-side tools: explicitly disable all Sentry v11
     // dataCollection categories (keep frameContextLines default 5) and scrub
