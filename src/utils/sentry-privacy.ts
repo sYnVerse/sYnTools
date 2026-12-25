@@ -32,15 +32,18 @@ const PEM_PRIVATE_KEY_PATTERN = /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?--
 const BEARER_TOKEN_PATTERN = /\bBearer\s+[A-Za-z0-9._~+/=-]+/gi;
 const JWT_PATTERN = /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{6,}\b/g;
 
+type RecordEntry = [key: string, value: unknown];
+
+interface ScrubFieldContext {
+  key: string;
+  depth: number;
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   if (typeof value !== 'object') {
     return false;
   }
   return value !== null;
-}
-
-function hasUrlQueryOrHash(raw: string): boolean {
-  return /[?#]/.test(raw);
 }
 
 function scrubOptionalUrl(value: string | undefined): string | undefined {
@@ -55,7 +58,7 @@ export function stripUrlQueryAndHash(raw: string): string {
   if (!raw) {
     return raw;
   }
-  if (!hasUrlQueryOrHash(raw)) {
+  if (!/[?#]/.test(raw)) {
     return raw;
   }
 
@@ -76,20 +79,19 @@ export function redactSecretValues(raw: string): string {
     .replace(JWT_PATTERN, '[Filtered JWT]');
 }
 
-function scrubStringByKey(value: string, key: string): string {
+function scrubStringEntry(entry: RecordEntry): string {
+  const [key, rawValue] = entry;
+  const value = rawValue as string;
   const scrubbedUrl = URL_DATA_KEY.test(key) ? stripUrlQueryAndHash(value) : value;
   return redactSecretValues(scrubbedUrl);
 }
 
-function scrubRecordEntry(
-  entry: [string, unknown],
-  depth: number,
-): [string, unknown] | null {
+function scrubRecordEntry(entry: RecordEntry, depth: number): RecordEntry | null {
   const [childKey, childValue] = entry;
   if (SENSITIVE_DATA_KEY.test(childKey)) {
     return null;
   }
-  return [childKey, scrubValue(childValue, childKey, depth)];
+  return [childKey, scrubValue(childValue, { key: childKey, depth })];
 }
 
 function scrubObjectValue(
@@ -98,26 +100,23 @@ function scrubObjectValue(
 ): Record<string, unknown> {
   const entries = Object.entries(record)
     .map((entry) => scrubRecordEntry(entry, depth))
-    .filter((entry): entry is [string, unknown] => entry !== null);
+    .filter((entry): entry is RecordEntry => entry !== null);
   return Object.fromEntries(entries);
 }
 
-function scrubArrayValue(items: unknown[], key: string, depth: number): unknown[] {
-  return items.map((item) => scrubValue(item, key, depth));
-}
-
-function scrubValue(value: unknown, key: string, depth: number): unknown {
+function scrubValue(value: unknown, context: ScrubFieldContext): unknown {
   if (typeof value === 'string') {
-    return scrubStringByKey(value, key);
+    return scrubStringEntry([context.key, value]);
   }
-  if (depth >= 4) {
+  if (context.depth >= 4) {
     return value;
   }
+  const nextContext: ScrubFieldContext = { key: context.key, depth: context.depth + 1 };
   if (Array.isArray(value)) {
-    return scrubArrayValue(value, key, depth + 1);
+    return value.map((item) => scrubValue(item, nextContext));
   }
   if (isRecord(value)) {
-    return scrubObjectValue(value, depth + 1);
+    return scrubObjectValue(value, nextContext.depth);
   }
   return value;
 }
@@ -152,9 +151,7 @@ function scrubRequest(request: SentryEvent['request']): void {
   request.url = scrubOptionalUrl(request.url);
 }
 
-function scrubContextEntry(
-  entry: [string, unknown],
-): [string, Record<string, unknown>] | null {
+function scrubContextEntry(entry: RecordEntry): [string, Record<string, unknown>] | null {
   const [contextName, contextValue] = entry;
   if (!isRecord(contextValue)) {
     return null;
@@ -186,19 +183,13 @@ export function scrubEvent(event: SentryEvent): SentryEvent {
   return event;
 }
 
-function scrubSpanAttributeValue(key: string, value: unknown): unknown {
-  if (typeof value !== 'string') {
-    return value;
-  }
-  return scrubStringByKey(value, key);
-}
-
-function scrubSpanEntry(entry: [string, unknown]): [string, unknown] | null {
+function scrubSpanEntry(entry: RecordEntry): RecordEntry | null {
   const [key, value] = entry;
   if (SENSITIVE_SPAN_ATTR_KEY.test(key)) {
     return null;
   }
-  return [key, scrubSpanAttributeValue(key, value)];
+  const cleaned = typeof value === 'string' ? scrubStringEntry(entry) : value;
+  return [key, cleaned];
 }
 
 function scrubSpanAttributes(
