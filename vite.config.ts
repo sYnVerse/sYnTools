@@ -25,6 +25,9 @@ import fs from 'node:fs';
 import Sitemap from 'vite-plugin-sitemap';
 
 import { visualizer } from 'rollup-plugin-visualizer';
+import { sentryVitePlugin } from '@sentry/vite-plugin';
+
+const hasSentryAuthToken = Boolean(process.env.SENTRY_AUTH_TOKEN);
 
 function resolveBuildCommitSha(): string {
   const candidates = [
@@ -395,6 +398,17 @@ export default defineConfig({
       minDurationMs: 400,
     }),
     visualizer(),
+    hasSentryAuthToken
+      ? sentryVitePlugin({
+          org: process.env.SENTRY_ORG,
+          project: process.env.SENTRY_PROJECT ?? 'syntools',
+          authToken: process.env.SENTRY_AUTH_TOKEN,
+          sourcemaps: {
+            delete: true,
+          },
+          telemetry: false,
+        })
+      : undefined,
     !process.env.VITEST
       ? Sitemap({
           hostname: process.env.HOSTNAME || 'https://tools.christran.io',
@@ -454,7 +468,9 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
-    // sourcemap: !process.env.VERCEL,
+    // Generate hidden source maps only when SENTRY_AUTH_TOKEN is present so the
+    // Sentry Vite plugin uploads and deletes them; never expose .map files.
+    sourcemap: hasSentryAuthToken ? 'hidden' : false,
     // minify: !process.env.VERCEL,
     reportCompressedSize: !process.env.VERCEL,
     // cssMinify: false,

@@ -2,6 +2,13 @@ import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import { createHead } from '@vueuse/head';
 import { LoadingPlugin } from 'vue-loading-overlay';
+import * as Sentry from '@sentry/vue';
+import {
+  RESTRICTIVE_DATA_COLLECTION,
+  scrubBreadcrumb,
+  scrubEvent,
+  scrubSpan,
+} from '@/utils/sentry-privacy';
 
 import { installAbortSignalPolyfill } from 'abort-signal-polyfill';
 
@@ -104,6 +111,36 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 }
 
 const app = createApp(App);
+
+const sentryDsn = import.meta.env.VITE_SENTRY_DSN;
+if (sentryDsn) {
+  Sentry.init({
+    app,
+    dsn: sentryDsn,
+    enabled: Boolean(sentryDsn),
+    environment: import.meta.env.MODE,
+    integrations: [
+      Sentry.browserTracingIntegration({ router }),
+      Sentry.replayIntegration({
+        maskAllText: true,
+        maskAllInputs: true,
+        blockAllMedia: true,
+        networkCaptureBodies: false,
+      }),
+    ],
+    tracesSampleRate: import.meta.env.DEV ? 1.0 : 0.1,
+    replaysSessionSampleRate: 0,
+    replaysOnErrorSampleRate: 1.0,
+    // Privacy-first client-side tools: explicitly disable all Sentry v11
+    // dataCollection categories (keep frameContextLines default 5) and scrub
+    // user info, request headers/cookies/bodies/query params, URL queries/hashes,
+    // and tool inputs/secrets.
+    dataCollection: RESTRICTIVE_DATA_COLLECTION,
+    beforeSend: (event) => scrubEvent(event),
+    beforeBreadcrumb: (breadcrumb) => scrubBreadcrumb(breadcrumb),
+    beforeSendSpan: (span) => scrubSpan(span),
+  });
+}
 
 app.config.globalProperties.$itToolsSettings = toolsSettings;
 
