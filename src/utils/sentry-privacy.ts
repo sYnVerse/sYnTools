@@ -32,8 +32,30 @@ const PEM_PRIVATE_KEY_PATTERN = /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?--
 const BEARER_TOKEN_PATTERN = /\bBearer\s+[A-Za-z0-9._~+/=-]+/gi;
 const JWT_PATTERN = /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{6,}\b/g;
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  if (typeof value !== 'object') {
+    return false;
+  }
+  return value !== null;
+}
+
+function hasUrlQueryOrHash(raw: string): boolean {
+  return /[?#]/.test(raw);
+}
+
+function scrubOptionalUrl(value: string | undefined): string | undefined {
+  return typeof value === 'string' ? stripUrlQueryAndHash(value) : value;
+}
+
+function scrubOptionalSecret(value: string | undefined): string | undefined {
+  return typeof value === 'string' ? redactSecretValues(value) : value;
+}
+
 export function stripUrlQueryAndHash(raw: string): string {
-  if (!raw || (!raw.includes('?') && !raw.includes('#'))) {
+  if (!raw) {
+    return raw;
+  }
+  if (!hasUrlQueryOrHash(raw)) {
     return raw;
   }
 
@@ -54,131 +76,144 @@ export function redactSecretValues(raw: string): string {
     .replace(JWT_PATTERN, '[Filtered JWT]');
 }
 
+function scrubStringByKey(value: string, key: string): string {
+  const scrubbedUrl = URL_DATA_KEY.test(key) ? stripUrlQueryAndHash(value) : value;
+  return redactSecretValues(scrubbedUrl);
+}
+
+function scrubRecordEntry(
+  entry: [string, unknown],
+  depth: number,
+): [string, unknown] | null {
+  const [childKey, childValue] = entry;
+  if (SENSITIVE_DATA_KEY.test(childKey)) {
+    return null;
+  }
+  return [childKey, scrubValue(childValue, childKey, depth)];
+}
+
+function scrubObjectValue(
+  record: Record<string, unknown>,
+  depth: number,
+): Record<string, unknown> {
+  const entries = Object.entries(record)
+    .map((entry) => scrubRecordEntry(entry, depth))
+    .filter((entry): entry is [string, unknown] => entry !== null);
+  return Object.fromEntries(entries);
+}
+
+function scrubArrayValue(items: unknown[], key: string, depth: number): unknown[] {
+  return items.map((item) => scrubValue(item, key, depth));
+}
+
 function scrubValue(value: unknown, key: string, depth: number): unknown {
   if (typeof value === 'string') {
-    const scrubbedUrl = URL_DATA_KEY.test(key) ? stripUrlQueryAndHash(value) : value;
-    return redactSecretValues(scrubbedUrl);
+    return scrubStringByKey(value, key);
   }
-  if (depth >= 4 || value === null || typeof value !== 'object') {
+  if (depth >= 4) {
     return value;
   }
   if (Array.isArray(value)) {
-    return value.map((item) => scrubValue(item, key, depth + 1));
+    return scrubArrayValue(value, key, depth + 1);
   }
-  const cleaned: Record<string, unknown> = {};
-  for (const [childKey, childValue] of Object.entries(value as Record<string, unknown>)) {
-    if (SENSITIVE_DATA_KEY.test(childKey)) {
-      continue;
-    }
-    cleaned[childKey] = scrubValue(childValue, childKey, depth + 1);
+  if (isRecord(value)) {
+    return scrubObjectValue(value, depth + 1);
   }
-  return cleaned;
+  return value;
 }
 
 function scrubRecord(record: Record<string, unknown>): Record<string, unknown> {
-  const cleaned: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(record)) {
-    if (SENSITIVE_DATA_KEY.test(key)) {
-      continue;
-    }
-    cleaned[key] = scrubValue(value, key, 0);
-  }
-  return cleaned;
+  return scrubObjectValue(record, 0);
 }
 
 export function scrubBreadcrumb(breadcrumb: SentryBreadcrumb): SentryBreadcrumb {
-  if (typeof breadcrumb.message === 'string') {
-    breadcrumb.message = redactSecretValues(breadcrumb.message);
-  }
-  if (breadcrumb.data && typeof breadcrumb.data === 'object') {
+  breadcrumb.message = scrubOptionalSecret(breadcrumb.message);
+  if (isRecord(breadcrumb.data)) {
     breadcrumb.data = scrubRecord(breadcrumb.data);
   }
   return breadcrumb;
 }
 
 function scrubExceptionValues(exception: SentryEvent['exception']): void {
-  const values = exception?.values;
-  if (!values) {
-    return;
-  }
-  for (const item of values) {
-    if (typeof item.value === 'string') {
-      item.value = redactSecretValues(item.value);
-    }
-  }
+  exception?.values?.forEach((item) => {
+    item.value = scrubOptionalSecret(item.value);
+  });
 }
 
-function scrubRequest(request: NonNullable<SentryEvent['request']>): void {
+function scrubRequest(request: SentryEvent['request']): void {
+  if (!request) {
+    return;
+  }
   delete request.headers;
   delete request.cookies;
   delete request.data;
   delete request.query_string;
   delete request.env;
-  if (typeof request.url === 'string') {
-    request.url = stripUrlQueryAndHash(request.url);
+  request.url = scrubOptionalUrl(request.url);
+}
+
+function scrubContextEntry(
+  entry: [string, unknown],
+): [string, Record<string, unknown>] | null {
+  const [contextName, contextValue] = entry;
+  if (!isRecord(contextValue)) {
+    return null;
   }
+  return [contextName, scrubRecord(contextValue)];
 }
 
 function scrubContexts(
   contexts: NonNullable<SentryEvent['contexts']>,
 ): NonNullable<SentryEvent['contexts']> {
-  const cleanedContexts: NonNullable<SentryEvent['contexts']> = {};
-  for (const [contextName, contextValue] of Object.entries(contexts)) {
-    if (contextValue && typeof contextValue === 'object') {
-      cleanedContexts[contextName] = scrubRecord(contextValue);
-    }
-  }
-  return cleanedContexts;
+  const entries = Object.entries(contexts)
+    .map(scrubContextEntry)
+    .filter((entry): entry is [string, Record<string, unknown>] => entry !== null);
+  return Object.fromEntries(entries);
 }
 
 export function scrubEvent(event: SentryEvent): SentryEvent {
   delete event.user;
   delete event.extra;
-
-  if (typeof event.message === 'string') {
-    event.message = redactSecretValues(event.message);
-  }
-
+  event.message = scrubOptionalSecret(event.message);
   scrubExceptionValues(event.exception);
+  scrubRequest(event.request);
 
-  if (event.request) {
-    scrubRequest(event.request);
-  }
-
-  if (event.contexts && typeof event.contexts === 'object') {
+  if (isRecord(event.contexts)) {
     event.contexts = scrubContexts(event.contexts);
   }
-
-  if (Array.isArray(event.breadcrumbs)) {
-    event.breadcrumbs = event.breadcrumbs.map((crumb) => scrubBreadcrumb(crumb));
-  }
+  event.breadcrumbs = event.breadcrumbs?.map(scrubBreadcrumb);
 
   return event;
 }
 
+function scrubSpanAttributeValue(key: string, value: unknown): unknown {
+  if (typeof value !== 'string') {
+    return value;
+  }
+  return scrubStringByKey(value, key);
+}
+
+function scrubSpanEntry(entry: [string, unknown]): [string, unknown] | null {
+  const [key, value] = entry;
+  if (SENSITIVE_SPAN_ATTR_KEY.test(key)) {
+    return null;
+  }
+  return [key, scrubSpanAttributeValue(key, value)];
+}
+
+function scrubSpanAttributes(
+  attributes: Record<string, unknown>,
+): Record<string, unknown> {
+  const entries = Object.entries(attributes)
+    .map(scrubSpanEntry)
+    .filter((entry): entry is [string, unknown] => entry !== null);
+  return Object.fromEntries(entries);
+}
+
 export function scrubSpan(span: SentrySpan): SentrySpan {
-  if (typeof span.name === 'string') {
-    span.name = stripUrlQueryAndHash(span.name);
+  span.name = scrubOptionalUrl(span.name) ?? span.name;
+  if (isRecord(span.attributes)) {
+    span.attributes = scrubSpanAttributes(span.attributes);
   }
-
-  if (span.attributes && typeof span.attributes === 'object') {
-    const cleaned: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(span.attributes)) {
-      if (SENSITIVE_SPAN_ATTR_KEY.test(key)) {
-        continue;
-      }
-      if (typeof value === 'string' && URL_DATA_KEY.test(key)) {
-        cleaned[key] = stripUrlQueryAndHash(value);
-        continue;
-      }
-      if (typeof value === 'string') {
-        cleaned[key] = redactSecretValues(value);
-        continue;
-      }
-      cleaned[key] = value;
-    }
-    span.attributes = cleaned;
-  }
-
   return span;
 }
