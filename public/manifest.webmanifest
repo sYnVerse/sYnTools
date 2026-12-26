@@ -1,0 +1,29 @@
+{
+  "name": "sYnTools",
+  "short_name": "sYnTools",
+  "description": "Engineering. Security. Automation. — Chris Tran's self-hosted IT tools at tools.christran.io.",
+  "display": "standalone",
+  "start_url": "./?utm_source=pwa&utm_medium=pwa",
+  "scope": "./",
+  "orientation": "any",
+  "theme_color": "#0B1021",
+  "background_color": "#0F172A",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

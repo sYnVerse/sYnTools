@@ -2,6 +2,16 @@ import { describe, expect, it } from 'vitest';
 // the repo aliases `node:fs` to an empty stub, so assets are inlined by vite instead of read from disk
 import indexHtml from '../index.html?raw';
 import llmsTxt from '../public/llms.txt?raw';
+import manifestRaw from '../public/manifest.webmanifest?raw';
+import faviconSvg from '../public/favicon.svg?raw';
+import pinnedTabSvg from '../public/safari-pinned-tab.svg?raw';
+import faviconIcoDataUrl from '../public/favicon.ico?url&inline';
+import favicon16DataUrl from '../public/favicon-16x16.png?url&inline';
+import favicon32DataUrl from '../public/favicon-32x32.png?url&inline';
+import appleTouchIconDataUrl from '../public/apple-touch-icon.png?url&inline';
+import icon192DataUrl from '../public/icon-192.png?url&inline';
+import icon512DataUrl from '../public/icon-512.png?url&inline';
+import icon512MaskableDataUrl from '../public/icon-512-maskable.png?url&inline';
 import ogImageDataUrl from '../public/og-image.png?url&inline';
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -10,6 +20,86 @@ const MAX_OG_IMAGE_BYTES = 100 * 1024;
 function decodeDataUrl(dataUrl: string): Uint8Array {
   const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
   return Uint8Array.from(Buffer.from(base64, 'base64'));
+}
+
+function paethPredictor(left: number, up: number, upLeft: number): number {
+  const p = left + up - upLeft;
+  const pa = Math.abs(p - left);
+  const pb = Math.abs(p - up);
+  const pc = Math.abs(p - upLeft);
+  if (pa <= pb && pa <= pc) {
+    return left;
+  }
+  return pb <= pc ? up : upLeft;
+}
+
+function unfilterByte(filter: number, val: number, left: number, up: number, upLeft: number): number {
+  if (filter === 1) {
+    return (val + left) & 0xff;
+  }
+  if (filter === 2) {
+    return (val + up) & 0xff;
+  }
+  if (filter === 3) {
+    return (val + ((left + up) >> 1)) & 0xff;
+  }
+  if (filter === 4) {
+    return (val + paethPredictor(left, up, upLeft)) & 0xff;
+  }
+  return val;
+}
+
+async function inflateDeflate(data: Uint8Array): Promise<Uint8Array> {
+  const copy = new Uint8Array(data.byteLength);
+  copy.set(data);
+  const stream = new Blob([copy]).stream().pipeThrough(new DecompressionStream('deflate'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+async function assertOpaqueFullBleedPng(dataUrl: string, expectedSize: number, label: string): Promise<void> {
+  const buf = Buffer.from(decodeDataUrl(dataUrl));
+  expect([...buf.subarray(0, 8)], `${label} PNG signature`).toEqual(PNG_SIGNATURE);
+  const width = buf.readUInt32BE(16);
+  const height = buf.readUInt32BE(20);
+  expect(width, `${label} width`).toBe(expectedSize);
+  expect(height, `${label} height`).toBe(expectedSize);
+  const idatChunks: Buffer[] = [];
+  let offset = 8;
+  while (offset < buf.length) {
+    const length = buf.readUInt32BE(offset);
+    const type = buf.subarray(offset + 4, offset + 8).toString('ascii');
+    if (type === 'IDAT') {
+      idatChunks.push(buf.subarray(offset + 8, offset + 8 + length));
+    }
+    if (type === 'IEND') {
+      break;
+    }
+    offset += 12 + length;
+  }
+  const raw = await inflateDeflate(Buffer.concat(idatChunks));
+  const stride = width * 4;
+  const rgba = Buffer.alloc(height * stride);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    const rowStart = y * (stride + 1) + 1;
+    for (let x = 0; x < stride; x++) {
+      const left = x >= 4 ? rgba[y * stride + x - 4] : 0;
+      const up = y > 0 ? rgba[(y - 1) * stride + x] : 0;
+      const upLeft = y > 0 && x >= 4 ? rgba[(y - 1) * stride + x - 4] : 0;
+      rgba[y * stride + x] = unfilterByte(filter, raw[rowStart + x], left, up, upLeft);
+    }
+  }
+  for (let i = 3; i < rgba.length; i += 4) {
+    expect(rgba[i], `${label} alpha byte ${i}`).toBe(255);
+  }
+}
+
+function assertPngDims(dataUrl: string, expectedSize: number, label: string): void {
+  const bytes = decodeDataUrl(dataUrl);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  expect([...bytes.subarray(0, 8)], `${label} PNG signature`).toEqual(PNG_SIGNATURE);
+  expect(view.getUint32(16), `${label} width`).toBe(expectedSize);
+  expect(view.getUint32(20), `${label} height`).toBe(expectedSize);
 }
 
 describe('SEO assets and metadata', () => {
@@ -41,7 +131,45 @@ describe('SEO assets and metadata', () => {
     expect(llmsTxt).toContain('Text & Web');
   });
 
-  it('configures Open Graph, Twitter, theme-color, and a single WebApplication JSON-LD block in index.html', () => {
+  it('ships the canonical 10-file sYnTools brand bundle with opaque full-bleed touch and maskable icons', async () => {
+    expect(faviconSvg).toContain('<svg');
+    expect(faviconSvg).not.toContain('<text');
+    expect(pinnedTabSvg).toContain('fill="#000000"');
+    expect(pinnedTabSvg).not.toContain('<text');
+    expect(decodeDataUrl(faviconIcoDataUrl).byteLength).toBeGreaterThan(0);
+
+    assertPngDims(favicon16DataUrl, 16, 'favicon-16x16.png');
+    assertPngDims(favicon32DataUrl, 32, 'favicon-32x32.png');
+    assertPngDims(icon192DataUrl, 192, 'icon-192.png');
+    assertPngDims(icon512DataUrl, 512, 'icon-512.png');
+    await assertOpaqueFullBleedPng(appleTouchIconDataUrl, 180, 'apple-touch-icon.png');
+    await assertOpaqueFullBleedPng(icon512MaskableDataUrl, 512, 'icon-512-maskable.png');
+
+    const manifest = JSON.parse(manifestRaw) as {
+      name: string;
+      short_name: string;
+      theme_color: string;
+      background_color: string;
+      display: string;
+      icons: Array<{ src: string; sizes: string; purpose?: string }>;
+    };
+    expect(manifest.name).toBe('sYnTools');
+    expect(manifest.short_name).toBe('sYnTools');
+    expect(manifest.theme_color).toBe('#0B1021');
+    expect(manifest.background_color).toBe('#0F172A');
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.icons.some(icon => icon.src === '/icon-192.png' && icon.sizes === '192x192')).toBe(true);
+    expect(manifest.icons.some(icon => icon.src === '/icon-512.png' && icon.sizes === '512x512' && !icon.purpose)).toBe(true);
+    expect(manifest.icons.some(icon => icon.src === '/icon-512-maskable.png' && icon.sizes === '512x512' && icon.purpose === 'maskable')).toBe(true);
+  });
+
+  it('configures canonical icon tags, Open Graph, Twitter, theme-color, and a single WebApplication JSON-LD block in index.html', () => {
+    expect(indexHtml).toContain('<link rel="icon" type="image/svg+xml" href="favicon.svg" />');
+    expect(indexHtml).toContain('<link rel="icon" href="favicon.ico" sizes="any" />');
+    expect(indexHtml).toContain('<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />');
+    expect(indexHtml).toContain('<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />');
+    expect(indexHtml).toContain('<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />');
+    expect(indexHtml).toContain('<link rel="mask-icon" href="safari-pinned-tab.svg" color="#EC4899" />');
     expect(indexHtml).toContain('<meta name="theme-color" content="#0B1021" />');
     expect(indexHtml).toContain('<meta property="og:site_name" content="sYnTools" />');
     expect(indexHtml).toContain('<meta property="og:image" content="https://tools.christran.io/og-image.png" />');

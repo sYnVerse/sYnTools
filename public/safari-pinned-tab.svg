@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-  <rect width="16" height="16" rx="3.5" fill="#000"/>
-  <text x="8" y="11.5" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="7" font-weight="700" fill="#fff">sY</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#000000"><path fill-rule="evenodd" d="M 358 176 L 314 220 C 306 228 294 228 286 220 L 266 200 C 258 192 258 180 266 172 L 310 128 C 282 118 250 124 228 146 C 208 166 202 196 210 222 L 114 318 C 98 334 98 360 114 376 C 130 392 156 392 172 376 L 268 280 C 294 288 324 282 344 262 C 366 240 372 206 358 176 Z M 143 331 A 16 16 0 1 1 143 363 A 16 16 0 1 1 143 331 Z"/><path d="M 282 308 L 342 356 L 282 404 L 266 384 L 302 356 L 266 328 Z"/><rect x="342" y="382" width="70" height="24" rx="12"/></svg>
