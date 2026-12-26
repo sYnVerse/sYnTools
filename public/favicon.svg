@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="sYnTools">
+  <defs>
+    <linearGradient id="syntools-grad" x1="112" y1="112" x2="404" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#0F172A"/>
+  <rect x="4" y="4" width="504" height="504" rx="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="8"/>
+  <!-- Sleek diagonal precision wrench with clean breathing room above >_ -->
+  <path d="M 358 176 L 314 220 C 306 228 294 228 286 220 L 266 200 C 258 192 258 180 266 172 L 310 128 C 282 118 250 124 228 146 C 208 166 202 196 210 222 L 114 318 C 98 334 98 360 114 376 C 130 392 156 392 172 376 L 268 280 C 294 288 324 282 344 262 C 366 240 372 206 358 176 Z" fill="url(#syntools-grad)"/>
+  <!-- Handle eyelet cutout -->
+  <circle cx="143" cy="347" r="14" fill="#0F172A"/>
+  <!-- Terminal prompt chevron >_ at bottom-right -->
+  <path d="M 284 322 L 328 356 L 284 390" fill="none" stroke="url(#syntools-grad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 346 392 L 404 392" fill="none" stroke="url(#syntools-grad)" stroke-width="20" stroke-linecap="round"/>
+</svg>

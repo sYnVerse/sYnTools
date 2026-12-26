@@ -45,7 +45,7 @@ const tools = computed<ToolCategory[]>(() => [
         <div class="hero-bg" aria-hidden="true" />
         <div class="text-wrapper">
           <div class="brand-row">
-            <img class="brand-mark" src="/syntools-mark.svg" width="36" height="36" alt="" />
+            <img class="brand-mark" src="/favicon.svg" width="36" height="36" alt="" />
             <div class="title">{{ $t('home.brand') }}</div>
           </div>
           <div class="divider" />
