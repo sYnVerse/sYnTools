@@ -22,7 +22,57 @@ function decodeDataUrl(dataUrl: string): Uint8Array {
   return Uint8Array.from(Buffer.from(base64, 'base64'));
 }
 
-function paethPredictor(left: number, up: number, upLeft: number): number {
+interface PngNeighbors {
+  left: number;
+  up: number;
+  upLeft: number;
+}
+
+interface ScanlineByteContext extends PngNeighbors {
+  filter: number;
+  val: number;
+}
+
+interface ScanlineRowContext {
+  filter: number;
+  raw: Uint8Array;
+  rowStart: number;
+  rgba: Uint8Array;
+  rowOffset: number;
+  stride: number;
+}
+
+function concatChunks(chunks: Uint8Array[], totalLength: number): Uint8Array {
+  const merged = new Uint8Array(totalLength);
+  let cursor = 0;
+  for (const chunk of chunks) {
+    merged.set(chunk, cursor);
+    cursor += chunk.byteLength;
+  }
+  return merged;
+}
+
+function extractIdatPayload(buf: Uint8Array): Uint8Array {
+  const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const chunks: Uint8Array[] = [];
+  let totalLength = 0;
+  let offset = 8;
+  while (offset + 8 <= buf.byteLength) {
+    const length = view.getUint32(offset);
+    const type = String.fromCharCode(buf[offset + 4], buf[offset + 5], buf[offset + 6], buf[offset + 7]);
+    if (type === 'IDAT') {
+      chunks.push(buf.subarray(offset + 8, offset + 8 + length));
+      totalLength += length;
+    }
+    if (type === 'IEND') {
+      break;
+    }
+    offset += 12 + length;
+  }
+  return concatChunks(chunks, totalLength);
+}
+
+function paethPredictor({ left, up, upLeft }: PngNeighbors): number {
   const p = left + up - upLeft;
   const pa = Math.abs(p - left);
   const pb = Math.abs(p - up);
@@ -33,20 +83,31 @@ function paethPredictor(left: number, up: number, upLeft: number): number {
   return pb <= pc ? up : upLeft;
 }
 
-function unfilterByte(filter: number, val: number, left: number, up: number, upLeft: number): number {
-  if (filter === 1) {
-    return (val + left) & 0xff;
+function unfilterScanlineByte(ctx: ScanlineByteContext): number {
+  if (ctx.filter === 1) {
+    return (ctx.val + ctx.left) & 0xff;
   }
-  if (filter === 2) {
-    return (val + up) & 0xff;
+  if (ctx.filter === 2) {
+    return (ctx.val + ctx.up) & 0xff;
   }
-  if (filter === 3) {
-    return (val + ((left + up) >> 1)) & 0xff;
+  if (ctx.filter === 3) {
+    return (ctx.val + ((ctx.left + ctx.up) >> 1)) & 0xff;
   }
-  if (filter === 4) {
-    return (val + paethPredictor(left, up, upLeft)) & 0xff;
+  if (ctx.filter === 4) {
+    return (ctx.val + paethPredictor(ctx)) & 0xff;
   }
-  return val;
+  return ctx.val;
+}
+
+function unfilterRow(ctx: ScanlineRowContext): void {
+  const { filter, raw, rowStart, rgba, rowOffset, stride } = ctx;
+  const hasPrevRow = rowOffset > 0;
+  for (let x = 0; x < stride; x++) {
+    const left = x >= 4 ? rgba[rowOffset + x - 4] : 0;
+    const up = hasPrevRow ? rgba[rowOffset - stride + x] : 0;
+    const upLeft = hasPrevRow && x >= 4 ? rgba[rowOffset - stride + x - 4] : 0;
+    rgba[rowOffset + x] = unfilterScanlineByte({ filter, val: raw[rowStart + x], left, up, upLeft });
+  }
 }
 
 async function inflateDeflate(data: Uint8Array): Promise<Uint8Array> {
@@ -56,39 +117,26 @@ async function inflateDeflate(data: Uint8Array): Promise<Uint8Array> {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
+async function decodePngRgba(buf: Uint8Array): Promise<{ width: number; height: number; rgba: Uint8Array }> {
+  const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const width = view.getUint32(16);
+  const height = view.getUint32(20);
+  const raw = await inflateDeflate(extractIdatPayload(buf));
+  const stride = width * 4;
+  const rgba = new Uint8Array(height * stride);
+  for (let y = 0; y < height; y++) {
+    const rowStart = y * (stride + 1) + 1;
+    unfilterRow({ filter: raw[rowStart - 1], raw, rowStart, rgba, rowOffset: y * stride, stride });
+  }
+  return { width, height, rgba };
+}
+
 async function assertOpaqueFullBleedPng(dataUrl: string, expectedSize: number, label: string): Promise<void> {
-  const buf = Buffer.from(decodeDataUrl(dataUrl));
+  const buf = decodeDataUrl(dataUrl);
   expect([...buf.subarray(0, 8)], `${label} PNG signature`).toEqual(PNG_SIGNATURE);
-  const width = buf.readUInt32BE(16);
-  const height = buf.readUInt32BE(20);
+  const { width, height, rgba } = await decodePngRgba(buf);
   expect(width, `${label} width`).toBe(expectedSize);
   expect(height, `${label} height`).toBe(expectedSize);
-  const idatChunks: Buffer[] = [];
-  let offset = 8;
-  while (offset < buf.length) {
-    const length = buf.readUInt32BE(offset);
-    const type = buf.subarray(offset + 4, offset + 8).toString('ascii');
-    if (type === 'IDAT') {
-      idatChunks.push(buf.subarray(offset + 8, offset + 8 + length));
-    }
-    if (type === 'IEND') {
-      break;
-    }
-    offset += 12 + length;
-  }
-  const raw = await inflateDeflate(Buffer.concat(idatChunks));
-  const stride = width * 4;
-  const rgba = Buffer.alloc(height * stride);
-  for (let y = 0; y < height; y++) {
-    const filter = raw[y * (stride + 1)];
-    const rowStart = y * (stride + 1) + 1;
-    for (let x = 0; x < stride; x++) {
-      const left = x >= 4 ? rgba[y * stride + x - 4] : 0;
-      const up = y > 0 ? rgba[(y - 1) * stride + x] : 0;
-      const upLeft = y > 0 && x >= 4 ? rgba[(y - 1) * stride + x - 4] : 0;
-      rgba[y * stride + x] = unfilterByte(filter, raw[rowStart + x], left, up, upLeft);
-    }
-  }
   for (let i = 3; i < rgba.length; i += 4) {
     expect(rgba[i], `${label} alpha byte ${i}`).toBe(255);
   }
