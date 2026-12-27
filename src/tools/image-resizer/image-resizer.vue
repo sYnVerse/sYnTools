@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
 import { computed, ref, watch } from 'vue';
+import { useThemeVars } from 'naive-ui';
 import { IconLock, IconLockOpen2, IconReload } from '@tabler/icons-vue';
 
 const { t } = useI18n();
+const themeVars = useThemeVars();
 
 // State variables
 const imageFile = ref<File | null>(null);
@@ -649,7 +651,7 @@ function downloadImage(format: string) {
 .current-ratio-display {
   font-weight: 600;
   font-size: 16px;
-  color: #1ea54c;
+  color: v-bind('themeVars.primaryColor');
   text-align: center;
 }
 

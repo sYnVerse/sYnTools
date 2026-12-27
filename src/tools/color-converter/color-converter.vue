@@ -90,7 +90,7 @@ const brightness = ref(0);
 const grayscale = ref(false);
 const invert = ref(false);
 
-let lastColor = colord('#1ea54c');
+let lastColor = colord('#f43f5e');
 watch([saturation, brightness, grayscale, invert], () => updateColorValue(lastColor));
 
 updateColorValue(lastColor);

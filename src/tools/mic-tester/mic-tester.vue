@@ -39,7 +39,7 @@ const { startMicReplay, stopMicReplay, loudnessLevel, isPlaying } = useMicrophon
 }
 #loudnessBar {
   height: 100%;
-  background: linear-gradient(48deg, rgba(37, 99, 108, 1) 0%, rgba(59, 149, 111, 1) 60%, rgba(20, 160, 88, 1) 100%);
+  background: linear-gradient(48deg, #9f1239 0%, #be123c 55%, #e11d48 100%);
 }
 .control-buttons {
   display: flex;

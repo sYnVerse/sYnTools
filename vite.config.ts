@@ -381,13 +381,13 @@ export default defineConfig({
     Unocss(),
     nodePolyfills(),
     wasm(),
-    // Brand splash for tools.christran.io (christran.io --accent / --background).
+    // Brand splash for tools.christran.io (aligned with public/favicon.svg).
     // Colors can be overridden at runtime via --vpss-bg-splash / --vpss-bg-loader
     // (set early in index.html from the user's color scheme).
     splashScreen({
       logoSrc: 'syntools-splash.svg',
       splashBg: '#0B1021',
-      loaderBg: '#7B9EFF',
+      loaderBg: '#F43F5E',
       loaderType: 'line',
       // Short floor so fast loads don't flash; keep low for perceived performance.
       minDurationMs: 400,

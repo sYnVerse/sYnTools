@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { useThemeVars } from 'naive-ui';
-import { useStyleStore } from '@/stores/style.store';
 
 const { t } = useI18n();
 const themeVars = useThemeVars();
-const styleStore = useStyleStore();
 
-// Brand accent from christran.io; pick the shade that keeps AA contrast on the current theme bg.
-const accent = computed(() => (styleStore.isDarkTheme ? '#7B9EFF' : '#3D5FD9'));
-const accentHover = computed(() => (styleStore.isDarkTheme ? '#A8C0FF' : '#2F4CC4'));
+// Follow the active Naive UI theme's AA-accessible brand red/rose tokens.
+const accent = computed(() => themeVars.value.primaryColor);
+const accentHover = computed(() => themeVars.value.primaryColorHover);
 
 const links = computed(() => [
   { href: 'https://tools.christran.io', label: t('about.page.link-tools') },
