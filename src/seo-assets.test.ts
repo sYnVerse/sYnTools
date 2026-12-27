@@ -4,6 +4,7 @@ import indexHtml from '../index.html?raw';
 import llmsTxt from '../public/llms.txt?raw';
 import manifestRaw from '../public/manifest.webmanifest?raw';
 import faviconSvg from '../public/favicon.svg?raw';
+import splashSvg from '../public/syntools-splash.svg?raw';
 import pinnedTabSvg from '../public/safari-pinned-tab.svg?raw';
 import faviconIcoDataUrl from '../public/favicon.ico?url&inline';
 import favicon16DataUrl from '../public/favicon-16x16.png?url&inline';
@@ -219,6 +220,10 @@ describe('SEO assets and metadata', () => {
     expect(indexHtml).toContain('<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />');
     expect(indexHtml).toContain('<link rel="mask-icon" href="safari-pinned-tab.svg" color="#EC4899" />');
     expect(indexHtml).toContain('<meta name="theme-color" content="#0B1021" />');
+    expect(indexHtml).not.toMatch(/#7b9eff|#4b6edf/i);
+    expect(splashSvg).toContain('#EC4899');
+    expect(splashSvg).toContain('#F43F5E');
+    expect(splashSvg).not.toMatch(/#7b9eff|#4b6edf/i);
     expect(indexHtml).toContain('<meta property="og:site_name" content="sYnTools" />');
     expect(indexHtml).toContain('<meta property="og:image" content="https://tools.christran.io/og-image.png" />');
     expect(indexHtml).toContain('<meta property="og:image:width" content="1200" />');

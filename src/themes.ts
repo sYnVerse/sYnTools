@@ -2,6 +2,10 @@ import type { GlobalThemeOverrides } from 'naive-ui';
 
 export const lightThemeOverrides: GlobalThemeOverrides = {
   common: {
+    primaryColor: '#be123cFF',
+    primaryColorHover: '#e11d48FF',
+    primaryColorPressed: '#9f1239FF',
+    primaryColorSuppl: '#e11d48FF',
     // Keep <body> the same color as the Layout background: Safari 26+ ignores
     // theme-color and derives its browser chrome tint from the body background.
     bodyColor: '#f1f5f9',
@@ -22,10 +26,10 @@ export const lightThemeOverrides: GlobalThemeOverrides = {
 
 export const darkThemeOverrides: GlobalThemeOverrides = {
   common: {
-    primaryColor: '#1ea54cFF',
-    primaryColorHover: '#36AD6AFF',
-    primaryColorPressed: '#0C7A43FF',
-    primaryColorSuppl: '#36AD6AFF',
+    primaryColor: '#fb7185FF',
+    primaryColorHover: '#fda4afFF',
+    primaryColorPressed: '#e11d48FF',
+    primaryColorSuppl: '#f43f5eFF',
     // Match the Layout background (see lightThemeOverrides.common.bodyColor)
     bodyColor: '#1c1c1c',
   },

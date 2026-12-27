@@ -173,7 +173,7 @@ const tools = computed<ToolCategory[]>(() => [
 
 .hero-wrapper {
   --syn-hero-bg: #0b1021;
-  --syn-hero-accent: #7b9eff;
+  --syn-hero-accent: #f43f5e;
   --syn-hero-text: #f4f7ff;
 
   position: sticky;
@@ -190,7 +190,7 @@ const tools = computed<ToolCategory[]>(() => [
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(160deg, #0b1021 0%, #121a33 55%, #1a2748 100%);
+      linear-gradient(160deg, #0b1021 0%, #111827 58%, #201220 100%);
   }
 
   .hero-bg::after {
@@ -200,7 +200,7 @@ const tools = computed<ToolCategory[]>(() => [
     right: 0;
     bottom: 0;
     height: 36%;
-    background: linear-gradient(180deg, transparent, rgba(123, 158, 255, 0.16));
+    background: linear-gradient(180deg, transparent, rgba(244, 63, 94, 0.16));
   }
 
   .text-wrapper {
@@ -239,7 +239,7 @@ const tools = computed<ToolCategory[]>(() => [
     width: 50px;
     height: 2px;
     border-radius: 4px;
-    background-color: var(--syn-hero-accent);
+    background: linear-gradient(90deg, #ec4899, #f43f5e);
     margin: 8px auto 6px;
   }
 
@@ -250,17 +250,18 @@ const tools = computed<ToolCategory[]>(() => [
     color: var(--syn-hero-text);
   }
 
-  // Light theme: softer navy panel so the accent still reads as brand-first.
+  // Light theme: soft rose panel so the crimson wordmark keeps AA contrast.
   :root:not(.dark) & {
-    --syn-hero-bg: #e8eefc;
-    --syn-hero-text: #0b1021;
+    --syn-hero-bg: #fff1f2;
+    --syn-hero-accent: #be123c;
+    --syn-hero-text: #0f172a;
 
     .hero-bg {
-      background: linear-gradient(160deg, #e8eefc 0%, #d7e2fb 55%, #c5d4f7 100%);
+      background: linear-gradient(160deg, #fff1f2 0%, #ffe4e6 100%);
     }
 
     .hero-bg::after {
-      background: linear-gradient(180deg, transparent, rgba(123, 158, 255, 0.22));
+      background: linear-gradient(180deg, transparent, rgba(244, 63, 94, 0.14));
     }
   }
 
@@ -280,7 +281,7 @@ const tools = computed<ToolCategory[]>(() => [
     }
 
     .title {
-      color: #7b9eff;
+      color: var(--syn-hero-accent);
     }
 
     .subtitle {

@@ -229,7 +229,7 @@ const themeVars = useThemeVars();
   &.category-active {
     background-color: color-mix(in srgb, v-bind('themeVars.primaryColor') 40%, transparent);
     opacity: 1;
-    color: white;
+    color: v-bind('themeVars.textColor1');
 
     @media (hover: hover) {
       &:hover {

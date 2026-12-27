@@ -1,7 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="234" height="72" viewBox="0 0 234 72" role="img" aria-label="sYnTools">
   <title>sYnTools</title>
-  <!-- Splash wordmark: christran.io accent #7B9EFF; system fonts so it paints without webfonts. -->
-  <rect x="10" y="16" width="40" height="40" rx="10" fill="#7B9EFF"/>
-  <text x="30" y="44" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0B1021">sY</text>
-  <text x="62" y="48" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#7B9EFF">sYnTools</text>
+  <defs>
+    <linearGradient id="syntools-splash-grad" x1="112" y1="112" x2="404" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <!-- Splash wordmark matching public/favicon.svg (#EC4899 -> #F43F5E on #0F172A); system fonts paint without webfonts. -->
+  <g transform="translate(8, 14) scale(0.0859375)">
+    <rect x="0" y="0" width="512" height="512" rx="112" fill="#0F172A"/>
+    <rect x="4" y="4" width="504" height="504" rx="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="8"/>
+    <path d="M 358 176 L 314 220 C 306 228 294 228 286 220 L 266 200 C 258 192 258 180 266 172 L 310 128 C 282 118 250 124 228 146 C 208 166 202 196 210 222 L 114 318 C 98 334 98 360 114 376 C 130 392 156 392 172 376 L 268 280 C 294 288 324 282 344 262 C 366 240 372 206 358 176 Z" fill="url(#syntools-splash-grad)"/>
+    <circle cx="143" cy="347" r="14" fill="#0F172A"/>
+    <path d="M 284 322 L 328 356 L 284 390" fill="none" stroke="url(#syntools-splash-grad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 346 392 L 404 392" fill="none" stroke="url(#syntools-splash-grad)" stroke-width="20" stroke-linecap="round"/>
+  </g>
+  <text x="64" y="48" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="0.4" fill="#F43F5E">sYnTools</text>
 </svg>

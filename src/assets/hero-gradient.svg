@@ -2,11 +2,11 @@
   <defs>
     <linearGradient id="syn-hero-gradient" x1="0" y1="0" x2="300" y2="275" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#0B1021"/>
-      <stop offset="0.55" stop-color="#121A33"/>
-      <stop offset="1" stop-color="#1A2748"/>
+      <stop offset="0.58" stop-color="#111827"/>
+      <stop offset="1" stop-color="#201220"/>
     </linearGradient>
   </defs>
   <rect width="300" height="275" fill="url(#syn-hero-gradient)"/>
-  <path fill="#7B9EFF" opacity="0.18" d="M0,200v25s40,40,110,40S300,230,300,230V200Z"/>
-  <path fill="#7B9EFF" opacity="0.12" d="M0,220v30s60,25,150,20S300,245,300,245V220Z"/>
+  <path fill="#F43F5E" opacity="0.18" d="M0,200v25s40,40,110,40S300,230,300,230V200Z"/>
+  <path fill="#EC4899" opacity="0.12" d="M0,220v30s60,25,150,20S300,245,300,245V220Z"/>
 </svg>

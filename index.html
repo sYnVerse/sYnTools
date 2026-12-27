@@ -15,16 +15,16 @@
           var mode = localStorage.getItem('vueuse-color-scheme') || 'auto';
           var dark = mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
           var root = document.documentElement;
-          // Splash colors from christran.io brand tokens (set before splash paints).
+          // Splash colors aligned with the sYnTools brand logo (set before splash paints).
           if (dark) {
             root.classList.add('dark');
             root.style.setProperty('--vpss-bg-splash', '#0B1021');
-            root.style.setProperty('--vpss-bg-loader', '#7B9EFF');
+            root.style.setProperty('--vpss-bg-loader', '#F43F5E');
             document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0B1021');
           } else {
             root.style.setProperty('--vpss-bg-splash', '#f1f5f9');
-            root.style.setProperty('--vpss-bg-loader', '#4B6EDF');
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#7B9EFF');
+            root.style.setProperty('--vpss-bg-loader', '#BE123C');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f1f5f9');
           }
         }
         catch (e) {}
