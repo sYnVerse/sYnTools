@@ -340,6 +340,7 @@ export default defineConfig({
       // from the app root -- so the manifest, like the rest of the build, does not need to
       // know where that root is.
       manifest: {
+        id: '/',
         name: 'sYnTools',
         short_name: 'sYnTools',
         description: 'Engineering. Security. Automation. — Chris Tran\'s self-hosted IT tools at tools.christran.io.',
@@ -365,6 +366,22 @@ export default defineConfig({
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
+          },
+        ],
+        screenshots: [
+          {
+            src: './screenshots/desktop-wide.png',
+            sizes: '1280x720',
+            type: 'image/png',
+            form_factor: 'wide',
+            label: 'sYnTools desktop dashboard',
+          },
+          {
+            src: './screenshots/mobile-narrow.png',
+            sizes: '390x844',
+            type: 'image/png',
+            form_factor: 'narrow',
+            label: 'sYnTools mobile dashboard',
           },
         ],
       },

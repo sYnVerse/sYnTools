@@ -1,5 +1,28 @@
 import { expect, test } from '@playwright/test';
 
+const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+interface WebManifest {
+  id?: string;
+  name?: string;
+  short_name?: string;
+  start_url?: string;
+  scope?: string;
+  display?: string;
+  icons?: Array<{ src: string; sizes: string; type?: string; purpose?: string }>;
+  screenshots?: Array<{ src: string; sizes: string; type?: string; form_factor?: string; label?: string }>;
+}
+
+function readPngDimensions(bytes: Buffer): { width: number; height: number } {
+  expect(bytes.byteLength).toBeGreaterThanOrEqual(24);
+  expect([...bytes.subarray(0, 8)]).toEqual(PNG_SIGNATURE);
+  expect(bytes.subarray(12, 16).toString('ascii')).toBe('IHDR');
+  return {
+    width: bytes.readUInt32BE(16),
+    height: bytes.readUInt32BE(20),
+  };
+}
+
 test.describe('sYnTools core shell & navigation', () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
@@ -182,6 +205,76 @@ test.describe('sYnTools core shell & navigation', () => {
       await expect(menuContainers.nth(i)).toHaveClass(/\bcollapsed\b/);
     }
 
+    expect(pageErrors, `Unexpected page errors: ${pageErrors.map((e) => e.message).join('; ')}`).toEqual([]);
+  });
+
+  test('serves valid built manifest.webmanifest with id, scope, icons, wide/narrow screenshots, and active SW', async ({
+    page,
+    request,
+  }) => {
+    const pageErrors: Error[] = [];
+    page.on('pageerror', (error) => {
+      pageErrors.push(error);
+    });
+
+    const manifestResponse = await request.get('/manifest.webmanifest');
+    expect(manifestResponse.status()).toBe(200);
+    const manifest = (await manifestResponse.json()) as WebManifest;
+
+    expect(manifest.id).toBe('/');
+    expect(manifest.name).toBe('sYnTools');
+    expect(manifest.short_name).toBe('sYnTools');
+    expect(manifest.scope).toBe('./');
+    expect(manifest.start_url).toBe('./?utm_source=pwa&utm_medium=pwa');
+    expect(manifest.display).toBe('standalone');
+
+    const icons = manifest.icons ?? [];
+    expect(icons.some((icon) => icon.sizes === '192x192')).toBe(true);
+    expect(icons.some((icon) => icon.sizes === '512x512' && !icon.purpose)).toBe(true);
+    expect(icons.some((icon) => icon.sizes === '512x512' && icon.purpose === 'maskable')).toBe(true);
+
+    for (const icon of icons) {
+      const iconPath = icon.src.replace(/^\.\//, '/');
+      const iconResponse = await request.get(iconPath);
+      expect(iconResponse.status(), `icon ${icon.src}`).toBe(200);
+      const { width, height } = readPngDimensions(await iconResponse.body());
+      expect(`${width}x${height}`, `icon ${icon.src} dimensions`).toBe(icon.sizes);
+    }
+
+    const screenshots = manifest.screenshots ?? [];
+    expect(screenshots.some((shot) => shot.form_factor === 'wide')).toBe(true);
+    expect(screenshots.some((shot) => shot.form_factor === 'narrow')).toBe(true);
+
+    for (const shot of screenshots) {
+      expect(shot.type, `screenshot ${shot.src} type`).toBe('image/png');
+      const shotPath = shot.src.replace(/^\.\//, '/');
+      const shotResponse = await request.get(shotPath);
+      expect(shotResponse.status(), `screenshot ${shot.src}`).toBe(200);
+      expect(shotResponse.headers()['content-type']).toContain('image/png');
+      const { width, height } = readPngDimensions(await shotResponse.body());
+      expect(`${width}x${height}`, `screenshot ${shot.src} dimensions`).toBe(shot.sizes);
+      const maxDim = Math.max(width, height);
+      const minDim = Math.min(width, height);
+      expect(minDim, `screenshot ${shot.src} min dimension`).toBeGreaterThanOrEqual(320);
+      expect(maxDim / minDim, `screenshot ${shot.src} aspect ratio`).toBeLessThanOrEqual(2.3);
+    }
+
+    const swResponse = await request.get('/sw.js');
+    expect(swResponse.status()).toBe(200);
+
+    await page.goto('/');
+    await expect(page.locator('.hero-wrapper')).toBeVisible();
+    const swStatus = await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.ready;
+      return {
+        scope: registration.scope,
+        activeState: registration.active?.state ?? null,
+        scriptURL: registration.active?.scriptURL ?? null,
+      };
+    });
+    expect(swStatus.activeState).toBe('activated');
+    expect(swStatus.scriptURL).toMatch(/\/sw\.js$/);
+    expect(swStatus.scope).toMatch(/\/$/);
     expect(pageErrors, `Unexpected page errors: ${pageErrors.map((e) => e.message).join('; ')}`).toEqual([]);
   });
 });

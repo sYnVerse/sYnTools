@@ -14,6 +14,8 @@ import icon192DataUrl from '../public/icon-192.png?url&inline';
 import icon512DataUrl from '../public/icon-512.png?url&inline';
 import icon512MaskableDataUrl from '../public/icon-512-maskable.png?url&inline';
 import ogImageDataUrl from '../public/og-image.png?url&inline';
+import desktopScreenshotDataUrl from '../public/screenshots/desktop-wide.png?url&inline';
+import mobileScreenshotDataUrl from '../public/screenshots/mobile-narrow.png?url&inline';
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 const MAX_OG_IMAGE_BYTES = 100 * 1024;
@@ -143,12 +145,24 @@ async function assertOpaqueFullBleedPng(dataUrl: string, expectedSize: number, l
   }
 }
 
-function assertPngDims(dataUrl: string, expectedSize: number, label: string): void {
-  const bytes = decodeDataUrl(dataUrl);
+interface PngExpectation {
+  dataUrl: string;
+  width: number;
+  height: number;
+  label: string;
+}
+
+function assertPngDimensions(expected: PngExpectation): void {
+  const bytes = decodeDataUrl(expected.dataUrl);
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  expect([...bytes.subarray(0, 8)], `${label} PNG signature`).toEqual(PNG_SIGNATURE);
-  expect(view.getUint32(16), `${label} width`).toBe(expectedSize);
-  expect(view.getUint32(20), `${label} height`).toBe(expectedSize);
+  expect([...bytes.subarray(0, 8)], `${expected.label} PNG signature`).toEqual(PNG_SIGNATURE);
+  expect(String.fromCharCode(...bytes.subarray(12, 16)), `${expected.label} IHDR chunk`).toBe('IHDR');
+  expect(view.getUint32(16), `${expected.label} width`).toBe(expected.width);
+  expect(view.getUint32(20), `${expected.label} height`).toBe(expected.height);
+}
+
+function assertPngDims(dataUrl: string, expectedSize: number, label: string): void {
+  assertPngDimensions({ dataUrl, width: expectedSize, height: expectedSize, label });
 }
 
 describe('SEO assets and metadata', () => {
@@ -195,21 +209,42 @@ describe('SEO assets and metadata', () => {
     await assertOpaqueFullBleedPng(icon512MaskableDataUrl, 512, 'icon-512-maskable.png');
 
     const manifest = JSON.parse(manifestRaw) as {
+      id: string;
       name: string;
       short_name: string;
+      start_url: string;
+      scope: string;
       theme_color: string;
       background_color: string;
       display: string;
       icons: Array<{ src: string; sizes: string; purpose?: string }>;
+      screenshots: Array<{ src: string; sizes: string; type?: string; form_factor?: string; label?: string }>;
     };
+    expect(manifest.id).toBe('/');
     expect(manifest.name).toBe('sYnTools');
     expect(manifest.short_name).toBe('sYnTools');
+    expect(manifest.start_url).toBe('./?utm_source=pwa&utm_medium=pwa');
+    expect(manifest.scope).toBe('./');
     expect(manifest.theme_color).toBe('#0B1021');
     expect(manifest.background_color).toBe('#0F172A');
     expect(manifest.display).toBe('standalone');
     expect(manifest.icons.some(icon => icon.src === '/icon-192.png' && icon.sizes === '192x192')).toBe(true);
     expect(manifest.icons.some(icon => icon.src === '/icon-512.png' && icon.sizes === '512x512' && !icon.purpose)).toBe(true);
     expect(manifest.icons.some(icon => icon.src === '/icon-512-maskable.png' && icon.sizes === '512x512' && icon.purpose === 'maskable')).toBe(true);
+
+    const screenshotAssets: Record<string, string> = {
+      '/screenshots/desktop-wide.png': desktopScreenshotDataUrl,
+      '/screenshots/mobile-narrow.png': mobileScreenshotDataUrl,
+    };
+    expect(manifest.screenshots.some(shot => shot.form_factor === 'wide')).toBe(true);
+    expect(manifest.screenshots.some(shot => shot.form_factor === 'narrow')).toBe(true);
+    for (const shot of manifest.screenshots) {
+      const asset = screenshotAssets[shot.src];
+      expect(asset, `Unexpected screenshot asset ${shot.src}`).toBeDefined();
+      expect(shot.type).toBe('image/png');
+      const [width, height] = shot.sizes.split('x').map(Number);
+      assertPngDimensions({ dataUrl: asset, width, height, label: shot.src });
+    }
   });
 
   it('configures canonical icon tags, Open Graph, Twitter, theme-color, and a single WebApplication JSON-LD block in index.html', () => {
