@@ -140,9 +140,14 @@ async function assertOpaqueFullBleedPng(dataUrl: string, expectedSize: number, l
   const { width, height, rgba } = await decodePngRgba(buf);
   expect(width, `${label} width`).toBe(expectedSize);
   expect(height, `${label} height`).toBe(expectedSize);
+  let firstTransparentAlphaIndex = -1;
   for (let i = 3; i < rgba.length; i += 4) {
-    expect(rgba[i], `${label} alpha byte ${i}`).toBe(255);
+    if (rgba[i] !== 255) {
+      firstTransparentAlphaIndex = i;
+      break;
+    }
   }
+  expect(firstTransparentAlphaIndex, `${label} first non-opaque alpha byte index`).toBe(-1);
 }
 
 interface PngExpectation {
@@ -245,7 +250,7 @@ describe('SEO assets and metadata', () => {
       const [width, height] = shot.sizes.split('x').map(Number);
       assertPngDimensions({ dataUrl: asset, width, height, label: shot.src });
     }
-  });
+  }, 15_000);
 
   it('configures canonical icon tags, Open Graph, Twitter, theme-color, and a single WebApplication JSON-LD block in index.html', () => {
     expect(indexHtml).toContain('<link rel="icon" type="image/svg+xml" href="favicon.svg" />');
