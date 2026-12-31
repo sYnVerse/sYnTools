@@ -1,0 +1,73 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  // Renovate config for sYnTools (fork of sharevb/it-tools), standardized from sYnVerse/sYnX.
+  // Scope stays limited to github-actions so upstream npm dependencies remain manual.
+  // Tier A: low-risk automerge is enabled for GitHub Actions digest/pin/patch/minor updates only.
+  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+
+  timezone: 'America/Los_Angeles',
+  // Weekly, Monday morning Pacific.
+  schedule: ['* 0-6 * * 1'],
+
+  enabledManagers: ['github-actions'],
+
+  minimumReleaseAge: '3 days',
+  // Do not open a branch or PR, and so do not request auto-merge, until the
+  // 3-day release-age check has passed.
+  internalChecksFilter: 'strict',
+  prConcurrentLimit: 5,
+  dependencyDashboard: { enabled: true },
+
+  // Automerge is off by default and enabled only in the low-risk rule below.
+  automerge: false,
+  platformAutomerge: true,
+  automergeType: 'pr',
+  automergeStrategy: 'squash',
+  // Commit through the GitHub API as the Renovate app so commits are verified
+  // and satisfy the default branch required-signatures rule.
+  platformCommit: 'enabled',
+
+  lockFileMaintenance: { enabled: false },
+
+  // GitHub Dependabot security alerts stay on at the repo level. These settings
+  // let Renovate also open fix PRs from GitHub alerts and from OSV.
+  // Security PRs always stay manual.
+  vulnerabilityAlerts: { enabled: true, automerge: false },
+  osvVulnerabilityAlerts: true,
+
+  // Use chore(...) titles so squash-merged PRs stay Conventional.
+  semanticCommits: 'enabled',
+  semanticCommitType: 'chore',
+
+  packageRules: [
+    // --- Low-risk automerge -------------------------------------------------
+    {
+      description: 'Automerge GitHub Actions digest, pin, patch, and minor updates. Majors stay manual in a separate group.',
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['digest', 'pin', 'patch', 'minor'],
+      groupName: 'GitHub Actions',
+      semanticCommitScope: 'ci',
+      addLabels: ['dependencies'],
+      automerge: true,
+      automergeType: 'pr',
+      platformAutomerge: true,
+    },
+    {
+      description: 'Keep GitHub Actions major updates manual.',
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['major'],
+      groupName: 'GitHub Actions majors',
+      semanticCommitScope: 'ci',
+      addLabels: ['dependencies'],
+      automerge: false,
+    },
+
+    // --- Manual approval gates (Dependency Dashboard) -----------------------
+    {
+      description: 'Gate major updates behind Dependency Dashboard approval so breaking updates wait for explicit opt-in.',
+      matchUpdateTypes: ['major'],
+      dependencyDashboardApproval: true,
+      automerge: false,
+    },
+  ],
+}
