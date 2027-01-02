@@ -43,14 +43,11 @@ function normalizeOrigin(origin) {
  */
 function unwrapLocContent(rawContent) {
   const trimmed = rawContent.trim();
-  const hasCdataPrefix = trimmed.startsWith(CDATA_PREFIX);
-  const cdataEndIndex = trimmed.indexOf(CDATA_SUFFIX);
-
-  if (hasCdataPrefix && cdataEndIndex === trimmed.length - CDATA_SUFFIX.length) {
-    return {
-      value: trimmed.slice(CDATA_PREFIX.length, -CDATA_SUFFIX.length).trim(),
-      isCdata: true,
-    };
+  if (trimmed.startsWith(CDATA_PREFIX) && trimmed.endsWith(CDATA_SUFFIX)) {
+    const inner = trimmed.slice(CDATA_PREFIX.length, -CDATA_SUFFIX.length);
+    if (!inner.includes(CDATA_SUFFIX)) {
+      return { value: inner.trim(), isCdata: true };
+    }
   }
 
   return { value: trimmed, isCdata: false };
