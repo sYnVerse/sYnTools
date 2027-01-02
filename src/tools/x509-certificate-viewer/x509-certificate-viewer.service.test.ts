@@ -53,7 +53,9 @@ describe('readCertificates', () => {
     const padded = '\r\n' + body + ending + '\n\n';
     expect(readCertificates(padded)).toEqual(readCertificates(pem));
     expect(readCertificates(new TextEncoder().encode(padded).buffer)).toEqual(readCertificates(pem));
-    expect(() => readCertificates(pem.trim().replace('\n', ending))).toThrow();
+    // Replace only the first newline so real and escaped line endings are mixed.
+    const [firstLine, secondLine, ...restLines] = pem.trim().split('\n');
+    expect(() => readCertificates([firstLine + ending + secondLine, ...restLines].join('\n'))).toThrow();
   });
 
   it('links certificates by issuer name in pasted and uploaded chains', () => {
