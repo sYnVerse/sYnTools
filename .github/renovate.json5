@@ -4,6 +4,7 @@
   // Scope stays limited to github-actions so upstream npm dependencies remain manual.
   // Tier A: low-risk automerge is enabled for GitHub Actions digest/pin/patch/minor updates only.
   extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  forkProcessing: 'enabled',
 
   timezone: 'America/Los_Angeles',
   // Weekly, Monday morning Pacific.
