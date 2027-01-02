@@ -215,3 +215,7 @@ jobs:
           mkdir -p /tmp/wrangler-cli
           (cd /tmp/wrangler-cli && npm install --no-save wrangler@4)
           /tmp/wrangler-cli/node_modules/.bin/wrangler deploy
+
+      - name: Notify IndexNow (Bing & Yandex)
+        continue-on-error: true
+        run: node scripts/notify-indexnow.mjs
