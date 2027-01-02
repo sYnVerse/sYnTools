@@ -4,6 +4,7 @@ import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { appLocales, getDocumentLocaleAttributes } from '@/plugins/i18n.plugin';
+import ogLocaleMapJson from '@/plugins/og-locale-map.json';
 import { buildLocaleAlternates, localeRoutesManifest } from '@/utils/locale-routes';
 
 export const SITE_ORIGIN = 'https://tools.christran.io';
@@ -12,33 +13,7 @@ export const DEFAULT_TITLE = 'sYnTools - Engineering. Security. Automation.';
 export const DEFAULT_DESCRIPTION =
   'Privacy-first, browser-based collection of developer, networking, security, and IT utilities. Fast, free, and runs locally in your browser.';
 
-const OG_LOCALE_MAP: Record<string, string> = {
-  ar: 'ar_AR',
-  da: 'da_DK',
-  de: 'de_DE',
-  el: 'el_GR',
-  en: 'en_US',
-  es: 'es_ES',
-  fa: 'fa_IR',
-  fr: 'fr_FR',
-  ga: 'ga_IE',
-  he: 'he_IL',
-  hi: 'hi_IN',
-  id: 'id_ID',
-  it: 'it_IT',
-  ko: 'ko_KR',
-  nl: 'nl_NL',
-  no: 'nb_NO',
-  pl: 'pl_PL',
-  pt: 'pt_PT',
-  ru: 'ru_RU',
-  tr: 'tr_TR',
-  uk: 'uk_UA',
-  ur: 'ur_PK',
-  vi: 'vi_VN',
-  zh: 'zh_CN',
-  'zh-TW': 'zh_TW',
-};
+const OG_LOCALE_MAP: Record<string, string> = ogLocaleMapJson;
 
 export function toOpenGraphLocale(locale: string): string {
   const { lang } = getDocumentLocaleAttributes(locale);

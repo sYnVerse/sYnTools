@@ -25,20 +25,14 @@ export {
   parseMinCoverage,
 };
 
-const quotedValueRegex = (key) => new RegExp(`\\b${key}:[ \\t\\r\\n]+(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`);
 const translatedValueRegex = (key) =>
-  new RegExp(`\\b${key}:[ \\t\\r\\n]+(?:t|translate)\\([ \\t\\r\\n]*(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`);
+  new RegExp(
+    `\\b${key}:[ \\t\\r\\n]+(?:t|translate)\\([ \\t\\r\\n]*(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`,
+  );
 
 function extractQuotedKey(content, key) {
   const match = content.match(translatedValueRegex(key));
   return match ? (match[1] ?? match[2] ?? undefined) : undefined;
-}
-
-function hasLiteralValue(content, key) {
-  if (extractQuotedKey(content, key)) {
-    return false;
-  }
-  return quotedValueRegex(key).test(content);
 }
 
 /**
@@ -130,8 +124,6 @@ export function discoverToolsForCompleteness(rootDir, enLocale) {
       i18nKey: parsed.slug.replace(/\//g, ''),
       nameKey: extractQuotedKey(content, 'name'),
       descriptionKey: extractQuotedKey(content, 'description'),
-      hasLiteralName: hasLiteralValue(content, 'name'),
-      hasLiteralDescription: hasLiteralValue(content, 'description'),
       enLocal,
     });
   }

@@ -1,3 +1,5 @@
+import ogLocaleMap from '../src/plugins/og-locale-map.json' with { type: 'json' };
+
 export const SITE_ORIGIN = 'https://tools.christran.io';
 export const SITE_NAME = 'sYnTools';
 export const DEFAULT_DESCRIPTION =
@@ -6,41 +8,15 @@ export const DEFAULT_DESCRIPTION =
 const EXCLUDED_ROUTES = new Set(['/', '/404']);
 const RTL_LANGUAGE_SUBTAGS = new Set(['ar', 'fa', 'he', 'ur']);
 
-const OG_LOCALE_MAP = {
-  ar: 'ar_AR',
-  da: 'da_DK',
-  de: 'de_DE',
-  el: 'el_GR',
-  en: 'en_US',
-  es: 'es_ES',
-  fa: 'fa_IR',
-  fr: 'fr_FR',
-  ga: 'ga_IE',
-  he: 'he_IL',
-  hi: 'hi_IN',
-  id: 'id_ID',
-  it: 'it_IT',
-  ko: 'ko_KR',
-  nl: 'nl_NL',
-  no: 'nb_NO',
-  pl: 'pl_PL',
-  pt: 'pt_PT',
-  ru: 'ru_RU',
-  tr: 'tr_TR',
-  uk: 'uk_UA',
-  ur: 'ur_PK',
-  vi: 'vi_VN',
-  zh: 'zh_CN',
-  'zh-TW': 'zh_TW',
-};
-
 /**
  * Mirror `src/plugins/localeAttributes.ts` for Node prerendering.
  * @param {string} [locale]
  * @returns {{ lang: string, dir: 'ltr' | 'rtl' }}
  */
 export function getDocumentLocaleAttributesCore(locale = 'en') {
-  const normalized = String(locale ?? '').trim().replace(/_/g, '-');
+  const normalized = String(locale ?? '')
+    .trim()
+    .replace(/_/g, '-');
   const lang = normalized || 'en';
   const primarySubtag = lang.split('-')[0].toLowerCase();
   const dir = RTL_LANGUAGE_SUBTAGS.has(primarySubtag) ? 'rtl' : 'ltr';
@@ -54,8 +30,8 @@ export function getDocumentLocaleAttributesCore(locale = 'en') {
  */
 export function toOpenGraphLocale(locale = 'en') {
   const { lang } = getDocumentLocaleAttributesCore(locale);
-  if (lang in OG_LOCALE_MAP) {
-    return OG_LOCALE_MAP[lang];
+  if (lang in ogLocaleMap) {
+    return ogLocaleMap[lang];
   }
   return lang.replace(/-/g, '_');
 }
@@ -70,9 +46,9 @@ export function toOpenGraphLocale(locale = 'en') {
  */
 export function buildHreflangAlternates(slug, publishedLocales, origin = SITE_ORIGIN) {
   const cleanOrigin = origin.replace(/\/+$/, '');
-  const uniqueLocales = Array.from(new Set((publishedLocales ?? []).filter((locale) => locale && locale !== 'en'))).sort(
-    (a, b) => (a < b ? -1 : a > b ? 1 : 0),
-  );
+  const uniqueLocales = Array.from(
+    new Set((publishedLocales ?? []).filter((locale) => locale && locale !== 'en')),
+  ).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   if (uniqueLocales.length === 0) {
     return [];
   }
@@ -90,9 +66,12 @@ export function buildHreflangAlternates(slug, publishedLocales, origin = SITE_OR
 
 // Single-quoted or double-quoted JS string literal that may contain escaped quotes.
 // Matches the non-backtracking pattern used in scripts/extract-tools-desc.mjs.
-const quotedValueRegex = (key) => new RegExp(`\\b${key}:[ \\t\\r\\n]+(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`);
+const quotedValueRegex = (key) =>
+  new RegExp(`\\b${key}:[ \\t\\r\\n]+(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`);
 const translatedValueRegex = (key) =>
-  new RegExp(`\\b${key}:[ \\t\\r\\n]+(?:t|translate)\\([ \\t\\r\\n]*(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`);
+  new RegExp(
+    `\\b${key}:[ \\t\\r\\n]+(?:t|translate)\\([ \\t\\r\\n]*(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`,
+  );
 const keywordsBlockRegex = /\bkeywords:\s*\[([\s\S]*?)\]/;
 const stringLiteralRegex = /'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g;
 
@@ -247,10 +226,7 @@ export function parseToolIndexSource(content, localesData, localLocale = {}) {
   const nameKey = getQuotedMatch(content.match(translatedValueRegex('name')));
   const literalName = nameKey ? undefined : getQuotedMatch(content.match(quotedValueRegex('name')));
   const resolvedName =
-    (nameKey ? lookup(nameKey) : undefined) ??
-    literalName ??
-    lookup(`tools.${i18nKey}.title`) ??
-    humanizeSlug(slug);
+    (nameKey ? lookup(nameKey) : undefined) ?? literalName ?? lookup(`tools.${i18nKey}.title`) ?? humanizeSlug(slug);
   const name = normalizeDescription(resolvedName, humanizeSlug(slug));
 
   const descKey = getQuotedMatch(content.match(translatedValueRegex('description')));
@@ -297,7 +273,10 @@ export function parseToolIndexSource(content, localesData, localLocale = {}) {
  */
 export function extractAboutMetadata(enLocale) {
   const title = normalizeDescription(lookupLocaleKey(enLocale, 'about.page.document-title'), `About | ${SITE_NAME}`);
-  const description = normalizeDescription(lookupLocaleKey(enLocale, 'about.page.meta-description'), DEFAULT_DESCRIPTION);
+  const description = normalizeDescription(
+    lookupLocaleKey(enLocale, 'about.page.meta-description'),
+    DEFAULT_DESCRIPTION,
+  );
   return {
     slug: 'about',
     path: '/about',
@@ -403,10 +382,7 @@ function replaceHreflangAlternates(html, alternates) {
     return stripped;
   }
   const tags = alternates
-    .map(
-      (alt) =>
-        `    <link rel="alternate" hreflang="${escapeHtml(alt.hreflang)}" href="${escapeHtml(alt.href)}" />`,
-    )
+    .map((alt) => `    <link rel="alternate" hreflang="${escapeHtml(alt.hreflang)}" href="${escapeHtml(alt.href)}" />`)
     .join('\n');
   return stripped.replace(/<\/head>/i, () => `${tags}\n  </head>`);
 }
@@ -524,11 +500,7 @@ export function renderRouteHtml(templateHtml, meta, origin = SITE_ORIGIN) {
   html = replaceHreflangAlternates(html, meta.alternates ?? []);
 
   const jsonLdScript = `<script type="application/ld+json">${serializeJsonLd(meta.jsonLd)}</script>`;
-  html = replaceOrInsertHeadTag(
-    html,
-    /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,
-    jsonLdScript,
-  );
+  html = replaceOrInsertHeadTag(html, /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i, jsonLdScript);
 
   const noscriptBlock = buildNoscriptHtml(meta, cleanOrigin);
   if (/<noscript>[\s\S]*?<\/noscript>/i.test(html)) {
@@ -624,7 +596,10 @@ export function generateLlmsFullTxt(tools, options = {}) {
 
   const sortedCategories = Array.from(grouped.keys()).sort((a, b) => a.localeCompare(b));
   for (const category of sortedCategories) {
-    const categoryTools = grouped.get(category).slice().sort((a, b) => a.name.localeCompare(b.name));
+    const categoryTools = grouped
+      .get(category)
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name));
     lines.push(`### ${category}`);
     lines.push('');
     for (const tool of categoryTools) {
