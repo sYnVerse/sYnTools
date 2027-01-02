@@ -11,7 +11,21 @@ import { getITToolsSetting } from './composable/queryParams';
 import { useRouteHead } from './composable/useRouteHead';
 
 const route = useRoute();
-useRouteHead();
+const { title: pageTitle } = useRouteHead();
+const routeAnnouncement = ref('');
+
+watch(
+  () => route.path,
+  async (newPath, oldPath) => {
+    if (!oldPath || newPath === oldPath) {
+      return;
+    }
+    await nextTick();
+    routeAnnouncement.value = '';
+    await nextTick();
+    routeAnnouncement.value = pageTitle.value;
+  },
+);
 const layout = computed(() => route?.meta?.layout ?? layouts.base);
 const styleStore = useStyleStore();
 
@@ -55,6 +69,9 @@ syncRef(locale, useStorage('locale', locale));
     <NMessageProvider placement="bottom">
       <NNotificationProvider placement="bottom-right">
         <div class="app-root">
+          <div class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {{ routeAnnouncement }}
+          </div>
           <!-- Wraps the switch: inside it, this is to prevent moving between a plain and a tool route
                tearing down down the sider and remounted its ~460 menu items. -->
           <BaseLayout>

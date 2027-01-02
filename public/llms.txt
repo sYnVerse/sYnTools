@@ -22,6 +22,7 @@ sYnTools runs client-side in your browser using JavaScript and WebAssembly (WASM
 
 - [Home](https://tools.christran.io/)
 - [About](https://tools.christran.io/about)
+- [Full Tool Catalog (llms-full.txt)](https://tools.christran.io/llms-full.txt)
 - [Sitemap](https://tools.christran.io/sitemap.xml)
 - [Chris Tran](https://christran.io)
 - [GitHub Repository](https://github.com/sYnVerse/sYnTools)

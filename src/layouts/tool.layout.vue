@@ -48,8 +48,18 @@ const linkTheme = useTheme();
           {{ toolTitle }}
           <n-tooltip placement="right" trigger="click" content-class="tool-privacy-info">
             <template #trigger>
-              <World v-if="route.meta.externAccessDescription" class="tool-privacy-icon" />
-              <DeviceDesktop v-else class="tool-privacy-icon" />
+              <button
+                type="button"
+                class="tool-privacy-trigger"
+                :aria-label="
+                  route.meta.externAccessDescription
+                    ? $t('a11y.externalAccessInfo', 'Privacy and external network access information')
+                    : $t('a11y.localOnlyInfo', 'Privacy information — runs entirely in your browser')
+                "
+              >
+                <World v-if="route.meta.externAccessDescription" class="tool-privacy-icon" aria-hidden="true" />
+                <DeviceDesktop v-else class="tool-privacy-icon" aria-hidden="true" />
+              </button>
             </template>
             <VueMarkdown
               v-if="route.meta.externAccessDescription"
@@ -99,6 +109,23 @@ const linkTheme = useTheme();
 </style>
 
 <style lang="less" scoped>
+.tool-privacy-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+
+  &:focus-visible {
+    outline: 2px solid v-bind('themeVars.primaryColor');
+    outline-offset: 2px;
+  }
+}
 .tool-privacy-icon {
   display: inline-block;
   height: 0.6em;

@@ -6,6 +6,11 @@
   page:
     text:
       page-not-found-it-tools: Page Not Found {'|'} sYnTools
+a11y:
+  skipToMain: Skip to main content
+  toolsNavigation: Tools
+  externalAccessInfo: Privacy and external network access information
+  localOnlyInfo: Privacy information — runs entirely in your browser
 about:
   alltools-title: All {toolsCount} Tools
   tools:

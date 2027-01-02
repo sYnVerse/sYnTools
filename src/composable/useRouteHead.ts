@@ -1,5 +1,6 @@
 import { useHead } from '@vueuse/head';
 import type { HeadObject } from '@vueuse/head';
+import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 
@@ -28,7 +29,7 @@ export function resolveToolI18nKey(path: string): string {
   return path.trim().replace(/\//g, '');
 }
 
-export function useRouteHead(): void {
+export function useRouteHead(): { title: ComputedRef<string> } {
   const route = useRoute();
   const { t } = useI18n();
 
@@ -134,4 +135,11 @@ export function useRouteHead(): void {
   });
 
   useHead(head);
+
+  return {
+    title: computed(() => {
+      const value = head.value.title;
+      return typeof value === 'string' && value ? value : DEFAULT_TITLE;
+    }),
+  };
 }
