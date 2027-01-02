@@ -4,6 +4,10 @@ import type { Plugin } from 'vue';
 import { watch } from 'vue';
 import { createI18n } from 'vue-i18n';
 import enBaseMessages from '../../locales/en.yml';
+import { applyDocumentLocaleAttributes, getDocumentLocaleAttributes } from './localeAttributes';
+
+export { applyDocumentLocaleAttributes, getDocumentLocaleAttributes };
+export type { DocumentLocaleAttributes } from './localeAttributes';
 
 const DEFAULT_LOCALE = String(import.meta.env.VITE_LANGUAGE || 'en');
 const FALLBACK_LOCALE = 'en';
@@ -79,7 +83,10 @@ export const i18nPlugin: Plugin = {
     // avoids depending on vue-i18n's locale ref generics.
     watch(
       () => getCurrentLocale(),
-      (locale) => loadLocaleMessages(locale),
+      (locale) => {
+        applyDocumentLocaleAttributes(locale);
+        return loadLocaleMessages(locale);
+      },
       { immediate: true },
     );
   },
