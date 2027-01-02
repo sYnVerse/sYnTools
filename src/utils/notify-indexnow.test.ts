@@ -98,6 +98,23 @@ describe('notify-indexnow', () => {
     it('decodes XML entities in a single pass without double-unescaping', () => {
       expect(decodeXmlEntities('a&amp;lt;b&gt;&quot;c&quot;&apos;d&apos;')).toBe('a&lt;b>"c"\'d\'');
     });
+
+    it('unwraps CDATA-wrapped <loc> URLs without decoding entities inside CDATA and filters off-origin entries', () => {
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>  <![CDATA[  https://tools.christran.io/search?a=1&b=2&amp;c=3  ]]>  </loc></url>
+  <url><loc><![CDATA[https://tools.christran.io/zh/base64-string-converter]]></loc></url>
+  <url><loc><![CDATA[http://tools.christran.io/insecure]]></loc></url>
+  <url><loc><![CDATA[https://other.example/page]]></loc></url>
+  <url><loc>https://tools.christran.io/plain?x=1&amp;y=2</loc></url>
+</urlset>`;
+
+      expect(extractSitemapUrls(xml, SITE_ORIGIN)).toEqual([
+        'https://tools.christran.io/search?a=1&b=2&amp;c=3',
+        'https://tools.christran.io/zh/base64-string-converter',
+        'https://tools.christran.io/plain?x=1&y=2',
+      ]);
+    });
   });
 
   describe('chunkUrls', () => {
@@ -259,6 +276,41 @@ describe('notify-indexnow', () => {
           /does not match/,
         );
       } finally {
+        await new Promise<void>((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())));
+      }
+    });
+
+    it('aborts when the IndexNow endpoint exceeds timeoutMs', async () => {
+      const pendingTimers = new Set<ReturnType<typeof setTimeout>>();
+      const server = http.createServer((_req, res) => {
+        const timer = setTimeout(() => {
+          pendingTimers.delete(timer);
+          if (!res.destroyed) {
+            res.writeHead(200, { 'content-type': 'text/plain' });
+            res.end('OK');
+          }
+        }, 500);
+        pendingTimers.add(timer);
+        res.on('close', () => {
+          clearTimeout(timer);
+          pendingTimers.delete(timer);
+        });
+      });
+
+      await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+      const address = server.address();
+      const port = typeof address === 'object' && address ? address.port : 0;
+      const endpoint = `http://127.0.0.1:${port}/indexnow`;
+
+      try {
+        const { rootDir } = createTempFixture(key, sampleSitemap);
+        await expect(runNotifyModule(scriptPath, { rootDir, endpoint, timeoutMs: 50 })).rejects.toThrow(
+          /aborted|timeout/i,
+        );
+      } finally {
+        for (const timer of pendingTimers) {
+          clearTimeout(timer);
+        }
         await new Promise<void>((resolve, reject) => server.close((err) => (err ? reject(err) : resolve())));
       }
     });

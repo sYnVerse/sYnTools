@@ -29,6 +29,7 @@ export {
   parseCliArgs,
 };
 
+export const DEFAULT_TIMEOUT_MS = 15_000;
 const SAMPLE_URL_LIMIT = 5;
 
 /**
@@ -77,13 +78,17 @@ export function verifyBuiltKeyFile(distDir, key, filename) {
 /**
  * Submit one IndexNow JSON payload batch.
  * @param {{ host: string, key: string, keyLocation: string, urlList: string[] }} payload
- * @param {{ endpoint?: string, fetchImpl?: typeof fetch }} [options]
+ * @param {{ endpoint?: string, fetchImpl?: typeof fetch, timeoutMs?: number }} [options]
  */
-export async function submitBatch(payload, { endpoint = INDEXNOW_ENDPOINT, fetchImpl = fetch } = {}) {
+export async function submitBatch(
+  payload,
+  { endpoint = INDEXNOW_ENDPOINT, fetchImpl = fetch, timeoutMs = DEFAULT_TIMEOUT_MS } = {},
+) {
   const response = await fetchImpl(endpoint, {
     method: 'POST',
     headers: { 'content-type': 'application/json; charset=utf-8' },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(timeoutMs),
   });
 
   const body = await response.text();
@@ -114,15 +119,15 @@ function formatDryRunMessage(batches, keyLocation) {
 
 /**
  * Submit one numbered batch and log the outcome.
- * @param {{ batch: string[], index: number, total: number, host: string, key: string, keyLocation: string, endpoint: string, fetchImpl: typeof fetch, logger: Pick<Console, 'log' | 'error'> }} params
+ * @param {{ batch: string[], index: number, total: number, host: string, key: string, keyLocation: string, endpoint: string, timeoutMs: number, fetchImpl: typeof fetch, logger: Pick<Console, 'log' | 'error'> }} params
  */
 async function submitAndLogBatch(params) {
-  const { batch, index, total, host, key, keyLocation, endpoint, fetchImpl, logger } = params;
+  const { batch, index, total, host, key, keyLocation, endpoint, timeoutMs, fetchImpl, logger } = params;
   const payload = buildIndexNowPayload({ host, key, keyLocation, urlList: batch });
   const label = `[indexnow] Batch ${index + 1}/${total} (${batch.length} URLs)`;
 
   try {
-    const result = await submitBatch(payload, { endpoint, fetchImpl });
+    const result = await submitBatch(payload, { endpoint, fetchImpl, timeoutMs });
     if (result.ok) {
       logger.log(`${label}: HTTP ${result.status} OK`);
       return { index: index + 1, count: batch.length, status: result.status, ok: true };
@@ -148,6 +153,7 @@ async function submitAndLogBatch(params) {
  *   origin?: string,
  *   host?: string,
  *   endpoint?: string,
+ *   timeoutMs?: number,
  *   dryRun?: boolean,
  *   fetchImpl?: typeof fetch,
  *   logger?: Pick<Console, 'log' | 'error'>,
@@ -161,6 +167,7 @@ export async function notifyIndexNow(options = {}) {
   const origin = options.origin ?? SITE_ORIGIN;
   const host = options.host ?? new URL(origin).host;
   const endpoint = options.endpoint ?? INDEXNOW_ENDPOINT;
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const dryRun = options.dryRun ?? false;
   const fetchImpl = options.fetchImpl ?? fetch;
   const logger = options.logger ?? console;
@@ -205,6 +212,7 @@ export async function notifyIndexNow(options = {}) {
       key,
       keyLocation,
       endpoint,
+      timeoutMs,
       fetchImpl,
       logger,
     });

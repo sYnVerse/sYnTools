@@ -5,8 +5,11 @@ export const MAX_BATCH_SIZE = 10_000;
 export const KEY_PATTERN = /^[a-f0-9]{32}$/;
 export const KEY_FILENAME_PATTERN = /^([a-f0-9]{32})\.txt$/;
 
-const LOC_TAG_PATTERN = /<loc>\s*([^<]+?)\s*<\/loc>/gi;
 const XML_ENTITY_PATTERN = /&(amp|lt|gt|quot|apos);/g;
+const CDATA_PREFIX = '<![CDATA[';
+const CDATA_SUFFIX = ']]>';
+const LOC_OPEN_TAG = '<loc>';
+const LOC_CLOSE_TAG = '</loc>';
 const XML_ENTITIES = {
   amp: '&',
   lt: '<',
@@ -34,20 +37,68 @@ function normalizeOrigin(origin) {
 }
 
 /**
+ * Unwrap a single `<![CDATA[...]]>` section without decoding entities inside it.
+ * @param {string} rawContent
+ * @returns {{ value: string, isCdata: boolean }}
+ */
+function unwrapLocContent(rawContent) {
+  const trimmed = rawContent.trim();
+  const hasCdataPrefix = trimmed.startsWith(CDATA_PREFIX);
+  const cdataEndIndex = trimmed.indexOf(CDATA_SUFFIX);
+
+  if (hasCdataPrefix && cdataEndIndex === trimmed.length - CDATA_SUFFIX.length) {
+    return {
+      value: trimmed.slice(CDATA_PREFIX.length, -CDATA_SUFFIX.length).trim(),
+      isCdata: true,
+    };
+  }
+
+  return { value: trimmed, isCdata: false };
+}
+
+/**
+ * Extract raw inner bodies of `<loc>...</loc>` tags using linear scanning.
+ * @param {string} xml
+ * @returns {string[]}
+ */
+function extractLocTagBodies(xml) {
+  const lowerXml = xml.toLowerCase();
+  const bodies = [];
+  let cursor = 0;
+
+  while (cursor < lowerXml.length) {
+    const start = lowerXml.indexOf(LOC_OPEN_TAG, cursor);
+    if (start === -1) {
+      break;
+    }
+    const contentStart = start + LOC_OPEN_TAG.length;
+    const end = lowerXml.indexOf(LOC_CLOSE_TAG, contentStart);
+    if (end === -1) {
+      break;
+    }
+    bodies.push(xml.slice(contentStart, end));
+    cursor = end + LOC_CLOSE_TAG.length;
+  }
+
+  return bodies;
+}
+
+/**
  * Parse and validate a candidate URL against an allowed origin.
  * @param {string} rawUrl
  * @param {string} allowedOrigin
  * @returns {string | null}
  */
 function parseAllowedUrl(rawUrl, allowedOrigin) {
-  const decoded = decodeXmlEntities(rawUrl).trim();
-  if (!decoded) {
+  const { value, isCdata } = unwrapLocContent(rawUrl);
+  const candidate = isCdata ? value : decodeXmlEntities(value).trim();
+  if (!candidate) {
     return null;
   }
 
   let parsed;
   try {
-    parsed = new URL(decoded);
+    parsed = new URL(candidate);
   } catch {
     return null;
   }
@@ -69,8 +120,8 @@ export function extractSitemapUrls(xml, allowedOrigin = SITE_ORIGIN) {
   const normalizedOrigin = normalizeOrigin(allowedOrigin);
   const urls = new Set();
 
-  for (const match of xml.matchAll(LOC_TAG_PATTERN)) {
-    const validUrl = parseAllowedUrl(match[1], normalizedOrigin);
+  for (const rawLoc of extractLocTagBodies(xml)) {
+    const validUrl = parseAllowedUrl(rawLoc, normalizedOrigin);
     if (validUrl) {
       urls.add(validUrl);
     }
