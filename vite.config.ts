@@ -77,6 +77,8 @@ function resolveBuildVersion(): string {
 // image leaves it at `/` and rewrites the tag per request from the BASE_URL environment
 // variable instead (see nginx.conf), which is why one image can serve any subpath.
 const baseUrl = normalizeBaseUrl(process.env.BASE_URL);
+// Most shells and containers already set HOSTNAME to the machine's name, which is not an address.
+const hostname = /^https?:\/\//.test(process.env.HOSTNAME ?? '') ? process.env.HOSTNAME : undefined;
 
 function normalizeBaseUrl(value: string | undefined): string {
   const trimmed = (value ?? '').replace(/^\/+|\/+$/g, '');
@@ -265,7 +267,7 @@ export default defineConfig({
           },
           {
             urlPattern: ({ sameOrigin, request }) =>
-              sameOrigin && (request.destination === 'script' || request.destination === 'worker'),
+              sameOrigin && ['script', 'worker', 'font'].includes(request.destination),
             handler: 'CacheFirst',
             options: {
               cacheName: 'app-chunks',
@@ -423,7 +425,7 @@ export default defineConfig({
       : undefined,
     !process.env.VITEST
       ? Sitemap({
-          hostname: process.env.HOSTNAME || 'https://tools.christran.io',
+          hostname: hostname || 'https://tools.christran.io',
           dynamicRoutes: getToolRoutes(),
           exclude: ['/404'],
           generateRobotsTxt: true,

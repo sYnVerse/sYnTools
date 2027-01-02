@@ -19,14 +19,11 @@ function serializeValue(value: unknown): string {
     return '';
   }
 
-  const valueAsString = String(value)
-    .replace(/\\/g, '\\\\')
-    .replace(/\n/g, '\\n')
-    .replace(/\r/g, '\\r')
-    .replace(/"/g, '\\"');
+  // flatten() opens nested objects, which leaves the arrays
+  const valueAsString = typeof value === 'object' ? JSON.stringify(value) : String(value);
 
-  if (valueAsString.includes(',')) {
-    return `"${valueAsString}"`;
+  if (/[",\r\n]/.test(valueAsString)) {
+    return `"${valueAsString.replace(/"/g, '""')}"`;
   }
 
   return valueAsString;
@@ -43,5 +40,5 @@ function convertArrayToCsv({
 
   const rows = array.map((item) => headers.map((header) => serializeValue(flatten(item)[header])));
 
-  return [headers.join(','), ...rows].join('\n');
+  return [headers.map(serializeValue).join(','), ...rows].join('\n');
 }

@@ -2397,6 +2397,91 @@ tools:
       label-language: "Мова:"
       label-curl-language-equivalent: "Еквівалент мови Curl:"
       label-warnings: "Попередження:"
+  loan-calculator:
+    title: Кредитний калькулятор
+    description: Розрахуйте платежі, відсотки та повний графік погашення кредиту з урахуванням додаткових платежів, комісій, періодів сплати лише відсотків і дат за григоріанським або перським календарем (джалалі). Також знаходить суму, термін або ставку за розміром платежу
+    texts:
+      title-loan: Кредит
+      title-more-options: Додаткові параметри
+      title-extra-payments: Додаткові платежі
+      title-summary: Підсумок
+      title-schedule: Графік платежів
+      label-type: Тип кредиту
+      label-unknown: Що розрахувати
+      label-amount: Сума кредиту
+      label-rate: Річна процентна ставка
+      label-term: Термін
+      label-duration: "Платежів: {payments} (років: {years}, місяців: {months})"
+      label-regular-payment: Регулярний платіж
+      label-first-payment: Перший платіж
+      label-frequency: Періодичність платежів
+      label-currency: Валюта
+      label-no-currency: Не вказано
+      label-calendar: Календар
+      label-start-date: Дата початку
+      label-first-payment-date: Дата першого платежу
+      label-interest-only-payments: Кількість перших платежів лише за відсотками
+      label-day-count: Метод підрахунку днів
+      label-upfront-fee: Комісії на початку
+      label-payment-fee: Комісії з кожним платежем
+      label-end-of-month: Платити в останній день місяця
+      label-extra-amount: Сума
+      label-extra-date: Дата
+      label-extra-first-date: Перша дата
+      label-extra-frequency: Періодичність
+      label-extra-count: Скільки разів
+      label-last-payment-date: Дата останнього платежу
+      label-total-interest: Усього відсотків
+      label-total-fees: Усього комісій
+      label-total-paid: Усього сплачено
+      label-remaining-balance: Залишок боргу наприкінці терміну
+      label-effective-rate: Ефективна річна ставка з урахуванням комісій
+      label-interest-saved: Економія на відсотках завдяки додатковим платежам
+      label-payments-saved: На скільки менше платежів
+      placeholder-first-payment-date: Через один період після початку
+      placeholder-extra-count: До кінця
+      option-annuity: Рівні платежі (ануїтет)
+      option-linear: Рівні частки основного боргу (диференційовані платежі)
+      option-interest-only: Лише відсотки
+      option-years: Роки
+      option-months: Місяці
+      option-once: Один раз
+      option-monthly: Щомісяця
+      option-quarterly: Кожні 3 місяці
+      option-half-yearly: Кожні 6 місяців
+      option-yearly: Щороку
+      option-gregorian: Григоріанський
+      option-jalali: Джалалі (перський)
+      option-30e-360-isda: Місяці по 30 днів (30E/360 ISDA)
+      option-30e-360: Місяці по 30 днів, фактичний лютий (30E/360)
+      option-actual-365: Фактичні дні / 365
+      option-actual-360: Фактичні дні / 360
+      option-actual-actual: Фактичні дні / фактичний рік
+      option-shorter-term: Погасити кредит раніше
+      option-lower-payment: Зменшити наступні платежі
+      option-by-payment: За платежами
+      option-by-year: За роками
+      column-date: Дата
+      column-year: Рік
+      column-payment: Платіж
+      column-interest: Відсотки
+      column-principal: Основний борг
+      column-extra: Додатковий платіж
+      column-balance: Залишок боргу
+      button-add-extra-payment: Додати додатковий платіж
+      button-remove: Видалити
+      button-reset: Скинути
+      button-download-csv: Завантажити CSV
+      message-invalid-date: Ця дата недійсна. Використовуйте формат на зразок 2026-12-30 або 1405/10/09
+      message-first-payment-before-start: Перший платіж має бути пізніше дати початку кредиту
+      message-extra-before-start: Додатковий платіж має бути пізніше дати початку кредиту
+      message-invalid-amount: Сума кредиту має бути більшою за 0
+      message-invalid-rate: Процентна ставка має бути від 0 до 1000
+      message-invalid-payment: Регулярний платіж має бути більшим за 0
+      message-invalid-term: Термін має давати від 1 до {max} платежів
+      message-invalid-interest-only: Платежів лише за відсотками має бути менше, ніж усього платежів
+      message-payment-too-low: Цей платіж замалий, щоб будь-коли погасити кредит
+      message-no-rate: Ці платежі в сумі навіть не досягають суми кредиту
   currency-converter:
     title: Конвертер валют
     description: Конвертуйте значення валют за допомогою
@@ -4752,26 +4837,30 @@ tools:
     texts:
       label-file: Файл
       label-content: Зміст
-      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: "Перетягніть сюди файл PEM, DER, JKS або PKCS#12"
+      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: Перетягніть сюди файл PEM, DER, JKS або PKCS#12
       label-paste-your-certificate-store: "Вставте свій сертифікат/магазин:"
       placeholder-your-certificate-store: Ваш сертифікат/магазин...
       label-passphrase-for-encrypted-certificate-store: "Парольна фраза (для зашифрованого сертифіката/сховища):"
       placeholder-passphrase-for-encrypted-certificate-store: Парольна фраза (для зашифрованого сертифіката/сховища)...
       label-key-pem: Ключ (PEM)
       label-certificate-pem: Сертифікат (PEM)
-      title-input: "Вхідні дані"
-      tag-please-provide-an-input: "Будь ласка, надайте вхідні дані."
+      title-input: Вхідні дані
+      tag-please-provide-an-input: Будь ласка, надайте вхідні дані.
       status-file-loaded: "Файл завантажено: {file}"
-      status-content-loaded: "Вміст завантажено"
-      status-file-unreadable: "Не вдалося прочитати файл {file}"
-      status-content-unreadable: "Не вдалося прочитати вміст"
-      status-unreadable-hint: "Переконайтеся, що файл має формат PEM, DER, JKS або PKCS#12, і введіть парольну фразу, якщо файл зашифровано."
-      status-entries-found: "Сертифікатів не знайдено | Знайдено 1 сертифікат | Знайдено сертифікатів: {count}"
-      label-chain: "Ланцюжок сертифікатів (1 сертифікат) | Ланцюжок сертифікатів (кількість сертифікатів: {count})"
-      label-untitled-certificate: "Сертифікат"
-      label-private-key: "Приватний ключ"
+      status-content-loaded: Вміст завантажено
+      status-file-unreadable: Не вдалося прочитати файл {file}
+      status-content-unreadable: Не вдалося прочитати вміст
+      status-unreadable-hint: Переконайтеся, що файл має формат PEM, DER, JKS або
+        PKCS#12, і введіть парольну фразу, якщо файл зашифровано.
+      status-entries-found: "Сертифікатів не знайдено | Знайдено 1 сертифікат |
+        Знайдено сертифікатів: {count}"
+      label-chain: "Ланцюжок сертифікатів (1 сертифікат) | Ланцюжок сертифікатів
+        (кількість сертифікатів: {count})"
+      label-untitled-certificate: Сертифікат
+      label-private-key: Приватний ключ
       status-keys-found: "1 приватний ключ | Приватних ключів: {count}"
-      key-encrypted-hint: "Цей ключ зашифровано. Введіть його парольну фразу, щоб розшифрувати ключ і зіставити його з відповідним сертифікатом."
+      key-encrypted-hint: Цей ключ зашифровано. Введіть його парольну фразу, щоб
+        розшифрувати ключ і зіставити його з відповідним сертифікатом.
     text:
       unable-to-get-private-key: Не вдалося отримати закритий ключ.
   stacktrace-prettier:
@@ -6137,6 +6226,7 @@ tools:
     texts:
       message-this-date-is-invalid-for-this-format: Ця дата недійсна для цього формату
       placeholder-put-your-date-string-here: Введіть тут свою дату...
+      format-jalali: Джалалі
       placeholder-invalid-date: Недійсна дата...
       button-add-timezone: Додати часовий пояс
       placeholder-select-timezone: Виберіть часовий пояс...
@@ -6490,6 +6580,17 @@ tools:
     ical-generator:
       texts:
         label-description: Опис
+  unicode-number-converter:
+    title: Конвертер чисел Unicode
+    description: Перетворюйте числа будь-якої писемності (перської, арабської, гінді, китайської, японської, тайської...) на звичайні цифри 0-9, залишаючи решту тексту без змін
+    texts:
+      label-input: Ваш текст
+      placeholder-input: Введіть тут свій текст із числами...
+      label-output: Текст із цифрами 0-9
+      label-chinese-numerals: Китайські та японські числівники (三百二十五 → 325)
+      note-chinese-numerals: Вимкніть для звичайного тексту, де ці символи також входять до складу слів
+      label-separators: Арабські та перські роздільники і знак відсотка (۱۲٬۳۴۵٫۶۷ → 12,345.67)
+      label-styled-numbers: Числа у верхньому та нижньому індексі й у кружечках (x² → x2, ① → 1)
   integer-base-converter:
     texts:
       label-input-number: Введіть номер
@@ -8128,6 +8229,14 @@ tools:
       title-recombined-secret: Рекомбінований секрет
       tag-split-secret: Розділити секрет
       tag-recombine: Рекомбінувати
+  secret-key-generator:
+    title: Генератор секретних ключів
+    description: Згенеруйте випадковий секретний ключ для підпису сесій, токенів або вебхуків із розміром і кодуванням, які потрібні вашому застосунку
+    texts:
+      label-size: Розмір ключа
+      label-size-option: "{bits} біт ({bytes} байт)"
+      label-encoding: Кодування
+      button-generate: Згенерувати новий ключ
   short-urls-expander:
     title: Розширювач коротких URL-адрес
     description: Розгорнути короткі URL-адреси для цільового відображення повних URL-адрес
@@ -8155,10 +8264,7 @@ tools:
       failed: Не вдалося
       no-redirect: Без перенаправлення
       expanded: Розгорнуто
-    externalAccess: Цей інструмент використовує екземпляр CORS Anywhere (за
-      замовчуванням https://cors.outils-libre.org) для надсилання http-запиту
-      HEAD (дані не завантажуються) для отримання HTTP-заголовків та
-      перенаправлень.
+    externalAccess: Цей інструмент надсилає посилання до налаштованого вами екземпляра CORS Anywhere, який виконує HTTP-запит HEAD (дані не завантажуються), щоб отримати HTTP-заголовки та перенаправлення
   amortization-calculator:
     title: Калькулятор амортизації
     description: Розрахуйте графіки амортизації кредиту з щомісячною розбивкою платежів
@@ -8317,11 +8423,13 @@ tools:
     title: Попередній перегляд SVG
     description: Попередній перегляд SVG-файлів
     texts:
+      message-no-svg: SVG ще не завантажено
       title-upload-a-svg-file: Завантажте SVG-файл
       title-raw-svg-content: "Необроблений SVG-контент:"
       placeholder-paste-raw-svg-content-here: Вставити сюди необроблений SVG-контент...
       label-select-background: "Виберіть фон:"
       title-svg-preview: Попередній перегляд SVG
+      tag-invalid-svg: Цей SVG недійсний, тому його неможливо показати.
       tag-const-svgcontent-ref: const svgContent = ref
   tmux-memo:
     title: Шпаргалка по команді Tmux
@@ -10487,6 +10595,130 @@ tools:
       label-input-key: Клавіша введення
       placeholder-paste-ssh-key-here: Вставте сюди SSH-ключ...
       title-output-key: Вихідний ключ
+  password-generator:
+    title: Генератор паролів
+    description: Генеруйте безпечні випадкові паролі локально з налаштовуваними
+      наборами символів та довжиною.
+    uppercase: Великі літери (ABC...)
+    lowercase: Нижній регістр (abc...)
+    numbers: Числа (123...)
+    symbols: Символи (!,
+    length: Довжина пароля
+    count: Кількість паролів для генерації
+    excludeSimilar: Виключити схожі символи (Il1O0o)
+    customCharacters: Додаткові персонажі
+    customCharactersPlaceholder: Додайте власні символи до алфавіту пароля
+    passwordPlaceholder: Ваш пароль...
+    copy: Копіювати
+    refresh: Генерувати нові паролі
+    copied: Пароль скопійовано в буфер обміну
+    linkToPassphraseGenerator: Віддаєте перевагу запам'ятовуваним паролям? Спробуйте
+      генератор парольних фраз
+  matter-qr-code-decoder:
+    title: Декодер QR-кодів Matter
+    description: "Розшифруйте корисне навантаження для адаптації Matter (текст
+      QR-коду MT:...) на його компоненти: код ручного сполучення, пароль,
+      дискримінатор, ідентифікатори постачальників та продуктів, можливості
+      виявлення та додаткові дані."
+    texts:
+      label-matter-qr-code-payload: Корисне навантаження QR-коду Matter
+      placeholder-matter-qr-code-payload: МТ:...
+      hint-qr-code-decoder: Маєте лише зображення QR-коду? Прочитайте його текст за допомогою
+      link-qr-code-decoder: Декодер QR-кодів
+      title-device: Пристрій {0}
+      title-optional-data: Додаткові дані
+      label-manual-pairing-code: Код ручного сполучення
+      label-long-manual-pairing-code: Код ручного сполучення (з ідентифікатором постачальника/продукту)
+      label-passcode: Пароль (PIN-код налаштування)
+      label-discriminator: Дискримінатор
+      label-short-discriminator: Короткий дискримінатор
+      label-vendor-id: Ідентифікатор постачальника
+      label-product-id: Ідентифікатор продукту
+      label-commissioning-flow: Послідовність введення в експлуатацію
+      label-discovery-capabilities: Можливості виявлення
+      label-version: Версія
+      label-raw-payload: Необроблене корисне значення (шістнадцяткове)
+      test-vendor: постачальник тестів
+      none: Жоден
+  look-alike-detector:
+    title: Детектор схожих рис
+    description: Виявляє схожі символи в тексті або URL-адресах Unicode, допомагаючи
+      виявляти потенційні спроби фішингу або візуально схожі символи.
+    externalAccess: нульовий
+    texts:
+      label-reference-optional: "Посилання (необов'язково):"
+      title-result: Результат
+      title-url-analysis: Аналіз URL-адрес
+      label-hostname: Ім'я хоста
+      label-unicode-hostname: Ім'я хоста в Юнікоді
+      label-ascii-punycode: ASCII / Пунікод
+      label-internationalized-domain: Інтернаціоналізований домен
+      label-reference-hostname: Ім'я хоста посилання
+      label-exact-hostname-match: Точна відповідність імені хоста
+      title-detected-issues: Виявлені проблеми
+      title-suspicious-characters: Підозрілі персонажі
+      title-unicode-scripts: Юнікодові скрипти
+      title-look-alike-comparison: Порівняння схожих
+      label-original: Оригінал
+      label-reference: Довідка
+      label-comparable-form: Порівнянна форма
+      label-reference-form: Довідкова форма
+      label-result: Результат
+      tag-url-detector: Детектор URL-адрес
+      tag-unicode-detector: Детектор Юнікоду
+      tag-detect-mixed-unicode-scripts: Виявлення змішаних скриптів Unicode
+      tag-detect-invisible-and-formatting-characters: Виявлення невидимих символів та символів форматування
+      tag-detect-visually-confusable-characters: Виявлення візуально плутаних символів
+      tag-analyze: Аналіз
+      tag-load-example: Приклад завантаження
+      tag-reset: Скинути
+      tag-no-issues-detected-by-the-enabled-checks: Увімкнені перевірки не виявили жодних проблем
+      tag-no-recognized-letter-scripts: Немає розпізнаних літерних шрифтів
+      enter-a-legitimate-domain-or-url-to-compare-against: Введіть легітимний домен або URL-адресу для порівняння.
+      enter-the-expected-text-to-compare-against: Введіть очікуваний текст для порівняння.
+      url-or-domain-to-analyze: "URL-адреса або домен для аналізу:"
+      empty-url: Порожня URL-адреса
+      unsupported-or-invalid-url: Непідтримувана або недійсна URL-адреса
+      internationalized-domain: Інтернаціоналізований домен
+      this-domain-contains-an-idn-label-encoded-using-punycode-internationalized-domains-are-not-inherently-malicious-but-their-characters-should-be-inspected:
+        Цей домен містить мітку IDN, закодовану за допомогою Punycode.
+        Інтернаціоналізовані домени не є шкідливими за своєю суттю, але їхні
+        символи слід перевірити.
+      different-hostname: Інше ім'я хоста
+      the-entered-hostname-differs-from-the-reference-hostname: Введене ім'я хоста відрізняється від імені хоста-посилання.
+      invalid-url: Недійсна URL-адреса
+      enter-a-valid-http-or-https-url-or-hostname: Введіть дійсну URL-адресу HTTP або HTTPS або ім'я хоста.
+      multiple-unicode-scripts: Кілька скриптів Unicode
+      detected-scripts-scripts-join-mixed-scripts-can-indicate-a-spoofing-attempt-although-legitimate-multilingual-text-may-also-use-them:
+        "Виявлені скрипти: {0}. Змішані скрипти можуть свідчити про спробу
+        підробки, хоча легітимний багатомовний текст також може їх
+        використовувати."
+      invisiblecharacters-length-invisible-or-formatting-character-s-were-detected: Виявлено {0} невидимих символів або символів форматування.
+      confusablecharacters-length-potentially-confusing-unicode-character-s-were-detected: Виявлено {0} потенційно заплутаних символів Unicode.
+      text-to-analyze: "Текст для аналізу:"
+      text-to-analyze-placeholder: Введіть текст, що містить символи Юнікоду
+      invisible-characters-detected: Виявлено невидимі символи
+      confusable-unicode-characters: Змішані символи Unicode
+      potential-impersonation-detected: Виявлено потенційну імітацію себе за іншу особу
+      the-entered-value-differs-from-the-reference-but-produces-the-same-normalized-look-alike-form:
+        Введене значення відрізняється від посилання, але створює таку ж
+        нормалізовану схожу форму.
+      high-risk-indicators-detected: Виявлені показники високого ризику
+      potentially-suspicious-content: Потенційно підозрілий контент
+      no-suspicious-indicators-detected: Підозрілих ознак не виявлено
+      one-or-more-significant-warning-indicators-were-detected: Виявлено один або декілька важливих попереджувальних індикаторів.
+      some-characteristics-require-additional-verification: Деякі характеристики потребують додаткової перевірки.
+      no-issues-were-found-by-the-enabled-checks-this-does-not-establish-that-the-content-is-safe:
+        Увімкнені перевірки не виявили жодних проблем. Це не підтверджує безпеку
+        вмісту.
+      position: Позиція
+      character: Персонаж
+      code-point: Кодова точка
+      script: Сценарій
+      similar-to: Схоже на
+      invisible: Невидимий
+      yes: Так
+      no: Ні
 spanCopyable:
   copy: Копіювати в буфер обміну
   copied: Скопійовано!

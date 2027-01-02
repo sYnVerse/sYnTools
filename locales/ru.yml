@@ -2411,6 +2411,91 @@ tools:
       label-language: "Язык:"
       label-curl-language-equivalent: "Эквивалент языка Curl:"
       label-warnings: "Предупреждения:"
+  loan-calculator:
+    title: Кредитный калькулятор
+    description: Рассчитайте платежи, проценты и полный график погашения кредита с учетом дополнительных платежей, комиссий, периодов выплаты только процентов и дат по григорианскому или персидскому календарю (джалали). Также находит сумму, срок или ставку по размеру платежа
+    texts:
+      title-loan: Кредит
+      title-more-options: Дополнительные параметры
+      title-extra-payments: Дополнительные платежи
+      title-summary: Итоги
+      title-schedule: График платежей
+      label-type: Тип кредита
+      label-unknown: Что рассчитать
+      label-amount: Сумма кредита
+      label-rate: Годовая процентная ставка
+      label-term: Срок
+      label-duration: "Платежей: {payments} (лет: {years}, месяцев: {months})"
+      label-regular-payment: Регулярный платеж
+      label-first-payment: Первый платеж
+      label-frequency: Периодичность платежей
+      label-currency: Валюта
+      label-no-currency: Не указана
+      label-calendar: Календарь
+      label-start-date: Дата начала
+      label-first-payment-date: Дата первого платежа
+      label-interest-only-payments: Число первых платежей только по процентам
+      label-day-count: Метод подсчета дней
+      label-upfront-fee: Комиссии в начале
+      label-payment-fee: Комиссии с каждым платежом
+      label-end-of-month: Платить в последний день месяца
+      label-extra-amount: Сумма
+      label-extra-date: Дата
+      label-extra-first-date: Первая дата
+      label-extra-frequency: Периодичность
+      label-extra-count: Сколько раз
+      label-last-payment-date: Дата последнего платежа
+      label-total-interest: Всего процентов
+      label-total-fees: Всего комиссий
+      label-total-paid: Всего выплачено
+      label-remaining-balance: Остаток долга в конце срока
+      label-effective-rate: Эффективная годовая ставка с учетом комиссий
+      label-interest-saved: Экономия на процентах благодаря доп. платежам
+      label-payments-saved: На сколько меньше платежей
+      placeholder-first-payment-date: Через один период после начала
+      placeholder-extra-count: До конца
+      option-annuity: Равные платежи (аннуитет)
+      option-linear: Равные доли основного долга (дифференцированные платежи)
+      option-interest-only: Только проценты
+      option-years: Годы
+      option-months: Месяцы
+      option-once: Один раз
+      option-monthly: Ежемесячно
+      option-quarterly: Каждые 3 месяца
+      option-half-yearly: Каждые 6 месяцев
+      option-yearly: Ежегодно
+      option-gregorian: Григорианский
+      option-jalali: Джалали (персидский)
+      option-30e-360-isda: Месяцы по 30 дней (30E/360 ISDA)
+      option-30e-360: Месяцы по 30 дней, фактический февраль (30E/360)
+      option-actual-365: Фактические дни / 365
+      option-actual-360: Фактические дни / 360
+      option-actual-actual: Фактические дни / фактический год
+      option-shorter-term: Погасить кредит раньше
+      option-lower-payment: Уменьшить следующие платежи
+      option-by-payment: По платежам
+      option-by-year: По годам
+      column-date: Дата
+      column-year: Год
+      column-payment: Платеж
+      column-interest: Проценты
+      column-principal: Основной долг
+      column-extra: Дополнительный платеж
+      column-balance: Остаток долга
+      button-add-extra-payment: Добавить дополнительный платеж
+      button-remove: Удалить
+      button-reset: Сбросить
+      button-download-csv: Скачать CSV
+      message-invalid-date: Эта дата недействительна. Используйте формат вида 2026-12-30 или 1405/10/09
+      message-first-payment-before-start: Первый платеж должен быть позже даты начала кредита
+      message-extra-before-start: Дополнительный платеж должен быть позже даты начала кредита
+      message-invalid-amount: Сумма кредита должна быть больше 0
+      message-invalid-rate: Процентная ставка должна быть от 0 до 1000
+      message-invalid-payment: Регулярный платеж должен быть больше 0
+      message-invalid-term: Срок должен давать от 1 до {max} платежей
+      message-invalid-interest-only: Платежей только по процентам должно быть меньше, чем всего платежей
+      message-payment-too-low: Этот платеж слишком мал, чтобы когда-либо погасить кредит
+      message-no-rate: Эти платежи в сумме даже не достигают суммы кредита
   currency-converter:
     title: Конвертер валют
     description: Конвертируйте значения валют с использованием
@@ -4774,26 +4859,30 @@ tools:
     texts:
       label-file: Файл
       label-content: Содержание
-      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: "Перетащите сюда файл PEM, DER, JKS или PKCS#12"
+      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: Перетащите сюда файл PEM, DER, JKS или PKCS#12
       label-paste-your-certificate-store: "Вставьте свой сертификат/хранилище:"
       placeholder-your-certificate-store: Ваш сертификат/магазин...
       label-passphrase-for-encrypted-certificate-store: "Парольная фраза (для зашифрованного сертификата/хранилища):"
       placeholder-passphrase-for-encrypted-certificate-store: Парольная фраза (для зашифрованного сертификата/хранилища)...
       label-key-pem: Ключ (PEM)
       label-certificate-pem: Сертификат (PEM)
-      title-input: "Входные данные"
-      tag-please-provide-an-input: "Пожалуйста, предоставьте входные данные."
+      title-input: Входные данные
+      tag-please-provide-an-input: Пожалуйста, предоставьте входные данные.
       status-file-loaded: "Файл загружен: {file}"
-      status-content-loaded: "Содержимое загружено"
-      status-file-unreadable: "Не удалось прочитать файл {file}"
-      status-content-unreadable: "Не удалось прочитать содержимое"
-      status-unreadable-hint: "Убедитесь, что файл имеет формат PEM, DER, JKS или PKCS#12, и введите парольную фразу, если файл зашифрован."
-      status-entries-found: "Сертификаты не найдены | Найден 1 сертификат | Найдено сертификатов: {count}"
-      label-chain: "Цепочка сертификатов (1 сертификат) | Цепочка сертификатов (число сертификатов: {count})"
-      label-untitled-certificate: "Сертификат"
-      label-private-key: "Закрытый ключ"
+      status-content-loaded: Содержимое загружено
+      status-file-unreadable: Не удалось прочитать файл {file}
+      status-content-unreadable: Не удалось прочитать содержимое
+      status-unreadable-hint: Убедитесь, что файл имеет формат PEM, DER, JKS или
+        PKCS#12, и введите парольную фразу, если файл зашифрован.
+      status-entries-found: "Сертификаты не найдены | Найден 1 сертификат | Найдено
+        сертификатов: {count}"
+      label-chain: "Цепочка сертификатов (1 сертификат) | Цепочка сертификатов (число
+        сертификатов: {count})"
+      label-untitled-certificate: Сертификат
+      label-private-key: Закрытый ключ
       status-keys-found: "1 закрытый ключ | Закрытых ключей: {count}"
-      key-encrypted-hint: "Этот ключ зашифрован. Введите его парольную фразу, чтобы расшифровать ключ и сопоставить его с соответствующим сертификатом."
+      key-encrypted-hint: Этот ключ зашифрован. Введите его парольную фразу, чтобы
+        расшифровать ключ и сопоставить его с соответствующим сертификатом.
     text:
       unable-to-get-private-key: Не удалось получить закрытый ключ.
   stacktrace-prettier:
@@ -6167,6 +6256,7 @@ tools:
     texts:
       message-this-date-is-invalid-for-this-format: Эта дата недопустима для этого формата.
       placeholder-put-your-date-string-here: Введите здесь строку даты...
+      format-jalali: Джалали
       placeholder-invalid-date: Неверная дата...
       button-add-timezone: Добавить часовой пояс
       placeholder-select-timezone: Выберите часовой пояс...
@@ -6517,6 +6607,17 @@ tools:
     ical-generator:
       texts:
         label-description: Описание
+  unicode-number-converter:
+    title: Конвертер чисел Unicode
+    description: Преобразуйте числа любой письменности (персидской, арабской, хинди, китайской, японской, тайской...) в обычные цифры 0-9, оставив остальной текст без изменений
+    texts:
+      label-input: Ваш текст
+      placeholder-input: Введите здесь свой текст с числами...
+      label-output: Текст с цифрами 0-9
+      label-chinese-numerals: Китайские и японские числительные (三百二十五 → 325)
+      note-chinese-numerals: Отключите для обычного текста, где эти символы также входят в состав слов
+      label-separators: Арабские и персидские разделители и знак процента (۱۲٬۳۴۵٫۶۷ → 12,345.67)
+      label-styled-numbers: Числа в верхнем и нижнем индексе и в кружках (x² → x2, ① → 1)
   integer-base-converter:
     texts:
       label-input-number: Введите число
@@ -8161,6 +8262,14 @@ tools:
       title-recombined-secret: Рекомбинированный секрет
       tag-split-secret: Разделить секрет
       tag-recombine: Рекомбинировать
+  secret-key-generator:
+    title: Генератор секретных ключей
+    description: Сгенерируйте случайный секретный ключ для подписи сессий, токенов или вебхуков с размером и кодировкой, которые нужны вашему приложению
+    texts:
+      label-size: Размер ключа
+      label-size-option: "{bits} бит ({bytes} байт)"
+      label-encoding: Кодировка
+      button-generate: Сгенерировать новый ключ
   short-urls-expander:
     title: Расширитель коротких URL-адресов
     description: Расширьте короткие URL-адреса, чтобы использовать полные URL-адреса
@@ -8188,9 +8297,7 @@ tools:
       failed: Неуспешный
       no-redirect: Перенаправление отсутствует
       expanded: Расширенный
-    externalAccess: Этот инструмент использует экземпляр CORS Anywhere (по
-      умолчанию, https://cors.outils-libre.org) для отправки HTTP-запроса HEAD
-      (без загрузки данных) с целью получения HTTP-заголовков и перенаправлений.
+    externalAccess: Этот инструмент отправляет ссылки в настроенный вами экземпляр CORS Anywhere, который выполняет HTTP-запрос HEAD (данные не загружаются), чтобы получить HTTP-заголовки и перенаправления
   amortization-calculator:
     title: Калькулятор амортизации
     description: Рассчитайте график амортизации кредита с разбивкой по ежемесячным платежам.
@@ -8348,11 +8455,13 @@ tools:
     title: Предварительный просмотр SVG
     description: Предварительный просмотр SVG-файлов
     texts:
+      message-no-svg: SVG еще не загружен
       title-upload-a-svg-file: Загрузите SVG-файл
       title-raw-svg-content: "Исходный SVG-контент:"
       placeholder-paste-raw-svg-content-here: Вставьте сюда исходный SVG-контент...
       label-select-background: "Выберите фон:"
       title-svg-preview: Предварительный просмотр SVG
+      tag-invalid-svg: Этот SVG недействителен, поэтому его невозможно отобразить.
       tag-const-svgcontent-ref: const svgContent = ref
   tmux-memo:
     title: Шпаргалка по командам Tmux
@@ -10546,6 +10655,130 @@ tools:
       label-input-key: Клавиша ввода
       placeholder-paste-ssh-key-here: Вставьте SSH-ключ сюда...
       title-output-key: Выходной ключ
+  password-generator:
+    title: Генератор паролей
+    description: Генерируйте безопасные случайные пароли локально с настраиваемым
+      набором символов и длиной.
+    uppercase: Заглавные буквы (ABC...)
+    lowercase: Строчные буквы (abc...)
+    numbers: Числа (123...)
+    symbols: Символы (!,
+    length: длина пароля
+    count: Количество паролей для генерации
+    excludeSimilar: Исключить похожие символы (Il1O0o)
+    customCharacters: Дополнительные персонажи
+    customCharactersPlaceholder: Добавьте свои собственные символы в алфавит паролей.
+    passwordPlaceholder: Ваш пароль...
+    copy: Копия
+    refresh: Сгенерировать новые пароли
+    copied: Пароль скопирован в буфер обмена
+    linkToPassphraseGenerator: Предпочитаете запоминающиеся пароли? Попробуйте генератор кодовых фраз.
+  matter-qr-code-decoder:
+    title: Декодер QR-кодов Matter
+    description: "Расшифруйте полезную нагрузку для регистрации в Matter (текст
+      QR-кода MT:...) и разложите ее на составляющие: код для ручного
+      сопряжения, пароль, дискриминатор, идентификаторы поставщика и продукта,
+      возможности обнаружения и дополнительные данные."
+    texts:
+      label-matter-qr-code-payload: Полезная нагрузка QR-кода Matter
+      placeholder-matter-qr-code-payload: МТ:...
+      hint-qr-code-decoder: Есть только изображение QR-кода? Прочитайте его текст с помощью...
+      link-qr-code-decoder: Декодер QR-кода
+      title-device: Устройство {0}
+      title-optional-data: Дополнительные данные
+      label-manual-pairing-code: Код сопряжения, вводимый вручную
+      label-long-manual-pairing-code: Код сопряжения, вводимый вручную (с идентификатором поставщика/продукта)
+      label-passcode: Код доступа (установка PIN-кода)
+      label-discriminator: Дискриминатор
+      label-short-discriminator: Короткий дискриминатор
+      label-vendor-id: Идентификатор поставщика
+      label-product-id: Идентификатор продукта
+      label-commissioning-flow: Процесс ввода в эксплуатацию
+      label-discovery-capabilities: Возможности обнаружения
+      label-version: Версия
+      label-raw-payload: Исходный набор данных (в шестнадцатеричном формате)
+      test-vendor: поставщик тестирования
+      none: Никто
+  look-alike-detector:
+    title: Детектор сходства
+    description: Обнаруживает похожие символы в тексте Unicode или URL-адресах,
+      помогая выявлять потенциальные фишинговые атаки или визуально схожие
+      символы.
+    externalAccess: нулевой
+    texts:
+      label-reference-optional: "Ссылка (необязательно):"
+      title-result: Результат
+      title-url-analysis: Анализ URL-адресов
+      label-hostname: Имя хоста
+      label-unicode-hostname: Имя хоста в формате Unicode
+      label-ascii-punycode: ASCII / Punycode
+      label-internationalized-domain: Интернационализированный домен
+      label-reference-hostname: Укажите имя хоста
+      label-exact-hostname-match: Точное совпадение имени хоста
+      title-detected-issues: Выявленные проблемы
+      title-suspicious-characters: Подозрительные персонажи
+      title-unicode-scripts: Скрипты Юникода
+      title-look-alike-comparison: Сравнение похожих товаров
+      label-original: Оригинал
+      label-reference: Ссылка
+      label-comparable-form: Сравнимая форма
+      label-reference-form: Форма для рекомендаций
+      label-result: Результат
+      tag-url-detector: Детектор URL-адресов
+      tag-unicode-detector: Детектор Юникода
+      tag-detect-mixed-unicode-scripts: Обнаружение смешанных шрифтов Unicode
+      tag-detect-invisible-and-formatting-characters: Обнаружение невидимых и форматирующих символов.
+      tag-detect-visually-confusable-characters: Обнаружение визуально неоднозначных символов
+      tag-analyze: Анализ
+      tag-load-example: Пример загрузки
+      tag-reset: Перезагрузить
+      tag-no-issues-detected-by-the-enabled-checks: Включенные проверки не выявили никаких проблем.
+      tag-no-recognized-letter-scripts: Не существует признанных шрифтов для написания писем.
+      enter-a-legitimate-domain-or-url-to-compare-against: Введите легитимный домен или URL-адрес для сравнения.
+      enter-the-expected-text-to-compare-against: Введите ожидаемый текст для сравнения.
+      url-or-domain-to-analyze: "URL или домен для анализа:"
+      empty-url: Пустой URL
+      unsupported-or-invalid-url: Неподдерживаемый или недействительный URL-адрес
+      internationalized-domain: Интернационализированный домен
+      this-domain-contains-an-idn-label-encoded-using-punycode-internationalized-domains-are-not-inherently-malicious-but-their-characters-should-be-inspected:
+        Этот домен содержит метку IDN, закодированную с помощью Punycode.
+        Интернационализированные домены сами по себе не являются вредоносными,
+        но их символы следует проверять.
+      different-hostname: Другое имя хоста
+      the-entered-hostname-differs-from-the-reference-hostname: Введенное имя хоста отличается от эталонного имени хоста.
+      invalid-url: Неверный URL
+      enter-a-valid-http-or-https-url-or-hostname: Введите действительный HTTP или HTTPS URL-адрес или имя хоста.
+      multiple-unicode-scripts: Множество символов Unicode
+      detected-scripts-scripts-join-mixed-scripts-can-indicate-a-spoofing-attempt-although-legitimate-multilingual-text-may-also-use-them:
+        "Обнаружено скриптов: {0}. Использование смешанных скриптов может
+        указывать на попытку подмены, хотя легитимный многоязычный текст также
+        может их использовать."
+      invisiblecharacters-length-invisible-or-formatting-character-s-were-detected: Обнаружены невидимые или форматирующие символы {0}.
+      confusablecharacters-length-potentially-confusing-unicode-character-s-were-detected: Обнаружены потенциально вводящие в заблуждение символы Юникода (0).
+      text-to-analyze: "Текст для анализа:"
+      text-to-analyze-placeholder: Введите текст, содержащий символы Юникода.
+      invisible-characters-detected: Обнаружены невидимые символы
+      confusable-unicode-characters: Символы Юникода, которые легко спутать друг с другом
+      potential-impersonation-detected: Выявлена потенциальная попытка выдачи себя за другое лицо.
+      the-entered-value-differs-from-the-reference-but-produces-the-same-normalized-look-alike-form:
+        Введенное значение отличается от эталонного, но дает тот же
+        нормализованный аналог.
+      high-risk-indicators-detected: Выявлены индикаторы высокого риска
+      potentially-suspicious-content: Потенциально подозрительный контент
+      no-suspicious-indicators-detected: Подозрительных признаков не обнаружено.
+      one-or-more-significant-warning-indicators-were-detected: Были выявлены один или несколько значимых предупреждающих индикаторов.
+      some-characteristics-require-additional-verification: Некоторые характеристики требуют дополнительной проверки.
+      no-issues-were-found-by-the-enabled-checks-this-does-not-establish-that-the-content-is-safe:
+        Включенные проверки не выявили никаких проблем. Это не означает, что
+        контент безопасен.
+      position: Позиция
+      character: Характер
+      code-point: Кодовая точка
+      script: Сценарий
+      similar-to: Аналогично
+      invisible: Невидимый
+      yes: Да
+      no: Нет
 spanCopyable:
   copy: Копировать в буфер обмена
   copied: Скопировано!
