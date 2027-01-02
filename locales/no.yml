@@ -2260,6 +2260,91 @@ tools:
       label-language: "Språk:"
       label-curl-language-equivalent: "Ekvivalent med krøllspråk:"
       label-warnings: "Advarsler:"
+  loan-calculator:
+    title: Lånekalkulator
+    description: Beregn betalinger, renter og full nedbetalingsplan for et lån, med ekstra innbetalinger, gebyrer, avdragsfrie perioder og gregorianske eller persiske datoer. Finner også beløp, løpetid eller rente ut fra et terminbeløp
+    texts:
+      title-loan: Lån
+      title-more-options: Flere alternativer
+      title-extra-payments: Ekstra innbetalinger
+      title-summary: Sammendrag
+      title-schedule: Nedbetalingsplan
+      label-type: Lånetype
+      label-unknown: Verdi som skal beregnes
+      label-amount: Lånebeløp
+      label-rate: Årlig rente
+      label-term: Løpetid
+      label-duration: "{payments} betalinger ({years} år, {months} måneder)"
+      label-regular-payment: Terminbeløp
+      label-first-payment: Første terminbeløp
+      label-frequency: Betalingsfrekvens
+      label-currency: Valuta
+      label-no-currency: Ingen
+      label-calendar: Kalender
+      label-start-date: Startdato
+      label-first-payment-date: Første betalingsdato
+      label-interest-only-payments: Avdragsfrie terminer i starten
+      label-day-count: Dagberegningsmetode
+      label-upfront-fee: Gebyrer ved oppstart
+      label-payment-fee: Gebyrer per termin
+      label-end-of-month: Betal den siste dagen i måneden
+      label-extra-amount: Beløp
+      label-extra-date: Dato
+      label-extra-first-date: Første dato
+      label-extra-frequency: Frekvens
+      label-extra-count: Antall ganger
+      label-last-payment-date: Siste betalingsdato
+      label-total-interest: Totale renter
+      label-total-fees: Totale gebyrer
+      label-total-paid: Totalt betalt
+      label-remaining-balance: Gjenstående gjeld ved slutten
+      label-effective-rate: Effektiv årsrente, med gebyrer
+      label-interest-saved: Renter spart med ekstra innbetalinger
+      label-payments-saved: Færre betalinger
+      placeholder-first-payment-date: Én periode etter start
+      placeholder-extra-count: Til slutten
+      option-annuity: Like terminbeløp (annuitetslån)
+      option-linear: Like avdrag (serielån)
+      option-interest-only: Bare renter (avdragsfritt)
+      option-years: År
+      option-months: Måneder
+      option-once: Én gang
+      option-monthly: Månedlig
+      option-quarterly: Hver 3. måned
+      option-half-yearly: Hver 6. måned
+      option-yearly: Årlig
+      option-gregorian: Gregoriansk
+      option-jalali: Jalali (persisk)
+      option-30e-360-isda: Måneder på 30 dager (30E/360 ISDA)
+      option-30e-360: Måneder på 30 dager, faktisk februar (30E/360)
+      option-actual-365: Faktiske dager / 365
+      option-actual-360: Faktiske dager / 360
+      option-actual-actual: Faktiske dager / faktisk år
+      option-shorter-term: Avslutt lånet tidligere
+      option-lower-payment: Senk de neste terminbeløpene
+      option-by-payment: Per betaling
+      option-by-year: Per år
+      column-date: Dato
+      column-year: År
+      column-payment: Betaling
+      column-interest: Renter
+      column-principal: Avdrag
+      column-extra: Ekstra innbetaling
+      column-balance: Restgjeld
+      button-add-extra-payment: Legg til en ekstra innbetaling
+      button-remove: Fjern
+      button-reset: Tilbakestill
+      button-download-csv: Last ned CSV
+      message-invalid-date: Denne datoen er ikke gyldig. Bruk en form som 2026-12-30 eller 1405/10/09
+      message-first-payment-before-start: Den første betalingen må komme etter at lånet starter
+      message-extra-before-start: Den ekstra innbetalingen må komme etter at lånet starter
+      message-invalid-amount: Lånebeløpet må være større enn 0
+      message-invalid-rate: Renten må være mellom 0 og 1000
+      message-invalid-payment: Terminbeløpet må være større enn 0
+      message-invalid-term: Løpetiden må gi mellom 1 og {max} betalinger
+      message-invalid-interest-only: Det må være færre avdragsfrie terminer enn betalinger
+      message-payment-too-low: Dette terminbeløpet er for lavt til at lånet noen gang blir nedbetalt
+      message-no-rate: Summen av disse betalingene når ikke engang opp til lånebeløpet
   currency-converter:
     title: Valutakonverterer
     description: Konverter valutaverdier ved hjelp av
@@ -5466,6 +5551,7 @@ tools:
     texts:
       message-this-date-is-invalid-for-this-format: Denne datoen er ugyldig for dette formatet
       placeholder-put-your-date-string-here: Sett inn datoen din her...
+      format-jalali: Jalali
       placeholder-invalid-date: Ugyldig dato...
       button-add-timezone: Legg til tidssone
       placeholder-select-timezone: Velg en tidssone...
@@ -5549,26 +5635,29 @@ tools:
     texts:
       label-file: Fil
       label-content: Innhold
-      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: "Dra og slipp en PEM-, DER-, JKS- eller PKCS#12-fil hit"
+      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: Dra og slipp en PEM-, DER-, JKS- eller PKCS#12-fil hit
       label-paste-your-certificate-store: "Lim inn sertifikatet/butikken din:"
       placeholder-your-certificate-store: Ditt sertifikat/butikk...
       label-passphrase-for-encrypted-certificate-store: "Passordfrase (for kryptert sertifikat/lagring):"
       placeholder-passphrase-for-encrypted-certificate-store: Passordfrase (for kryptert sertifikat/lagring)...
       label-key-pem: Nøkkel (PEM)
       label-certificate-pem: Sertifikat (PEM)
-      title-input: "Inndata"
-      tag-please-provide-an-input: "Vennligst oppgi inndata."
+      title-input: Inndata
+      tag-please-provide-an-input: Vennligst oppgi inndata.
       status-file-loaded: "Fil lastet inn: {file}"
-      status-content-loaded: "Innhold lastet inn"
-      status-file-unreadable: "Kunne ikke lese {file}"
-      status-content-unreadable: "Kunne ikke lese innholdet"
-      status-unreadable-hint: "Kontroller at filen er i PEM-, DER-, JKS- eller PKCS#12-format, og skriv inn passfrasen hvis filen er kryptert."
-      status-entries-found: "Ingen sertifikater funnet | 1 sertifikat funnet | {count} sertifikater funnet"
-      label-chain: "Sertifikatkjede (1 sertifikat) | Sertifikatkjede ({count} sertifikater)"
-      label-untitled-certificate: "Sertifikat"
-      label-private-key: "Privat nøkkel"
-      status-keys-found: "1 privat nøkkel | {count} private nøkler"
-      key-encrypted-hint: "Denne nøkkelen er kryptert. Skriv inn passfrasen for å dekryptere den og koble den til det tilhørende sertifikatet."
+      status-content-loaded: Innhold lastet inn
+      status-file-unreadable: Kunne ikke lese {file}
+      status-content-unreadable: Kunne ikke lese innholdet
+      status-unreadable-hint: Kontroller at filen er i PEM-, DER-, JKS- eller
+        PKCS#12-format, og skriv inn passfrasen hvis filen er kryptert.
+      status-entries-found: Ingen sertifikater funnet | 1 sertifikat funnet | {count}
+        sertifikater funnet
+      label-chain: Sertifikatkjede (1 sertifikat) | Sertifikatkjede ({count} sertifikater)
+      label-untitled-certificate: Sertifikat
+      label-private-key: Privat nøkkel
+      status-keys-found: 1 privat nøkkel | {count} private nøkler
+      key-encrypted-hint: Denne nøkkelen er kryptert. Skriv inn passfrasen for å
+        dekryptere den og koble den til det tilhørende sertifikatet.
     text:
       unable-to-get-private-key: Klarte ikke å hente privatnøkkel.
   sip-auth:
@@ -6249,6 +6338,17 @@ tools:
         failed-to-merge-e-n-nwith-input-input: "Kunne ikke slå sammen: {0}\\n\\nMed inndata: {1}"
     text:
       regenerate-uids: Regenerer UID-er
+  unicode-number-converter:
+    title: Konvertering av Unicode-tall
+    description: Konverter tall fra alle skriftsystemer (persisk, arabisk, hindi, kinesisk, japansk, thai...) til de vanlige sifrene 0-9, og behold resten av teksten som den er
+    texts:
+      label-input: Teksten din
+      placeholder-input: Skriv inn teksten din med tall her...
+      label-output: Tekst med sifrene 0-9
+      label-chinese-numerals: Kinesiske og japanske talltegn (三百二十五 → 325)
+      note-chinese-numerals: Slå av dette for vanlig tekst, der disse tegnene også er en del av ord
+      label-separators: Arabiske og persiske skilletegn og prosenttegn (۱۲٬۳۴۵٫۶۷ → 12,345.67)
+      label-styled-numbers: Tall som er hevet, senket eller i sirkel (x² → x2, ① → 1)
   integer-base-converter:
     texts:
       label-input-number: Inndatanummer
@@ -8097,6 +8197,14 @@ tools:
       title-recombined-secret: Rekombinert hemmelighet
       tag-split-secret: Del hemmeligheten
       tag-recombine: Rekombiner
+  secret-key-generator:
+    title: Generator for hemmelige nøkler
+    description: Generer en tilfeldig hemmelig nøkkel for å signere økter, tokener eller webhooks, med den størrelsen og kodingen applikasjonen din trenger
+    texts:
+      label-size: Nøkkelstørrelse
+      label-size-option: "{bits} biter ({bytes} byte)"
+      label-encoding: Koding
+      button-generate: Generer ny nøkkel
   short-urls-expander:
     title: Utvider for korte URL-er
     description: Utvid korte nettadresser for å målrette mot fullstendige nettadresser
@@ -8124,9 +8232,7 @@ tools:
       failed: Mislyktes
       no-redirect: Ingen omdirigering
       expanded: Utvidet
-    externalAccess: Dette verktøyet bruker en CORS Anywhere-instans (som standard
-      https://cors.outils-libre.org) for å sende en HEAD http-forespørsel (ingen
-      data lastet ned) for å hente HTTP-overskrifter og omdirigeringer.
+    externalAccess: Dette verktøyet sender lenkene til CORS Anywhere-instansen du har konfigurert, som gjør en HEAD-forespørsel over HTTP (ingen data lastes ned) for å hente HTTP-hoder og omdirigeringer
   amortization-calculator:
     title: Amortiseringskalkulator
     description: Beregn låneavdragsplaner med månedlige betalingsfordelinger
@@ -8283,11 +8389,13 @@ tools:
     title: SVG-forhåndsvisning
     description: Forhåndsvis SVG-filer
     texts:
+      message-no-svg: Ingen SVG er lastet inn ennå
       title-upload-a-svg-file: Last opp en SVG-fil
       title-raw-svg-content: "Rå SVG-innhold:"
       placeholder-paste-raw-svg-content-here: Lim inn rått SVG-innhold her ...
       label-select-background: "Velg bakgrunn:"
       title-svg-preview: SVG-forhåndsvisning
+      tag-invalid-svg: Denne SVG-en er ikke gyldig, så den kan ikke vises.
       tag-const-svgcontent-ref: const svgInnhold = ref
   tmux-memo:
     title: Tmux-kommando-jukseark
@@ -10441,6 +10549,128 @@ tools:
       label-input-key: Inndatatast
       placeholder-paste-ssh-key-here: Lim inn SSH-nøkkelen her...
       title-output-key: Utgangsnøkkel
+  password-generator:
+    title: Passordgenerator
+    description: Generer sikre, tilfeldige passord lokalt med tilpassbare tegnsett
+      og lengde.
+    uppercase: Store bokstaver (ABC...)
+    lowercase: Små bokstaver (abc...)
+    numbers: Tall (123...)
+    symbols: Symboler (!,
+    length: Passordlengde
+    count: Antall passord som skal genereres
+    excludeSimilar: Ekskluder lignende tegn (Il1O0o)
+    customCharacters: Ytterligere tegn
+    customCharactersPlaceholder: Legg til dine egne tegn i passordalfabetet
+    passwordPlaceholder: Passordet ditt...
+    copy: Kopiere
+    refresh: Generer nye passord
+    copied: Passord kopiert til utklippstavlen
+    linkToPassphraseGenerator: Foretrekker du minneverdige passord? Prøv passordgeneratoren
+  matter-qr-code-decoder:
+    title: Matter QR-kodedekoder
+    description: "Dekoder en onboarding-nyttelast for Matter (MT:... QR-kodetekst)
+      til dens komponenter: manuell paringskode, passord, diskriminator,
+      leverandør- og produkt-ID-er, oppdagelsesmuligheter og valgfrie data."
+    texts:
+      label-matter-qr-code-payload: Nyttelast for Matter QR-kode
+      placeholder-matter-qr-code-payload: MT:...
+      hint-qr-code-decoder: Har du bare bildet av QR-koden? Les teksten med
+      link-qr-code-decoder: QR-kodedekoder
+      title-device: Enhet {0}
+      title-optional-data: Valgfrie data
+      label-manual-pairing-code: Manuell paringskode
+      label-long-manual-pairing-code: Manuell paringskode (med leverandør-/produkt-ID)
+      label-passcode: Passord (oppsett-PIN)
+      label-discriminator: Diskriminator
+      label-short-discriminator: Kort diskriminator
+      label-vendor-id: Leverandør-ID
+      label-product-id: Produkt-ID
+      label-commissioning-flow: Igangkjøringsflyt
+      label-discovery-capabilities: Oppdagingsmuligheter
+      label-version: Versjon
+      label-raw-payload: Rå nyttelast (heks)
+      test-vendor: testleverandør
+      none: Ingen
+  look-alike-detector:
+    title: Look Alike-detektor
+    description: Oppdager lignende tegn i Unicode-tekst eller URL-er, noe som bidrar
+      til å identifisere potensielle phishing-forsøk eller visuelt like tegn.
+    externalAccess: "null"
+    texts:
+      label-reference-optional: "Referanse (valgfritt):"
+      title-result: Resultat
+      title-url-analysis: URL-analyse
+      label-hostname: Vertsnavn
+      label-unicode-hostname: Unicode-vertsnavn
+      label-ascii-punycode: ASCII / Punycode
+      label-internationalized-domain: Internasjonalisert domene
+      label-reference-hostname: Referansevertsnavn
+      label-exact-hostname-match: Nøyaktig vertsnavn-samsvar
+      title-detected-issues: Oppdagede problemer
+      title-suspicious-characters: Mistenkelige karakterer
+      title-unicode-scripts: Unicode-skript
+      title-look-alike-comparison: Look-alike-sammenligning
+      label-original: Opprinnelig
+      label-reference: Referanse
+      label-comparable-form: Sammenlignbar form
+      label-reference-form: Referanseskjema
+      label-result: Resultat
+      tag-url-detector: URL-detektor
+      tag-unicode-detector: Unicode-detektor
+      tag-detect-mixed-unicode-scripts: Oppdag blandede Unicode-skript
+      tag-detect-invisible-and-formatting-characters: Oppdag usynlige og formateringstegn
+      tag-detect-visually-confusable-characters: Oppdag visuelt forvirrende tegn
+      tag-analyze: Analysere
+      tag-load-example: Last inn eksempel
+      tag-reset: Tilbakestill
+      tag-no-issues-detected-by-the-enabled-checks: Ingen problemer oppdaget av de aktiverte kontrollene
+      tag-no-recognized-letter-scripts: Ingen gjenkjente bokstavskript
+      enter-a-legitimate-domain-or-url-to-compare-against: Skriv inn et legitimt domene eller en URL å sammenligne mot.
+      enter-the-expected-text-to-compare-against: Skriv inn den forventede teksten å sammenligne mot.
+      url-or-domain-to-analyze: "URL eller domene som skal analyseres:"
+      empty-url: Tom nettadresse
+      unsupported-or-invalid-url: Ugyldig eller ikke støttet URL
+      internationalized-domain: Internasjonalisert domene
+      this-domain-contains-an-idn-label-encoded-using-punycode-internationalized-domains-are-not-inherently-malicious-but-their-characters-should-be-inspected:
+        Dette domenet inneholder en IDN-etikett kodet med Punycode.
+        Internasjonaliserte domener er ikke iboende skadelige, men tegnene deres
+        bør inspiseres.
+      different-hostname: Ulike vertsnavn
+      the-entered-hostname-differs-from-the-reference-hostname: Det angitte vertsnavnet er forskjellig fra referansevertsnavnet.
+      invalid-url: Ugyldig nettadresse
+      enter-a-valid-http-or-https-url-or-hostname: Skriv inn en gyldig HTTP- eller HTTPS-URL eller et gyldig vertsnavn.
+      multiple-unicode-scripts: Flere Unicode-skript
+      detected-scripts-scripts-join-mixed-scripts-can-indicate-a-spoofing-attempt-although-legitimate-multilingual-text-may-also-use-them:
+        "Oppdagede skript: {0}. Blandede skript kan indikere et
+        forfalskningsforsøk, selv om legitim flerspråklig tekst også kan bruke
+        dem."
+      invisiblecharacters-length-invisible-or-formatting-character-s-were-detected: "{0} usynlige tegn eller formateringstegn ble oppdaget."
+      confusablecharacters-length-potentially-confusing-unicode-character-s-were-detected: "{0} potensielt forvirrende Unicode-tegn ble oppdaget."
+      text-to-analyze: "Tekst som skal analyseres:"
+      text-to-analyze-placeholder: Skriv inn tekst som inneholder Unicode-tegn
+      invisible-characters-detected: Usynlige tegn oppdaget
+      confusable-unicode-characters: Forvirrende Unicode-tegn
+      potential-impersonation-detected: Potensiell etterligning oppdaget
+      the-entered-value-differs-from-the-reference-but-produces-the-same-normalized-look-alike-form:
+        Den angitte verdien er forskjellig fra referansen, men produserer den
+        samme normaliserte, tilsynelatende formen.
+      high-risk-indicators-detected: Høyrisikoindikatorer oppdaget
+      potentially-suspicious-content: Potensielt mistenkelig innhold
+      no-suspicious-indicators-detected: Ingen mistenkelige indikatorer oppdaget
+      one-or-more-significant-warning-indicators-were-detected: Én eller flere viktige varselindikatorer ble oppdaget.
+      some-characteristics-require-additional-verification: Noen egenskaper krever ytterligere verifisering.
+      no-issues-were-found-by-the-enabled-checks-this-does-not-establish-that-the-content-is-safe:
+        Ingen problemer ble funnet av de aktiverte kontrollene. Dette bekrefter
+        ikke at innholdet er trygt.
+      position: Posisjon
+      character: Karakter
+      code-point: Kodepunkt
+      script: Manus
+      similar-to: Ligner på
+      invisible: Usynlig
+      yes: Ja
+      no: Ingen
 spanCopyable:
   copy: Kopier til utklippstavlen
   copied: Kopiert!

@@ -2036,6 +2036,91 @@ tools:
       label-language: "언어:"
       label-curl-language-equivalent: "Curl 언어와 동일:"
       label-warnings: "경고:"
+  loan-calculator:
+    title: 대출 계산기
+    description: 추가 상환, 수수료, 이자만 납부하는 거치 기간, 그레고리력 또는 잘랄리력 날짜를 반영하여 대출의 상환액, 이자, 전체 상환 일정을 계산합니다. 상환액으로 대출 금액, 기간 또는 이자율을 구할 수도 있습니다
+    texts:
+      title-loan: 대출
+      title-more-options: 추가 옵션
+      title-extra-payments: 추가 상환
+      title-summary: 요약
+      title-schedule: 상환 일정표
+      label-type: 대출 유형
+      label-unknown: 계산할 값
+      label-amount: 대출 금액
+      label-rate: 연이자율
+      label-term: 기간
+      label-duration: "{payments}회 상환 ({years}년 {months}개월)"
+      label-regular-payment: 회차별 상환액
+      label-first-payment: 첫 회 상환액
+      label-frequency: 상환 주기
+      label-currency: 통화
+      label-no-currency: 없음
+      label-calendar: 달력
+      label-start-date: 시작일
+      label-first-payment-date: 첫 상환일
+      label-interest-only-payments: 초기 이자만 납부 횟수 (거치)
+      label-day-count: 일수 계산 방식
+      label-upfront-fee: 초기 수수료
+      label-payment-fee: 회차별 수수료
+      label-end-of-month: 매월 말일에 상환
+      label-extra-amount: 금액
+      label-extra-date: 날짜
+      label-extra-first-date: 첫 날짜
+      label-extra-frequency: 주기
+      label-extra-count: 횟수
+      label-last-payment-date: 마지막 상환일
+      label-total-interest: 총 이자
+      label-total-fees: 총 수수료
+      label-total-paid: 총 납부액
+      label-remaining-balance: 만기 시 남은 금액
+      label-effective-rate: 수수료 포함 실질 연이율
+      label-interest-saved: 추가 상환으로 절약한 이자
+      label-payments-saved: 줄어든 상환 횟수
+      placeholder-first-payment-date: 시작일로부터 한 주기 후
+      placeholder-extra-count: 끝까지
+      option-annuity: 원리금 균등 상환
+      option-linear: 원금 균등 상환
+      option-interest-only: 이자만 납부
+      option-years: 년
+      option-months: 개월
+      option-once: 한 번
+      option-monthly: 매월
+      option-quarterly: 3개월마다
+      option-half-yearly: 6개월마다
+      option-yearly: 매년
+      option-gregorian: 그레고리력
+      option-jalali: 잘랄리력 (페르시아력)
+      option-30e-360-isda: 한 달 30일 (30E/360 ISDA)
+      option-30e-360: 한 달 30일, 2월은 실제 일수 (30E/360)
+      option-actual-365: 실제 일수 / 365
+      option-actual-360: 실제 일수 / 360
+      option-actual-actual: 실제 일수 / 실제 연 일수
+      option-shorter-term: 대출 기간 단축
+      option-lower-payment: 이후 상환액 줄이기
+      option-by-payment: 회차별
+      option-by-year: 연도별
+      column-date: 날짜
+      column-year: 연도
+      column-payment: 상환액
+      column-interest: 이자
+      column-principal: 원금
+      column-extra: 추가 상환
+      column-balance: 잔액
+      button-add-extra-payment: 추가 상환 항목 추가
+      button-remove: 제거
+      button-reset: 초기화
+      button-download-csv: CSV 다운로드
+      message-invalid-date: 유효하지 않은 날짜입니다. 2026-12-30 또는 1405/10/09와 같은 형식을 사용하세요
+      message-first-payment-before-start: 첫 상환일은 대출 시작일 이후여야 합니다
+      message-extra-before-start: 추가 상환일은 대출 시작일 이후여야 합니다
+      message-invalid-amount: 대출 금액은 0보다 커야 합니다
+      message-invalid-rate: 이자율은 0에서 1000 사이여야 합니다
+      message-invalid-payment: 회차별 상환액은 0보다 커야 합니다
+      message-invalid-term: 상환 횟수가 1회에서 {max}회 사이가 되도록 기간을 설정해야 합니다
+      message-invalid-interest-only: 이자만 납부하는 횟수는 전체 상환 횟수보다 적어야 합니다
+      message-payment-too-low: 상환액이 너무 적어 대출을 끝까지 갚을 수 없습니다
+      message-no-rate: 상환액을 모두 합해도 대출 금액에 미치지 못합니다
   currency-converter:
     title: 환율 변환기
     description: https://github.com/fawazahmed0/exchange-api를 사용하여 통화 값을 변환합니다.
@@ -5151,6 +5236,7 @@ tools:
     texts:
       message-this-date-is-invalid-for-this-format: 이 날짜는 이 형식에 유효하지 않습니다.
       placeholder-put-your-date-string-here: 여기에 날짜를 입력하세요...
+      format-jalali: 잘랄리력
       placeholder-invalid-date: 잘못된 날짜입니다.
       button-add-timezone: 시간대 추가
       placeholder-select-timezone: 시간대를 선택하세요...
@@ -5231,26 +5317,26 @@ tools:
     texts:
       label-file: 파일
       label-content: 콘텐츠
-      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: "PEM, DER, JKS 또는 PKCS#12 파일을 여기로 끌어다 놓으세요"
+      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: PEM, DER, JKS 또는 PKCS#12 파일을 여기로 끌어다 놓으세요
       label-paste-your-certificate-store: "인증서/매장을 붙여넣으세요:"
       placeholder-your-certificate-store: 귀하의 인증서/매장...
       label-passphrase-for-encrypted-certificate-store: "암호문구(암호화된 인증서/저장소용):"
       placeholder-passphrase-for-encrypted-certificate-store: 암호문구(암호화된 인증서/저장소용)...
       label-key-pem: 키(PEM)
       label-certificate-pem: 인증서(PEM)
-      title-input: "입력"
-      tag-please-provide-an-input: "입력 데이터를 제공해 주세요."
+      title-input: 입력
+      tag-please-provide-an-input: 입력 데이터를 제공해 주세요.
       status-file-loaded: "파일 로드 완료: {file}"
-      status-content-loaded: "콘텐츠 로드 완료"
+      status-content-loaded: 콘텐츠 로드 완료
       status-file-unreadable: "{file} 파일을 읽을 수 없습니다"
-      status-content-unreadable: "콘텐츠를 읽을 수 없습니다"
-      status-unreadable-hint: "파일이 PEM, DER, JKS 또는 PKCS#12 형식인지 확인하고, 암호화된 파일이라면 암호문을 입력하세요."
-      status-entries-found: "인증서를 찾을 수 없습니다 | 인증서 1개 발견 | 인증서 {count}개 발견"
-      label-chain: "인증서 체인 (인증서 1개) | 인증서 체인 (인증서 {count}개)"
-      label-untitled-certificate: "인증서"
-      label-private-key: "개인 키"
-      status-keys-found: "개인 키 1개 | 개인 키 {count}개"
-      key-encrypted-hint: "이 키는 암호화되어 있습니다. 암호문을 입력하여 키를 복호화하고 해당 인증서와 연결하세요."
+      status-content-unreadable: 콘텐츠를 읽을 수 없습니다
+      status-unreadable-hint: 파일이 PEM, DER, JKS 또는 PKCS#12 형식인지 확인하고, 암호화된 파일이라면 암호문을 입력하세요.
+      status-entries-found: 인증서를 찾을 수 없습니다 | 인증서 1개 발견 | 인증서 {count}개 발견
+      label-chain: 인증서 체인 (인증서 1개) | 인증서 체인 (인증서 {count}개)
+      label-untitled-certificate: 인증서
+      label-private-key: 개인 키
+      status-keys-found: 개인 키 1개 | 개인 키 {count}개
+      key-encrypted-hint: 이 키는 암호화되어 있습니다. 암호문을 입력하여 키를 복호화하고 해당 인증서와 연결하세요.
     text:
       unable-to-get-private-key: 개인 키를 가져올 수 없습니다.
   sip-auth:
@@ -5913,6 +5999,17 @@ tools:
         failed-to-merge-e-n-nwith-input-input: "병합 실패: {0}\\n\\n입력: {1}"
     text:
       regenerate-uids: UID 재생성
+  unicode-number-converter:
+    title: 유니코드 숫자 변환기
+    description: 모든 문자 체계(페르시아어, 아랍어, 힌디어, 중국어, 일본어, 태국어...)의 숫자를 일반적인 0-9 숫자로 변환하고 나머지 텍스트는 그대로 유지합니다
+    texts:
+      label-input: 텍스트
+      placeholder-input: 숫자가 포함된 텍스트를 여기에 입력하세요...
+      label-output: 0-9 숫자로 변환된 텍스트
+      label-chinese-numerals: 중국어 및 일본어 숫자 (三百二十五 → 325)
+      note-chinese-numerals: 이 문자들이 단어의 일부로도 쓰이는 일반 텍스트에서는 이 옵션을 끄세요
+      label-separators: 아랍어 및 페르시아어 구분 기호와 백분율 기호 (۱۲٬۳۴۵٫۶۷ → 12,345.67)
+      label-styled-numbers: 위 첨자, 아래 첨자 및 원문자 숫자 (x² → x2, ① → 1)
   integer-base-converter:
     texts:
       label-input-number: 입력 번호
@@ -7690,6 +7787,14 @@ tools:
       title-recombined-secret: 재조합된 비밀
       tag-split-secret: 분할 비밀
       tag-recombine: 재결합하다
+  secret-key-generator:
+    title: 비밀 키 생성기
+    description: 세션, 토큰 또는 웹훅 서명에 사용할 무작위 비밀 키를 애플리케이션에 필요한 크기와 인코딩으로 생성합니다
+    texts:
+      label-size: 키 크기
+      label-size-option: "{bits}비트 ({bytes}바이트)"
+      label-encoding: 인코딩
+      button-generate: 새 키 생성
   short-urls-expander:
     title: 짧은 URL 확장기
     description: 짧은 URL을 확장하여 전체 URL을 타겟팅합니다.
@@ -7717,8 +7822,7 @@ tools:
       failed: 실패한
       no-redirect: 리디렉션 없음
       expanded: 퍼지는
-    externalAccess: "이 도구는 CORS Anywhere 인스턴스(기본값: https://cors.outils-libre.org)를
-      사용하여 HEAD HTTP 요청(데이터 다운로드 없음)을 전송하여 HTTP 헤더 및 리디렉션을 가져옵니다."
+    externalAccess: 이 도구는 사용자가 구성한 CORS Anywhere 인스턴스로 링크를 전송하며, 해당 인스턴스는 HTTP 헤더와 리디렉션을 가져오기 위해 HEAD HTTP 요청을 보냅니다(데이터는 다운로드하지 않음)
   amortization-calculator:
     title: 상환 계산기
     description: 월별 상환 내역을 포함한 대출 상환 일정을 계산하세요.
@@ -7875,11 +7979,13 @@ tools:
     title: SVG 미리보기
     description: SVG 파일 미리보기
     texts:
+      message-no-svg: 아직 불러온 SVG가 없습니다
       title-upload-a-svg-file: SVG 파일을 업로드하세요
       title-raw-svg-content: "원본 SVG 콘텐츠:"
       placeholder-paste-raw-svg-content-here: 여기에 원본 SVG 콘텐츠를 붙여넣으세요...
       label-select-background: "배경을 선택하세요:"
       title-svg-preview: SVG 미리보기
+      tag-invalid-svg: 이 SVG는 유효하지 않아 표시할 수 없습니다.
       tag-const-svgcontent-ref: const svgContent = ref
   tmux-memo:
     title: Tmux 명령어 치트 시트
@@ -9959,6 +10065,118 @@ tools:
       label-input-key: 입력 키
       placeholder-paste-ssh-key-here: SSH 키를 여기에 붙여넣으세요...
       title-output-key: 출력 키
+  password-generator:
+    title: 비밀번호 생성기
+    description: 사용자 지정 가능한 문자 집합과 길이로 안전한 무작위 암호를 로컬에서 생성합니다.
+    uppercase: 대문자 (ABC...)
+    lowercase: 소문자(abc...)
+    numbers: 숫자 (123...)
+    symbols: 기호(!,
+    length: 비밀번호 길이
+    count: 생성할 비밀번호 개수
+    excludeSimilar: 유사한 문자(Il1O0o)를 제외합니다.
+    customCharacters: 추가 문자
+    customCharactersPlaceholder: 비밀번호 알파벳에 원하는 문자를 추가하세요
+    passwordPlaceholder: 비밀번호...
+    copy: 복사
+    refresh: 새 비밀번호 생성
+    copied: 비밀번호가 클립보드에 복사되었습니다
+    linkToPassphraseGenerator: 기억하기 쉬운 비밀번호를 선호하시나요? 암호 생성기를 사용해 보세요.
+  matter-qr-code-decoder:
+    title: 매터 QR 코드 디코더
+    description: Matter 온보딩 페이로드(MT:... QR 코드 텍스트)를 구성 요소로 해독합니다. 구성 요소에는 수동 페어링 코드,
+      암호, 식별자, 공급업체 및 제품 ID, 검색 기능 및 선택적 데이터가 포함됩니다.
+    texts:
+      label-matter-qr-code-payload: 물질 QR 코드 페이로드
+      placeholder-matter-qr-code-payload: MT:...
+      hint-qr-code-decoder: QR 코드 이미지밖에 없으신가요? 텍스트를 읽어보세요.
+      link-qr-code-decoder: QR 코드 디코더
+      title-device: 장치 {0}
+      title-optional-data: 선택적 데이터
+      label-manual-pairing-code: 수동 페어링 코드
+      label-long-manual-pairing-code: 수동 페어링 코드(공급업체/제품 ID 포함)
+      label-passcode: 비밀번호(PIN 설정)
+      label-discriminator: 차별자
+      label-short-discriminator: 짧은 판별자
+      label-vendor-id: 벤더 ID
+      label-product-id: 제품 ID
+      label-commissioning-flow: 시운전 흐름도
+      label-discovery-capabilities: 검색 기능
+      label-version: 버전
+      label-raw-payload: 원시 페이로드(16진수)
+      test-vendor: 테스트 벤더
+      none: 없음
+  look-alike-detector:
+    title: 닮은꼴 탐지기
+    description: 유니코드 텍스트 또는 URL에서 유사하게 생긴 문자를 감지하여 잠재적인 피싱 시도 또는 시각적으로 유사한 문자를 식별하는
+      데 도움을 줍니다.
+    externalAccess: 널
+    texts:
+      label-reference-optional: "참고 자료 (선택 사항):"
+      title-result: 결과
+      title-url-analysis: URL 분석
+      label-hostname: 호스트 이름
+      label-unicode-hostname: 유니코드 호스트 이름
+      label-ascii-punycode: ASCII / Punycode
+      label-internationalized-domain: 국제화 도메인
+      label-reference-hostname: 참조 호스트 이름
+      label-exact-hostname-match: 호스트 이름이 정확히 일치합니다.
+      title-detected-issues: 발견된 문제
+      title-suspicious-characters: 의심스러운 인물들
+      title-unicode-scripts: 유니코드 스크립트
+      title-look-alike-comparison: 닮은꼴 비교
+      label-original: 원래의
+      label-reference: 참조
+      label-comparable-form: 유사한 형태
+      label-reference-form: 참고 양식
+      label-result: 결과
+      tag-url-detector: URL 감지기
+      tag-unicode-detector: 유니코드 감지기
+      tag-detect-mixed-unicode-scripts: 혼합된 유니코드 스크립트를 감지합니다.
+      tag-detect-invisible-and-formatting-characters: 보이지 않는 문자 및 서식 문자를 감지합니다.
+      tag-detect-visually-confusable-characters: 시각적으로 혼동하기 쉬운 문자를 감지합니다.
+      tag-analyze: 분석하다
+      tag-load-example: 로드 예시
+      tag-reset: 다시 놓기
+      tag-no-issues-detected-by-the-enabled-checks: 활성화된 검사에서 문제가 발견되지 않았습니다.
+      tag-no-recognized-letter-scripts: 인식되지 않는 문자 스크립트
+      enter-a-legitimate-domain-or-url-to-compare-against: 비교할 유효한 도메인 또는 URL을 입력하세요.
+      enter-the-expected-text-to-compare-against: 비교할 예상 텍스트를 입력하세요.
+      url-or-domain-to-analyze: "분석할 URL 또는 도메인:"
+      empty-url: 빈 URL
+      unsupported-or-invalid-url: 지원되지 않거나 유효하지 않은 URL
+      internationalized-domain: 국제화 도메인
+      this-domain-contains-an-idn-label-encoded-using-punycode-internationalized-domains-are-not-inherently-malicious-but-their-characters-should-be-inspected:
+        이 도메인에는 Punycode를 사용하여 인코딩된 IDN 레이블이 포함되어 있습니다. 국제화 도메인 자체가 악의적인 것은
+        아니지만, 해당 문자를 검사해야 합니다.
+      different-hostname: 다른 호스트 이름
+      the-entered-hostname-differs-from-the-reference-hostname: 입력한 호스트 이름이 참조 호스트 이름과 다릅니다.
+      invalid-url: 잘못된 URL입니다
+      enter-a-valid-http-or-https-url-or-hostname: 유효한 HTTP 또는 HTTPS URL 또는 호스트 이름을 입력하십시오.
+      multiple-unicode-scripts: 여러 유니코드 스크립트
+      detected-scripts-scripts-join-mixed-scripts-can-indicate-a-spoofing-attempt-although-legitimate-multilingual-text-may-also-use-them: "감지된 스크립트: {0}. 혼합 스크립트는 스푸핑 시도를 나타낼 수 있지만, 정상적인 다국어 텍스트에서도 사용될 수 있습니다."
+      invisiblecharacters-length-invisible-or-formatting-character-s-were-detected: 보이지 않거나 서식을 지정하는 문자(0개)가 감지되었습니다.
+      confusablecharacters-length-potentially-confusing-unicode-character-s-were-detected: 혼동을 일으킬 수 있는 유니코드 문자 {0}개가 감지되었습니다.
+      text-to-analyze: "분석할 텍스트:"
+      text-to-analyze-placeholder: 유니코드 문자가 포함된 텍스트를 입력하세요
+      invisible-characters-detected: 보이지 않는 문자가 감지되었습니다.
+      confusable-unicode-characters: 혼동하기 쉬운 유니코드 문자
+      potential-impersonation-detected: 신분 도용 가능성이 감지되었습니다.
+      the-entered-value-differs-from-the-reference-but-produces-the-same-normalized-look-alike-form: 입력된 값은 참조 값과 다르지만, 동일하게 정규화된 유사 형태를 생성합니다.
+      high-risk-indicators-detected: 고위험 지표가 감지되었습니다
+      potentially-suspicious-content: 의심스러운 콘텐츠
+      no-suspicious-indicators-detected: 의심스러운 징후가 감지되지 않았습니다.
+      one-or-more-significant-warning-indicators-were-detected: 하나 이상의 중요한 경고 지표가 감지되었습니다.
+      some-characteristics-require-additional-verification: 일부 특성은 추가적인 검증이 필요합니다.
+      no-issues-were-found-by-the-enabled-checks-this-does-not-establish-that-the-content-is-safe: 활성화된 검사에서 문제가 발견되지 않았습니다. 하지만 이는 해당 콘텐츠가 안전하다는 것을 의미하지는 않습니다.
+      position: 위치
+      character: 성격
+      code-point: 코드 포인트
+      script: 스크립트
+      similar-to: ~와 유사한
+      invisible: 보이지 않는
+      yes: 예
+      no: 아니요
 about:
   alltools-title: 모든 {toolsCount}개 도구
   tools:

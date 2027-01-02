@@ -1727,6 +1727,91 @@ tools:
       label-language: "Linguaggio:"
       label-curl-language-equivalent: "Equivalente nel linguaggio del curl:"
       label-warnings: "Avvisi:"
+  loan-calculator:
+    title: Calcolatore di prestiti
+    description: Calcola le rate, gli interessi e il piano completo di un prestito, con versamenti aggiuntivi, spese, periodi di soli interessi e date gregoriane o jalali. Trova anche l'importo, la durata o il tasso a partire da una rata
+    texts:
+      title-loan: Prestito
+      title-more-options: Altre opzioni
+      title-extra-payments: Versamenti aggiuntivi
+      title-summary: Riepilogo
+      title-schedule: Piano dei pagamenti
+      label-type: Tipo di prestito
+      label-unknown: Valore da calcolare
+      label-amount: Importo del prestito
+      label-rate: Tasso di interesse annuo
+      label-term: Durata
+      label-duration: "{payments} rate ({years} anni, {months} mesi)"
+      label-regular-payment: Rata periodica
+      label-first-payment: Prima rata
+      label-frequency: Frequenza delle rate
+      label-currency: Valuta
+      label-no-currency: Nessuna
+      label-calendar: Calendario
+      label-start-date: Data di inizio
+      label-first-payment-date: Data della prima rata
+      label-interest-only-payments: Rate di soli interessi all'inizio
+      label-day-count: Convenzione di calcolo dei giorni
+      label-upfront-fee: Spese iniziali
+      label-payment-fee: Spese per ogni rata
+      label-end-of-month: Paga l'ultimo giorno del mese
+      label-extra-amount: Importo
+      label-extra-date: Data
+      label-extra-first-date: Prima data
+      label-extra-frequency: Frequenza
+      label-extra-count: Quante volte
+      label-last-payment-date: Data dell'ultima rata
+      label-total-interest: Totale interessi
+      label-total-fees: Totale spese
+      label-total-paid: Totale pagato
+      label-remaining-balance: Debito residuo alla fine
+      label-effective-rate: Tasso annuo effettivo, spese incluse
+      label-interest-saved: Interessi risparmiati con i versamenti aggiuntivi
+      label-payments-saved: Rate in meno
+      placeholder-first-payment-date: Un periodo dopo l'inizio
+      placeholder-extra-count: Fino alla fine
+      option-annuity: Rate costanti (ammortamento francese)
+      option-linear: Quote capitale costanti (ammortamento italiano)
+      option-interest-only: Solo interessi
+      option-years: Anni
+      option-months: Mesi
+      option-once: Una volta
+      option-monthly: Mensile
+      option-quarterly: Ogni 3 mesi
+      option-half-yearly: Ogni 6 mesi
+      option-yearly: Annuale
+      option-gregorian: Gregoriano
+      option-jalali: Jalali (persiano)
+      option-30e-360-isda: Mesi di 30 giorni (30E/360 ISDA)
+      option-30e-360: Mesi di 30 giorni, febbraio effettivo (30E/360)
+      option-actual-365: Giorni effettivi / 365
+      option-actual-360: Giorni effettivi / 360
+      option-actual-actual: Giorni effettivi / anno effettivo
+      option-shorter-term: Termina prima il prestito
+      option-lower-payment: Riduci le rate successive
+      option-by-payment: Per rata
+      option-by-year: Per anno
+      column-date: Data
+      column-year: Anno
+      column-payment: Rata
+      column-interest: Interessi
+      column-principal: Capitale
+      column-extra: Versamento aggiuntivo
+      column-balance: Debito residuo
+      button-add-extra-payment: Aggiungi un versamento aggiuntivo
+      button-remove: Rimuovi
+      button-reset: Reimposta
+      button-download-csv: Scarica CSV
+      message-invalid-date: Questa data non è valida. Usa un formato come 2026-12-30 o 1405/10/09
+      message-first-payment-before-start: La prima rata deve essere successiva all'inizio del prestito
+      message-extra-before-start: Il versamento aggiuntivo deve essere successivo all'inizio del prestito
+      message-invalid-amount: L'importo del prestito deve essere maggiore di 0
+      message-invalid-rate: Il tasso di interesse deve essere compreso tra 0 e 1000
+      message-invalid-payment: La rata periodica deve essere maggiore di 0
+      message-invalid-term: La durata deve corrispondere a un numero di rate compreso tra 1 e {max}
+      message-invalid-interest-only: Le rate di soli interessi devono essere meno delle rate totali
+      message-payment-too-low: Questa rata è troppo bassa per riuscire a rimborsare il prestito
+      message-no-rate: La somma di queste rate non raggiunge nemmeno l'importo del prestito
   currency-converter:
     title: Convertitore di valuta
     description: Converti valori di valuta usando
@@ -4963,6 +5048,7 @@ tools:
     texts:
       message-this-date-is-invalid-for-this-format: Questa data non è valida per questo formato
       placeholder-put-your-date-string-here: Inserisci qui la tua stringa di data...
+      format-jalali: Jalali
       placeholder-invalid-date: Data non valida...
       button-add-timezone: Aggiungi fuso orario
       placeholder-select-timezone: Seleziona un fuso orario...
@@ -5113,26 +5199,31 @@ tools:
     texts:
       label-file: File
       label-content: Contenuto
-      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: "Trascina un file PEM, DER, JKS o PKCS#12 qui"
+      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: Trascina un file PEM, DER, JKS o PKCS#12 qui
       label-paste-your-certificate-store: "Incolla il tuo Certificato/Keystore:"
       placeholder-your-certificate-store: Il tuo Certificato/Keystore...
       label-passphrase-for-encrypted-certificate-store: "Frase segreta (per certificato/keystore cifrato):"
       placeholder-passphrase-for-encrypted-certificate-store: Frase segreta (per certificato/keystore cifrato)...
       label-key-pem: Chiave (PEM)
       label-certificate-pem: Certificato (PEM)
-      title-input: "Input"
-      tag-please-provide-an-input: "Fornisci dei dati di input."
+      title-input: Input
+      tag-please-provide-an-input: Fornisci dei dati di input.
       status-file-loaded: "File caricato: {file}"
-      status-content-loaded: "Contenuto caricato"
-      status-file-unreadable: "Impossibile leggere {file}"
-      status-content-unreadable: "Impossibile leggere il contenuto"
-      status-unreadable-hint: "Verifica che il file sia in formato PEM, DER, JKS o PKCS#12 e inserisci la passphrase se è crittografato."
-      status-entries-found: "Nessun certificato trovato | 1 certificato trovato | {count} certificati trovati"
-      label-chain: "Catena di certificati (1 certificato) | Catena di certificati ({count} certificati)"
-      label-untitled-certificate: "Certificato"
-      label-private-key: "Chiave privata"
-      status-keys-found: "1 chiave privata | {count} chiavi private"
-      key-encrypted-hint: "Questa chiave è crittografata. Inserisci la relativa passphrase per decrittografarla e associarla al certificato corrispondente."
+      status-content-loaded: Contenuto caricato
+      status-file-unreadable: Impossibile leggere {file}
+      status-content-unreadable: Impossibile leggere il contenuto
+      status-unreadable-hint: Verifica che il file sia in formato PEM, DER, JKS o
+        PKCS#12 e inserisci la passphrase se è crittografato.
+      status-entries-found: Nessun certificato trovato | 1 certificato trovato |
+        {count} certificati trovati
+      label-chain: Catena di certificati (1 certificato) | Catena di certificati
+        ({count} certificati)
+      label-untitled-certificate: Certificato
+      label-private-key: Chiave privata
+      status-keys-found: 1 chiave privata | {count} chiavi private
+      key-encrypted-hint: Questa chiave è crittografata. Inserisci la relativa
+        passphrase per decrittografarla e associarla al certificato
+        corrispondente.
     text:
       unable-to-get-private-key: Impossibile ottenere la chiave privata.
   sip-auth:
@@ -6148,6 +6239,17 @@ tools:
         failed-to-merge-e-n-nwith-input-input: "Unione non riuscita: {0}\\n\\nCon input: {1}"
     text:
       regenerate-uids: Rigenera gli UID
+  unicode-number-converter:
+    title: Convertitore di numeri Unicode
+    description: Converti i numeri di qualsiasi scrittura (persiano, arabo, hindi, cinese, giapponese, thai...) nelle normali cifre 0-9, lasciando invariato il resto del testo
+    texts:
+      label-input: Il tuo testo
+      placeholder-input: Inserisci qui il tuo testo con i numeri...
+      label-output: Testo con cifre 0-9
+      label-chinese-numerals: Numeri cinesi e giapponesi (三百二十五 in 325)
+      note-chinese-numerals: Disattiva questa opzione per il testo normale, dove questi caratteri fanno parte anche di parole
+      label-separators: Separatori e segno di percentuale arabi e persiani (۱۲٬۳۴۵٫۶۷ in 12,345.67)
+      label-styled-numbers: Numeri in apice, in pedice e cerchiati (x² in x2, ① in 1)
   integer-base-converter:
     texts:
       label-input-number: Numero di input
@@ -8258,6 +8360,14 @@ tools:
       title-recombined-secret: Segreto ricomposto
       tag-split-secret: Suddividi il segreto
       tag-recombine: Ricomponi
+  secret-key-generator:
+    title: Generatore di chiavi segrete
+    description: Genera una chiave segreta casuale per firmare sessioni, token o webhook, con la dimensione e la codifica richieste dalla tua applicazione
+    texts:
+      label-size: Dimensione della chiave
+      label-size-option: "{bits} bit ({bytes} byte)"
+      label-encoding: Codifica
+      button-generate: Genera una nuova chiave
   short-urls-expander:
     title: Espansore di URL brevi
     description: Espandi gli url brevi negli url completi di destinazione
@@ -8285,9 +8395,7 @@ tools:
       failed: Non riuscito
       no-redirect: Nessun reindirizzamento
       expanded: Espanso
-    externalAccess: Questo strumento usa un'istanza CORS Anywhere (di default,
-      https://cors.outils-libre.org) per inviare una richiesta HTTP HEAD (nessun
-      dato scaricato) e ottenere le intestazioni HTTP e i reindirizzamenti
+    externalAccess: Questo strumento invia i link all'istanza CORS Anywhere che configuri, la quale esegue una richiesta HTTP HEAD (nessun dato scaricato) per ottenere le intestazioni HTTP e i reindirizzamenti
   copy:
     text:
       copied-to-the-clipboard: Copiato negli appunti
@@ -8420,11 +8528,13 @@ tools:
     title: Anteprima SVG
     description: Anteprima dei file SVG
     texts:
+      message-no-svg: Nessun SVG ancora caricato
       title-upload-a-svg-file: Carica un file SVG
       title-raw-svg-content: "Contenuto SVG grezzo:"
       placeholder-paste-raw-svg-content-here: Incolla qui il contenuto SVG grezzo...
       label-select-background: "Seleziona lo sfondo:"
       title-svg-preview: Anteprima SVG
+      tag-invalid-svg: Questo SVG non è valido, quindi non può essere visualizzato.
       tag-const-svgcontent-ref: const svgContent = ref
   tmux-memo:
     title: Cheatsheet del comando Tmux
@@ -10509,6 +10619,132 @@ tools:
       label-input-key: Tasto di input
       placeholder-paste-ssh-key-here: Incolla qui la chiave SSH...
       title-output-key: Tasto di output
+  password-generator:
+    title: Generatore di password
+    description: Genera localmente password casuali sicure con set di caratteri e
+      lunghezza personalizzabili.
+    uppercase: Maiuscole (ABC...)
+    lowercase: Minuscolo (abc...)
+    numbers: Numeri (123...)
+    symbols: Simboli (!,
+    length: lunghezza della password
+    count: Numero di password da generare
+    excludeSimilar: Escludi caratteri simili (Il1O0o)
+    customCharacters: Personaggi aggiuntivi
+    customCharactersPlaceholder: Aggiungi i tuoi caratteri all'alfabeto delle password
+    passwordPlaceholder: La tua password...
+    copy: Copia
+    refresh: Genera nuove password
+    copied: Password copiata negli appunti
+    linkToPassphraseGenerator: Preferisci password facili da ricordare? Prova il generatore di passphrase.
+  matter-qr-code-decoder:
+    title: Decodificatore di codici QR Matter
+    description: "Decodifica un payload di onboarding Matter (MT:... testo del
+      codice QR) nei suoi componenti: codice di abbinamento manuale, codice di
+      accesso, discriminatore, ID fornitore e prodotto, funzionalità di
+      rilevamento e dati opzionali."
+    texts:
+      label-matter-qr-code-payload: Payload del codice QR Matter
+      placeholder-matter-qr-code-payload: MT:...
+      hint-qr-code-decoder: Hai solo l'immagine del codice QR? Leggi il suo testo con
+      link-qr-code-decoder: Decodificatore di codici QR
+      title-device: Dispositivo {0}
+      title-optional-data: Dati facoltativi
+      label-manual-pairing-code: Codice di abbinamento manuale
+      label-long-manual-pairing-code: Codice di abbinamento manuale (con ID fornitore/prodotto)
+      label-passcode: Codice di accesso (PIN di impostazione)
+      label-discriminator: Discriminatore
+      label-short-discriminator: Discriminatore corto
+      label-vendor-id: ID fornitore
+      label-product-id: ID prodotto
+      label-commissioning-flow: Flusso di messa in servizio
+      label-discovery-capabilities: Capacità di scoperta
+      label-version: Versione
+      label-raw-payload: Dati grezzi (esadecimali)
+      test-vendor: fornitore di test
+      none: Nessuno
+  look-alike-detector:
+    title: Rilevatore di sosia
+    description: Rileva caratteri simili in testi Unicode o URL, contribuendo a
+      identificare potenziali tentativi di phishing o caratteri visivamente
+      simili.
+    externalAccess: nulla
+    texts:
+      label-reference-optional: "Riferimento (facoltativo):"
+      title-result: Risultato
+      title-url-analysis: Analisi URL
+      label-hostname: Nome host
+      label-unicode-hostname: Nome host Unicode
+      label-ascii-punycode: ASCII / Punycode
+      label-internationalized-domain: Dominio internazionalizzato
+      label-reference-hostname: Nome host di riferimento
+      label-exact-hostname-match: Corrispondenza esatta del nome host
+      title-detected-issues: Problemi rilevati
+      title-suspicious-characters: Personaggi sospetti
+      title-unicode-scripts: Script Unicode
+      title-look-alike-comparison: Confronto tra sosia
+      label-original: Originale
+      label-reference: Riferimento
+      label-comparable-form: Forma comparabile
+      label-reference-form: Modulo di riferimento
+      label-result: Risultato
+      tag-url-detector: Rilevatore di URL
+      tag-unicode-detector: Rilevatore Unicode
+      tag-detect-mixed-unicode-scripts: Rileva script Unicode misti
+      tag-detect-invisible-and-formatting-characters: Rileva i caratteri invisibili e di formattazione
+      tag-detect-visually-confusable-characters: Individuare caratteri visivamente confondibili
+      tag-analyze: Analizzare
+      tag-load-example: Esempio di caricamento
+      tag-reset: Reset
+      tag-no-issues-detected-by-the-enabled-checks: Nessun problema rilevato dai controlli abilitati
+      tag-no-recognized-letter-scripts: Nessun alfabeto riconosciuto
+      enter-a-legitimate-domain-or-url-to-compare-against: Inserisci un dominio o un URL valido con cui confrontarlo.
+      enter-the-expected-text-to-compare-against: Inserisci il testo previsto con cui effettuare il confronto.
+      url-or-domain-to-analyze: "URL o dominio da analizzare:"
+      empty-url: URL vuoto
+      unsupported-or-invalid-url: URL non supportato o non valido
+      internationalized-domain: Dominio internazionalizzato
+      this-domain-contains-an-idn-label-encoded-using-punycode-internationalized-domains-are-not-inherently-malicious-but-their-characters-should-be-inspected:
+        Questo dominio contiene un'etichetta IDN codificata utilizzando
+        Punycode. I domini internazionalizzati non sono intrinsecamente dannosi,
+        ma è opportuno esaminarne i caratteri.
+      different-hostname: Nome host diverso
+      the-entered-hostname-differs-from-the-reference-hostname: Il nome host inserito è diverso dal nome host di riferimento.
+      invalid-url: URL non valido
+      enter-a-valid-http-or-https-url-or-hostname: Inserisci un URL o un nome host HTTP o HTTPS valido.
+      multiple-unicode-scripts: Molteplici script Unicode
+      detected-scripts-scripts-join-mixed-scripts-can-indicate-a-spoofing-attempt-although-legitimate-multilingual-text-may-also-use-them:
+        "Script rilevati: {0}. L'utilizzo di script misti può indicare un
+        tentativo di spoofing, sebbene anche testi multilingue legittimi possano
+        farne uso."
+      invisiblecharacters-length-invisible-or-formatting-character-s-were-detected: Sono stati rilevati {0} caratteri invisibili o di formattazione.
+      confusablecharacters-length-potentially-confusing-unicode-character-s-were-detected:
+        Sono stati rilevati {0} caratteri Unicode potenzialmente fonte di
+        confusione.
+      text-to-analyze: "Testo da analizzare:"
+      text-to-analyze-placeholder: Inserisci il testo contenente caratteri Unicode
+      invisible-characters-detected: Caratteri invisibili rilevati
+      confusable-unicode-characters: Caratteri Unicode confondibili
+      potential-impersonation-detected: Rilevato potenziale caso di usurpazione di identità
+      the-entered-value-differs-from-the-reference-but-produces-the-same-normalized-look-alike-form:
+        Il valore inserito differisce dal riferimento, ma produce la stessa
+        forma normalizzata simile.
+      high-risk-indicators-detected: Rilevati indicatori di alto rischio
+      potentially-suspicious-content: Contenuto potenzialmente sospetto
+      no-suspicious-indicators-detected: Nessun indicatore sospetto rilevato
+      one-or-more-significant-warning-indicators-were-detected: È stato rilevato uno o più indicatori di allarme significativi.
+      some-characteristics-require-additional-verification: Alcune caratteristiche richiedono ulteriori verifiche.
+      no-issues-were-found-by-the-enabled-checks-this-does-not-establish-that-the-content-is-safe:
+        I controlli abilitati non hanno rilevato alcun problema. Ciò non
+        garantisce che il contenuto sia sicuro.
+      position: Posizione
+      character: Carattere
+      code-point: Punto di codice
+      script: Sceneggiatura
+      similar-to: Corrispondenza
+      invisible: Invisibile
+      yes: SÌ
+      no: NO
 collapsibleToolMenu:
   text:
     expanding: Espansione in corso...

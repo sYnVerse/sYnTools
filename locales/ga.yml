@@ -2356,6 +2356,91 @@ tools:
       label-language: "Teanga:"
       label-curl-language-equivalent: "Coibhéis teanga curl:"
       label-warnings: "Rabhaidh:"
+  loan-calculator:
+    title: Áireamhán iasachta
+    description: Ríomh íocaíochtaí, ús agus sceideal iomlán iasachta, le híocaíochtaí breise, táillí, tréimhsí úis amháin agus dátaí Gréagóracha nó Jalali. Aimsíonn sé an méid, an fad nó an ráta ó íocaíocht freisin
+    texts:
+      title-loan: Iasacht
+      title-more-options: Tuilleadh roghanna
+      title-extra-payments: Íocaíochtaí breise
+      title-summary: Achoimre
+      title-schedule: Sceideal íocaíochtaí
+      label-type: Cineál iasachta
+      label-unknown: Luach le ríomh
+      label-amount: Méid na hiasachta
+      label-rate: Ráta úis bliantúil
+      label-term: Fad
+      label-duration: "Íocaíochtaí: {payments} (blianta: {years}, míonna: {months})"
+      label-regular-payment: Íocaíocht rialta
+      label-first-payment: An chéad íocaíocht
+      label-frequency: Minicíocht na n-íocaíochtaí
+      label-currency: Airgeadra
+      label-no-currency: Dada
+      label-calendar: Féilire
+      label-start-date: Dáta tosaigh
+      label-first-payment-date: Dáta na chéad íocaíochta
+      label-interest-only-payments: Íocaíochtaí úis amháin ag an tús
+      label-day-count: Coinbhinsiún comhairimh laethanta
+      label-upfront-fee: Táillí ag an tús
+      label-payment-fee: Táillí le gach íocaíocht
+      label-end-of-month: Íoc ar an lá deireanach den mhí
+      label-extra-amount: Méid
+      label-extra-date: Dáta
+      label-extra-first-date: An chéad dáta
+      label-extra-frequency: Minicíocht
+      label-extra-count: Cé mhéad uair
+      label-last-payment-date: Dáta na híocaíochta deireanaí
+      label-total-interest: Ús iomlán
+      label-total-fees: Táillí iomlána
+      label-total-paid: Iomlán íoctha
+      label-remaining-balance: Fós le híoc ag an deireadh
+      label-effective-rate: Ráta bliantúil éifeachtach, táillí san áireamh
+      label-interest-saved: Ús a sábháladh le híocaíochtaí breise
+      label-payments-saved: Laghdú ar líon na n-íocaíochtaí
+      placeholder-first-payment-date: Tréimhse amháin tar éis an tosaigh
+      placeholder-extra-count: Go dtí an deireadh
+      option-annuity: Íocaíochtaí cothroma (blianacht)
+      option-linear: Príomhshuim chothrom (líneach)
+      option-interest-only: Ús amháin
+      option-years: Blianta
+      option-months: Míonna
+      option-once: Uair amháin
+      option-monthly: Go míosúil
+      option-quarterly: Gach 3 mhí
+      option-half-yearly: Gach 6 mhí
+      option-yearly: Go bliantúil
+      option-gregorian: Gréagórach
+      option-jalali: Jalali (Peirseach)
+      option-30e-360-isda: Míonna 30 lá (30E/360 ISDA)
+      option-30e-360: Míonna 30 lá, Feabhra iarbhír (30E/360)
+      option-actual-365: Laethanta iarbhír / 365
+      option-actual-360: Laethanta iarbhír / 360
+      option-actual-actual: Laethanta iarbhír / bliain iarbhír
+      option-shorter-term: Críochnaigh an iasacht níos luaithe
+      option-lower-payment: Laghdaigh na chéad íocaíochtaí eile
+      option-by-payment: De réir íocaíochta
+      option-by-year: De réir bliana
+      column-date: Dáta
+      column-year: Bliain
+      column-payment: Íocaíocht
+      column-interest: Ús
+      column-principal: Príomhshuim
+      column-extra: Íocaíocht bhreise
+      column-balance: Iarmhéid
+      button-add-extra-payment: Cuir íocaíocht bhreise leis
+      button-remove: Bain
+      button-reset: Athshocraigh
+      button-download-csv: Íoslódáil CSV
+      message-invalid-date: Níl an dáta seo bailí. Úsáid leagan mar 2026-12-30 nó 1405/10/09
+      message-first-payment-before-start: Ní mór don chéad íocaíocht teacht tar éis thús na hiasachta
+      message-extra-before-start: Ní mór don íocaíocht bhreise teacht tar éis thús na hiasachta
+      message-invalid-amount: Ní mór do mhéid na hiasachta a bheith níos mó ná 0
+      message-invalid-rate: Ní mór don ráta úis a bheith idir 0 agus 1000
+      message-invalid-payment: Ní mór don íocaíocht rialta a bheith níos mó ná 0
+      message-invalid-term: Ní mór don fhad idir 1 agus {max} íocaíocht a thabhairt
+      message-invalid-interest-only: Ní mór líon na n-íocaíochtaí úis amháin a bheith níos lú ná líon iomlán na n-íocaíochtaí
+      message-payment-too-low: Tá an íocaíocht seo ró-íseal chun an iasacht a aisíoc choíche
+      message-no-rate: Ní shroicheann suim na n-íocaíochtaí seo méid na hiasachta fiú
   currency-converter:
     title: Tiontaire Airgeadra
     description: Tiontaigh luachanna airgeadra ag baint úsáide as
@@ -4748,26 +4833,28 @@ tools:
     texts:
       label-file: Comhad
       label-content: Ábhar
-      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: "Tarraing agus scaoil comhad PEM, DER, JKS nó PKCS#12 anseo"
+      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: Tarraing agus scaoil comhad PEM, DER, JKS nó PKCS#12 anseo
       label-paste-your-certificate-store: "Greamaigh do Theastas/Stóras:"
       placeholder-your-certificate-store: Do Theastas/Siopa...
       label-passphrase-for-encrypted-certificate-store: "Frása faire (le haghaidh teastas/stórais chriptithe):"
       placeholder-passphrase-for-encrypted-certificate-store: Frása faire (le haghaidh teastas/stórais chriptithe)...
       label-key-pem: Eochair (PEM)
       label-certificate-pem: Teastas (PEM)
-      title-input: "Ionchur"
-      tag-please-provide-an-input: "Cuir sonraí ionchuir ar fáil."
+      title-input: Ionchur
+      tag-please-provide-an-input: Cuir sonraí ionchuir ar fáil.
       status-file-loaded: "Comhad lódáilte: {file}"
-      status-content-loaded: "Ábhar lódáilte"
-      status-file-unreadable: "Níorbh fhéidir {file} a léamh"
-      status-content-unreadable: "Níorbh fhéidir an t-ábhar a léamh"
-      status-unreadable-hint: "Seiceáil gur comhad PEM, DER, JKS nó PKCS#12 é, agus cuir isteach an frása faire má tá an comhad criptithe."
-      status-entries-found: "Níor aimsíodh aon teastas | Aimsíodh 1 teastas | Aimsíodh {count} teastas"
-      label-chain: "Slabhra teastas (1 teastas) | Slabhra teastas ({count} teastas)"
-      label-untitled-certificate: "Teastas"
-      label-private-key: "Eochair phríobháideach"
-      status-keys-found: "1 eochair phríobháideach | {count} eochair phríobháideacha"
-      key-encrypted-hint: "Tá an eochair seo criptithe. Cuir isteach a frása faire chun í a dhíchriptiú agus a mheaitseáil leis an teastas a fhreagraíonn di."
+      status-content-loaded: Ábhar lódáilte
+      status-file-unreadable: Níorbh fhéidir {file} a léamh
+      status-content-unreadable: Níorbh fhéidir an t-ábhar a léamh
+      status-unreadable-hint: Seiceáil gur comhad PEM, DER, JKS nó PKCS#12 é, agus
+        cuir isteach an frása faire má tá an comhad criptithe.
+      status-entries-found: Níor aimsíodh aon teastas | Aimsíodh 1 teastas | Aimsíodh {count} teastas
+      label-chain: Slabhra teastas (1 teastas) | Slabhra teastas ({count} teastas)
+      label-untitled-certificate: Teastas
+      label-private-key: Eochair phríobháideach
+      status-keys-found: 1 eochair phríobháideach | {count} eochair phríobháideacha
+      key-encrypted-hint: Tá an eochair seo criptithe. Cuir isteach a frása faire chun
+        í a dhíchriptiú agus a mheaitseáil leis an teastas a fhreagraíonn di.
     text:
       unable-to-get-private-key: Ní féidir eochair phríobháideach a fháil.
   stacktrace-prettier:
@@ -6305,6 +6392,7 @@ tools:
     texts:
       message-this-date-is-invalid-for-this-format: Tá an dáta seo neamhbhailí don fhormáid seo
       placeholder-put-your-date-string-here: Cuir do theaghrán dáta anseo...
+      format-jalali: Jalali
       placeholder-invalid-date: Dáta neamhbhailí...
       button-add-timezone: Cuir Crios Ama leis
       placeholder-select-timezone: Roghnaigh crios ama...
@@ -6607,6 +6695,17 @@ tools:
     ical-generator:
       texts:
         label-description: Cur síos
+  unicode-number-converter:
+    title: Tiontaire uimhreacha Unicode
+    description: Tiontaigh uimhreacha as aon script (Peirsis, Araibis, Hiondúis, Sínis, Seapáinis, Téalainnis...) go dtí na gnáthdhigití 0-9, agus coinnigh an chuid eile den téacs mar atá
+    texts:
+      label-input: Do théacs
+      placeholder-input: Cuir do théacs ina bhfuil uimhreacha anseo...
+      label-output: Téacs le digití 0-9
+      label-chinese-numerals: Uimhreacha Síneacha agus Seapánacha (三百二十五 → 325)
+      note-chinese-numerals: Múch é seo i gcás gnáth-théacs, áit a mbíonn na carachtair seo ina gcuid d'fhocail freisin
+      label-separators: Deighilteoirí agus comhartha céatadáin na hAraibise agus na Peirsise (۱۲٬۳۴۵٫۶۷ → 12,345.67)
+      label-styled-numbers: Uimhreacha forscripte, foscripte agus ciorclaithe (x² → x2, ① → 1)
   integer-base-converter:
     texts:
       label-input-number: Uimhir ionchuir
@@ -8227,6 +8326,14 @@ tools:
       title-recombined-secret: Rún athcheangailte
       tag-split-secret: Rún Scoilte
       tag-recombine: Athcheangail
+  secret-key-generator:
+    title: Gineadóir eochracha rúnda
+    description: Gin eochair rúnda randamach chun seisiúin, comharthaí nó webhooks a shíniú, leis an méid agus an t-ionchódú atá ag teastáil ó d'fheidhmchlár
+    texts:
+      label-size: Méid na heochrach
+      label-size-option: "{bits} giotán ({bytes} beart)"
+      label-encoding: Ionchódú
+      button-generate: Gin eochair nua
   short-urls-expander:
     title: Leathnaitheoir URLanna Gearra
     description: Leathnaigh URLanna gearra chun díriú ar URLanna iomlána
@@ -8254,10 +8361,7 @@ tools:
       failed: Theip air
       no-redirect: Gan atreorú
       expanded: Leathnaithe
-    externalAccess: Úsáideann an uirlis seo sampla CORS Anywhere (de réir
-      réamhshocraithe, https://cors.outils-libre.org) chun iarratas HEAD http a
-      sheoladh (gan aon sonraí a íoslódáil) chun ceanntásca agus atreoruithe
-      HTTP a fháil.
+    externalAccess: Seolann an uirlis seo na naisc chuig an ásc CORS Anywhere a chumraíonn tú. Déanann an t-ásc sin iarratas HTTP HEAD (ní íoslódáiltear aon sonraí) chun ceanntásca HTTP agus atreoruithe a fháil
   amortization-calculator:
     title: Áireamhán Amúchta
     description: Ríomh sceidil amúchta iasachta le miondealú íocaíochta míosúla
@@ -8417,11 +8521,13 @@ tools:
     title: Réamhamharcóir SVG
     description: Réamhamharc ar chomhaid SVG
     texts:
+      message-no-svg: Níl aon SVG lódáilte fós
       title-upload-a-svg-file: Uaslódáil Comhad SVG
       title-raw-svg-content: "Ábhar SVG Amh:"
       placeholder-paste-raw-svg-content-here: Greamaigh ábhar SVG amh anseo...
       label-select-background: "Roghnaigh cúlra:"
       title-svg-preview: Réamhamharc SVG
+      tag-invalid-svg: Níl an SVG seo bailí, mar sin ní féidir é a thaispeáint.
       tag-const-svgcontent-ref: const svgContent = tag
   tmux-memo:
     title: Bileog Cheat Ordú Tmux
@@ -10599,6 +10705,132 @@ tools:
       label-input-key: Eochair Ionchuir
       placeholder-paste-ssh-key-here: Greamaigh eochair SSH anseo...
       title-output-key: Eochair Aschuir
+  password-generator:
+    title: Gineadóir pasfhocal
+    description: Gin pasfhocail randamacha slána go háitiúil le tacair charachtar
+      agus fad saincheaptha.
+    uppercase: Cás Uachtarach (ABC...)
+    lowercase: Litir Bheag (abc...)
+    numbers: Uimhreacha (123...)
+    symbols: Siombailí (!,
+    length: Fad an phasfhocail
+    count: Líon na bpasfhocal le giniúint
+    excludeSimilar: Eisiamh carachtair chomhchosúla (Il1O0o)
+    customCharacters: Carachtair bhreise
+    customCharactersPlaceholder: Cuir do charachtair féin leis an aibítir pasfhocail
+    passwordPlaceholder: Do phasfhocal...
+    copy: Cóipeáil
+    refresh: Pasfhocail nua a ghiniúint
+    copied: Pasfhocal cóipeáilte chuig an ghearrthaisce
+    linkToPassphraseGenerator: An fearr leat pasfhocail mheabhraithe? Bain triail as
+      an gineadóir frásaí faire
+  matter-qr-code-decoder:
+    title: Díchódóir cód QR Matter
+    description: "Díchódaigh ualach ionduchtaithe Matter (MT:... téacs cód QR) ina
+      chomhpháirteanna: cód péireála láimhe, paschód, idirdhealaitheoir,
+      aitheantóirí díoltóra agus táirge, cumais fionnachtana agus sonraí
+      roghnacha."
+    texts:
+      label-matter-qr-code-payload: Ualaigh chód QR Matter
+      placeholder-matter-qr-code-payload: MT:...
+      hint-qr-code-decoder: An bhfuil íomhá an chóid QR amháin agat? Léigh a théacs leis an
+      link-qr-code-decoder: Díchódóir Cód QR
+      title-device: Gléas {0}
+      title-optional-data: Sonraí roghnacha
+      label-manual-pairing-code: Cód péireála láimhe
+      label-long-manual-pairing-code: Cód péireála láimhe (leis an aitheantas díoltóra/táirge)
+      label-passcode: Paschód (PIN socraithe)
+      label-discriminator: Idirdhealaitheoir
+      label-short-discriminator: Idirdhealaitheoir gearr
+      label-vendor-id: Aitheantas Díoltóra
+      label-product-id: Aitheantas Táirge
+      label-commissioning-flow: Sreabhadh coimisiúnaithe
+      label-discovery-capabilities: Cumais fionnachtana
+      label-version: Leagan
+      label-raw-payload: Ualach amh (heicsidheachúlach)
+      test-vendor: díoltóir tástála
+      none: Dada
+  look-alike-detector:
+    title: Brathadóir Cosúil
+    description: Braitheann sé carachtair chosúla i dtéacs Unicode nó in URLanna,
+      rud a chabhraíonn le hiarrachtaí fioscaireachta féideartha nó carachtair
+      atá cosúil le radharc a aithint.
+    externalAccess: nialas
+    texts:
+      label-reference-optional: "Tagairt (roghnach):"
+      title-result: Toradh
+      title-url-analysis: Anailís URL
+      label-hostname: Ainm óstach
+      label-unicode-hostname: Ainm óstach Unicode
+      label-ascii-punycode: ASCII / Cód Puny
+      label-internationalized-domain: Fearann idirnáisiúnaithe
+      label-reference-hostname: Ainm óstach tagartha
+      label-exact-hostname-match: Comhoiriúnú beacht ainm óstach
+      title-detected-issues: Fadhbanna Braite
+      title-suspicious-characters: Carachtair Amhrasacha
+      title-unicode-scripts: Scripteanna Unicode
+      title-look-alike-comparison: Comparáid Chosúil
+      label-original: Bunaidh
+      label-reference: Tagairt
+      label-comparable-form: Foirm inchomparáide
+      label-reference-form: Foirm tagartha
+      label-result: Toradh
+      tag-url-detector: Brathadóir URL
+      tag-unicode-detector: Brathadóir Unicode
+      tag-detect-mixed-unicode-scripts: Braith scripteanna Unicode measctha
+      tag-detect-invisible-and-formatting-characters: Braith carachtair dofheicthe agus formáidithe
+      tag-detect-visually-confusable-characters: Braith carachtair a bhfuil mearbhall amhairc orthu
+      tag-analyze: Anailís
+      tag-load-example: Luchtaigh sampla
+      tag-reset: Athshocraigh
+      tag-no-issues-detected-by-the-enabled-checks: Níor braitheadh aon fhadhbanna leis na seiceálacha cumasaithe
+      tag-no-recognized-letter-scripts: Gan aon scripteanna litreacha aitheanta
+      enter-a-legitimate-domain-or-url-to-compare-against: Cuir isteach fearann nó URL dlisteanach le comparáid a dhéanamh leis.
+      enter-the-expected-text-to-compare-against: Cuir isteach an téacs a bhfuiltear
+        ag súil leis le comparáid a dhéanamh leis.
+      url-or-domain-to-analyze: "URL nó fearann le hanailísiú:"
+      empty-url: URL folamh
+      unsupported-or-invalid-url: URL neamhthacaithe nó neamhbhailí
+      internationalized-domain: Fearann idirnáisiúnaithe
+      this-domain-contains-an-idn-label-encoded-using-punycode-internationalized-domains-are-not-inherently-malicious-but-their-characters-should-be-inspected:
+        Tá lipéad IDN ionchódaithe ag baint úsáide as Punycode sa fhearann seo.
+        Níl fearainn idirnáisiúnaithe mailíseach ó dhúchas, ach ba cheart a
+        gcarachtair a iniúchadh.
+      different-hostname: Ainm óstach difriúil
+      the-entered-hostname-differs-from-the-reference-hostname: Tá an t-ainm óstach a iontráladh difriúil ón ainm óstach tagartha.
+      invalid-url: URL neamhbhailí
+      enter-a-valid-http-or-https-url-or-hostname: Cuir isteach URL nó ainm óstach bailí HTTP nó HTTPS.
+      multiple-unicode-scripts: Il-scripteanna Unicode
+      detected-scripts-scripts-join-mixed-scripts-can-indicate-a-spoofing-attempt-although-legitimate-multilingual-text-may-also-use-them:
+        "Scripteanna braite: {0}. Is féidir le scripteanna measctha iarracht
+        bhréagadóireachta a léiriú, cé go bhféadfadh téacs ilteangach
+        dlisteanach iad a úsáid freisin."
+      invisiblecharacters-length-invisible-or-formatting-character-s-were-detected: Braitheadh {0} carachtar(í) dofheicthe nó formáidithe.
+      confusablecharacters-length-potentially-confusing-unicode-character-s-were-detected: Braitheadh {0} carachtar Unicode a d'fhéadfadh mearbhall a chur orthu.
+      text-to-analyze: "Téacs le hanailísiú:"
+      text-to-analyze-placeholder: Cuir isteach téacs ina bhfuil carachtair Unicode
+      invisible-characters-detected: Carachtair dofheicthe braite
+      confusable-unicode-characters: Carachtair Unicode mearbhallta
+      potential-impersonation-detected: Braitheadh breathnóireacht fhéideartha
+      the-entered-value-differs-from-the-reference-but-produces-the-same-normalized-look-alike-form:
+        Tá an luach iontráilte difriúil ón tagairt ach tá an fhoirm chéanna
+        normalaithe ann.
+      high-risk-indicators-detected: Táscairí ardriosca braite
+      potentially-suspicious-content: Ábhar a d'fhéadfadh a bheith amhrasach
+      no-suspicious-indicators-detected: Níor braitheadh aon táscairí amhrasacha
+      one-or-more-significant-warning-indicators-were-detected: Braitheadh táscaire rabhaidh suntasach amháin nó níos mó.
+      some-characteristics-require-additional-verification: Éilíonn roinnt tréithe fíorú breise.
+      no-issues-were-found-by-the-enabled-checks-this-does-not-establish-that-the-content-is-safe:
+        Níor aimsíodh aon fhadhbanna leis na seiceálacha cumasaithe. Ní
+        chruthaíonn sé seo go bhfuil an t-ábhar sábháilte.
+      position: Seasamh
+      character: Carachtar
+      code-point: Pointe cóid
+      script: Script
+      similar-to: Cosúil le
+      invisible: Dofheicthe
+      yes: Tá
+      no: Níl
 locale-selector:
   select-a-language: Roghnaigh teanga
 collapsibleToolMenu:

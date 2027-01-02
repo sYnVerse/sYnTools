@@ -4,6 +4,7 @@ import type { Plugin } from 'vue';
 import { watch } from 'vue';
 import { createI18n } from 'vue-i18n';
 import enBaseMessages from '../../locales/en.yml';
+import { markRightToLeft } from '@/utils/rightToLeft';
 import { applyDocumentLocaleAttributes, getDocumentLocaleAttributes } from './localeAttributes';
 
 export { applyDocumentLocaleAttributes, getDocumentLocaleAttributes };
@@ -42,6 +43,7 @@ export const appLocales = (() => {
 })();
 
 const i18n = createI18n({
+  postTranslation: (text) => (typeof text === 'string' ? markRightToLeft(text) : text),
   legacy: false,
   locale: DEFAULT_LOCALE,
   fallbackLocale: FALLBACK_LOCALE,
