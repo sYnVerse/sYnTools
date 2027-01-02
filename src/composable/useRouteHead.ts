@@ -3,12 +3,22 @@ import type { HeadObject } from '@vueuse/head';
 import type { ComputedRef } from 'vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
+import { appLocales, getDocumentLocaleAttributes } from '@/plugins/i18n.plugin';
+import ogLocaleMapJson from '@/plugins/og-locale-map.json';
+import { buildLocaleAlternates, localeRoutesManifest } from '@/utils/locale-routes';
 
 export const SITE_ORIGIN = 'https://tools.christran.io';
 export const SITE_NAME = 'sYnTools';
 export const DEFAULT_TITLE = 'sYnTools - Engineering. Security. Automation.';
 export const DEFAULT_DESCRIPTION =
   'Privacy-first, browser-based collection of developer, networking, security, and IT utilities. Fast, free, and runs locally in your browser.';
+
+const OG_LOCALE_MAP: Record<string, string> = ogLocaleMapJson;
+
+export function toOpenGraphLocale(locale: string): string {
+  const { lang } = getDocumentLocaleAttributes(locale);
+  return OG_LOCALE_MAP[lang] ?? lang.replace(/-/g, '_');
+}
 
 export function normalizeCanonicalPath(path: string): string {
   const withoutQueryOrHash = path.split(/[?#]/, 1)[0] ?? '';
@@ -38,8 +48,19 @@ export function useRouteHead(): { title: ComputedRef<string> } {
     const isHome = route.name === 'home';
     const isAbout = route.name === 'about';
     const isTool = Boolean(route.meta?.isTool);
+    const isLocalizedTool = Boolean(route.meta?.isLocalizedTool && typeof route.params?.locale === 'string');
+    const routeLocale = isLocalizedTool ? String(route.params.locale) : 'en';
+    const toolCanonicalPath =
+      isTool && typeof route.meta?.canonicalPath === 'string' ? route.meta.canonicalPath : route.path;
 
     const canonicalUrl = isNotFound ? null : `${SITE_ORIGIN}${normalizeCanonicalPath(route.path)}`;
+    const alternateLinks = isTool
+      ? buildLocaleAlternates(toolCanonicalPath, SITE_ORIGIN, localeRoutesManifest, appLocales).map((alt) => ({
+          rel: 'alternate',
+          hreflang: alt.hreflang,
+          href: alt.href,
+        }))
+      : [];
 
     let title = DEFAULT_TITLE;
     let description = DEFAULT_DESCRIPTION;
@@ -59,7 +80,7 @@ export function useRouteHead(): { title: ComputedRef<string> } {
       title = t('404.page.text.page-not-found-it-tools', `Page Not Found | ${SITE_NAME}`);
       description = normalizeDescription(t('404.sorry', 'Sorry, this page does not seem to exist'));
     } else if (isTool) {
-      const i18nKey = resolveToolI18nKey(route.path);
+      const i18nKey = resolveToolI18nKey(toolCanonicalPath);
       const fallbackName = typeof route.meta?.name === 'string' ? route.meta.name : '';
       const fallbackDescription = typeof route.meta?.description === 'string' ? route.meta.description : '';
       const toolName = t(`tools.${i18nKey}.title`, fallbackName).trim();
@@ -98,6 +119,10 @@ export function useRouteHead(): { title: ComputedRef<string> } {
         property: 'og:url',
         content: canonicalUrl,
       });
+      meta.push({
+        property: 'og:locale',
+        content: toOpenGraphLocale(routeLocale),
+      });
     }
 
     if (isTool) {
@@ -120,17 +145,19 @@ export function useRouteHead(): { title: ComputedRef<string> } {
       });
     }
 
+    const link: NonNullable<HeadObject['link']> = [];
+    if (canonicalUrl) {
+      link.push({
+        rel: 'canonical',
+        href: canonicalUrl,
+      });
+    }
+    link.push(...alternateLinks);
+
     return {
       title,
       meta,
-      link: canonicalUrl
-        ? [
-            {
-              rel: 'canonical',
-              href: canonicalUrl,
-            },
-          ]
-        : [],
+      link,
     };
   });
 
