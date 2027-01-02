@@ -5,6 +5,10 @@ import { watch } from 'vue';
 import { createI18n } from 'vue-i18n';
 import enBaseMessages from '../../locales/en.yml';
 import { markRightToLeft } from '@/utils/rightToLeft';
+import { applyDocumentLocaleAttributes, getDocumentLocaleAttributes } from './localeAttributes';
+
+export { applyDocumentLocaleAttributes, getDocumentLocaleAttributes };
+export type { DocumentLocaleAttributes } from './localeAttributes';
 
 const DEFAULT_LOCALE = String(import.meta.env.VITE_LANGUAGE || 'en');
 const FALLBACK_LOCALE = 'en';
@@ -82,7 +86,7 @@ export const i18nPlugin: Plugin = {
     watch(
       () => getCurrentLocale(),
       (locale) => {
-        document.documentElement.lang = locale;
+        applyDocumentLocaleAttributes(locale);
         return loadLocaleMessages(locale);
       },
       { immediate: true },

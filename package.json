@@ -22,7 +22,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-tool-meta.mjs",
     "preview": "vite preview --port 5050",
     "test": "TZ=UTC pnpm run test:unit",
     "test:unit": "TZ=UTC . ./set_node_mem.sh && vitest",

@@ -6,7 +6,6 @@
       <stop offset="100%" stop-color="#F43F5E"/>
     </linearGradient>
   </defs>
-  <!-- Splash wordmark matching public/favicon.svg (#EC4899 -> #F43F5E on #0F172A); system fonts paint without webfonts. -->
   <g transform="translate(8, 14) scale(0.0859375)">
     <rect x="0" y="0" width="512" height="512" rx="112" fill="#0F172A"/>
     <rect x="4" y="4" width="504" height="504" rx="108" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="8"/>

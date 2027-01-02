@@ -39,6 +39,9 @@ const tools = computed<ToolCategory[]>(() => [
 </script>
 
 <template>
+  <a href="#main-content" class="skip-link">
+    {{ $t('a11y.skipToMain', 'Skip to main content') }}
+  </a>
   <MenuLayout class="menu-layout" :class="{ isSmallScreen: styleStore.isSmallScreen }">
     <template #sider>
       <RouterLink to="/" class="hero-wrapper">
@@ -60,7 +63,9 @@ const tools = computed<ToolCategory[]>(() => [
           <NavbarButtons />
         </div>
 
-        <CollapsibleToolMenu :tools-by-category="tools" />
+        <nav :aria-label="$t('a11y.toolsNavigation', 'Tools')">
+          <CollapsibleToolMenu :tools-by-category="tools" />
+        </nav>
 
         <div class="footer">
           <div>
@@ -132,14 +137,36 @@ const tools = computed<ToolCategory[]>(() => [
       </div>
       <!-- Positioned wrapper so the route-change loading overlay (see router.ts)
            can cover just the page, leaving the nav bar and menu visible. -->
-      <div class="page-content">
+      <main id="main-content" tabindex="-1" class="page-content">
         <slot />
-      </div>
+      </main>
     </template>
   </MenuLayout>
 </template>
 
 <style lang="less" scoped>
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: v-bind('themeVars.primaryColor');
+  color: v-bind('themeVars.bodyColor');
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+
+  &:focus,
+  &:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid v-bind('themeVars.textColor1');
+    outline-offset: 2px;
+  }
+}
+
 .footer {
   text-align: center;
   color: #838587;
@@ -158,6 +185,10 @@ const tools = computed<ToolCategory[]>(() => [
 
 .page-content {
   position: relative;
+
+  &:focus {
+    outline: none;
+  }
 }
 
 .navbar {
