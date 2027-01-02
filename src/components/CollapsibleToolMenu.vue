@@ -82,9 +82,13 @@ function getAnimationDuration(itemCount: number): number {
   return baseDuration + Math.min(itemCount, 30) * durationIncrement;
 }
 
+const activeToolPath = computed<string>(() =>
+  typeof route.meta.canonicalPath === 'string' ? route.meta.canonicalPath : route.path,
+);
+
 // Function to check if any tool in the category is active
 function isCategoryActive(components: Tool[]): boolean {
-  return components.some((tool) => tool.path === route.path);
+  return components.some((tool) => tool.path === activeToolPath.value);
 }
 
 // Depends on the tool list only: holding the collapsed/active flags in here rebuilt
@@ -197,7 +201,7 @@ const themeVars = useThemeVars();
         <n-menu
           v-if="openedCategories[name]"
           class="menu"
-          :value="route.path"
+          :value="activeToolPath"
           :collapsed-width="64"
           :collapsed-icon-size="22"
           :options="tools"

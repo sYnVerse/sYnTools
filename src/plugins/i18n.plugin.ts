@@ -98,4 +98,12 @@ export function getCurrentLocale(): string {
   return get(i18n.global.locale);
 }
 
+export function setCurrentLocale(locale: string): void {
+  const target = locale.trim();
+  if (!target || getCurrentLocale() === target) {
+    return;
+  }
+  (i18n.global.locale as { value: string }).value = target;
+}
+
 export const translate = i18n.global.t as typeof i18n.global.t;

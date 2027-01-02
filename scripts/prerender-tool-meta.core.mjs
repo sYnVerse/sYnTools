@@ -4,6 +4,89 @@ export const DEFAULT_DESCRIPTION =
   'Privacy-first, browser-based collection of developer, networking, security, and IT utilities. Fast, free, and runs locally in your browser.';
 
 const EXCLUDED_ROUTES = new Set(['/', '/404']);
+const RTL_LANGUAGE_SUBTAGS = new Set(['ar', 'fa', 'he', 'ur']);
+
+const OG_LOCALE_MAP = {
+  ar: 'ar_AR',
+  da: 'da_DK',
+  de: 'de_DE',
+  el: 'el_GR',
+  en: 'en_US',
+  es: 'es_ES',
+  fa: 'fa_IR',
+  fr: 'fr_FR',
+  ga: 'ga_IE',
+  he: 'he_IL',
+  hi: 'hi_IN',
+  id: 'id_ID',
+  it: 'it_IT',
+  ko: 'ko_KR',
+  nl: 'nl_NL',
+  no: 'nb_NO',
+  pl: 'pl_PL',
+  pt: 'pt_PT',
+  ru: 'ru_RU',
+  tr: 'tr_TR',
+  uk: 'uk_UA',
+  ur: 'ur_PK',
+  vi: 'vi_VN',
+  zh: 'zh_CN',
+  'zh-TW': 'zh_TW',
+};
+
+/**
+ * Mirror `src/plugins/localeAttributes.ts` for Node prerendering.
+ * @param {string} [locale]
+ * @returns {{ lang: string, dir: 'ltr' | 'rtl' }}
+ */
+export function getDocumentLocaleAttributesCore(locale = 'en') {
+  const normalized = String(locale ?? '').trim().replace(/_/g, '-');
+  const lang = normalized || 'en';
+  const primarySubtag = lang.split('-')[0].toLowerCase();
+  const dir = RTL_LANGUAGE_SUBTAGS.has(primarySubtag) ? 'rtl' : 'ltr';
+  return { lang, dir };
+}
+
+/**
+ * Convert a BCP-47 locale tag to an Open Graph `og:locale` value.
+ * @param {string} [locale]
+ * @returns {string}
+ */
+export function toOpenGraphLocale(locale = 'en') {
+  const { lang } = getDocumentLocaleAttributesCore(locale);
+  if (lang in OG_LOCALE_MAP) {
+    return OG_LOCALE_MAP[lang];
+  }
+  return lang.replace(/-/g, '_');
+}
+
+/**
+ * Build reciprocal `hreflang` alternate links for a tool route.
+ * Returns an empty array when no non-English locales qualify.
+ * @param {string} slug
+ * @param {string[]} publishedLocales
+ * @param {string} [origin]
+ * @returns {Array<{ hreflang: string, href: string }>}
+ */
+export function buildHreflangAlternates(slug, publishedLocales, origin = SITE_ORIGIN) {
+  const cleanOrigin = origin.replace(/\/+$/, '');
+  const uniqueLocales = Array.from(new Set((publishedLocales ?? []).filter((locale) => locale && locale !== 'en'))).sort(
+    (a, b) => (a < b ? -1 : a > b ? 1 : 0),
+  );
+  if (uniqueLocales.length === 0) {
+    return [];
+  }
+
+  const enHref = `${cleanOrigin}/${slug}`;
+  const alternates = [
+    { hreflang: 'en', href: enHref },
+    { hreflang: 'x-default', href: enHref },
+  ];
+  for (const locale of uniqueLocales) {
+    alternates.push({ hreflang: locale, href: `${cleanOrigin}/${locale}/${slug}` });
+  }
+  return alternates;
+}
 
 // Single-quoted or double-quoted JS string literal that may contain escaped quotes.
 // Matches the non-backtracking pattern used in scripts/extract-tools-desc.mjs.
@@ -238,16 +321,20 @@ export function serializeJsonLd(data) {
  * Build `SoftwareApplication` JSON-LD for a tool route.
  * @param {{ slug: string, name: string, description: string, categoryLabel: string, keywords?: string[] }} tool
  * @param {string} [origin]
+ * @param {{ locale?: string, routePath?: string }} [options]
  * @returns {Record<string, unknown>}
  */
-export function buildToolJsonLd(tool, origin = SITE_ORIGIN) {
+export function buildToolJsonLd(tool, origin = SITE_ORIGIN, options = {}) {
   const cleanOrigin = origin.replace(/\/+$/, '');
+  const routePath = options.routePath ?? tool.slug;
+  const { lang } = getDocumentLocaleAttributesCore(options.locale ?? 'en');
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: tool.name,
     description: tool.description,
-    url: `${cleanOrigin}/${tool.slug}`,
+    url: `${cleanOrigin}/${routePath}`,
+    inLanguage: lang,
     applicationCategory: tool.categoryLabel,
     operatingSystem: 'Web',
     offers: {
@@ -298,6 +385,32 @@ function replaceOrInsertHeadTag(html, regex, replacement) {
   return html.replace(/<\/head>/i, () => `    ${replacement}\n  </head>`);
 }
 
+function updateHtmlLocaleAttributes(html, locale) {
+  const { lang, dir } = getDocumentLocaleAttributesCore(locale);
+  return html.replace(/<html(\s[^>]*)?>/i, (match, attrs = '') => {
+    const cleaned = String(attrs)
+      .replace(/\s+lang="[^"]*"/gi, '')
+      .replace(/\s+dir="[^"]*"/gi, '')
+      .trim();
+    const prefix = cleaned ? ` ${cleaned}` : '';
+    return `<html${prefix} lang="${escapeHtml(lang)}" dir="${dir}">`;
+  });
+}
+
+function replaceHreflangAlternates(html, alternates) {
+  const stripped = html.replace(/^[ \t]*<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\r?\n?/gim, '');
+  if (!alternates || alternates.length === 0) {
+    return stripped;
+  }
+  const tags = alternates
+    .map(
+      (alt) =>
+        `    <link rel="alternate" hreflang="${escapeHtml(alt.hreflang)}" href="${escapeHtml(alt.href)}" />`,
+    )
+    .join('\n');
+  return stripped.replace(/<\/head>/i, () => `${tags}\n  </head>`);
+}
+
 function buildNoscriptHtml(meta, origin) {
   const cleanOrigin = origin.replace(/\/+$/, '');
   const lines = [
@@ -308,14 +421,17 @@ function buildNoscriptHtml(meta, origin) {
   ];
 
   if (meta.categoryLabel) {
-    lines.push(`        <p>Category: ${escapeHtml(meta.categoryLabel)}</p>`);
+    const categoryPrefix = meta.categoryPrefix ?? 'Category:';
+    lines.push(`        <p>${escapeHtml(categoryPrefix)} ${escapeHtml(meta.categoryLabel)}</p>`);
   }
 
-  const privacyNote = meta.hasExternalAccess
+  const defaultPrivacyNote = meta.hasExternalAccess
     ? 'Runs in your browser; some optional features may make external requests.'
     : 'Privacy-first: runs locally in your browser with no server-side processing.';
+  const privacyNote = meta.privacyNote ?? defaultPrivacyNote;
+  const backLinkText = meta.backLinkText ?? `Back to ${SITE_NAME}`;
   lines.push(`        <p>${escapeHtml(privacyNote)}</p>`);
-  lines.push(`        <p><a href="${escapeHtml(`${cleanOrigin}/`)}">Back to ${escapeHtml(SITE_NAME)}</a></p>`);
+  lines.push(`        <p><a href="${escapeHtml(`${cleanOrigin}/`)}">${escapeHtml(backLinkText)}</a></p>`);
   lines.push('      </main>', '    </noscript>');
   return lines.join('\n');
 }
@@ -326,12 +442,18 @@ function buildNoscriptHtml(meta, origin) {
  * @param {string} templateHtml
  * @param {{
  *   slug: string,
+ *   routePath?: string,
+ *   locale?: string,
  *   title: string,
  *   heading: string,
  *   description: string,
  *   categoryLabel?: string,
+ *   categoryPrefix?: string,
+ *   privacyNote?: string,
+ *   backLinkText?: string,
  *   keywords?: string[],
  *   hasExternalAccess?: boolean,
+ *   alternates?: Array<{ hreflang: string, href: string }>,
  *   jsonLd: Record<string, unknown>,
  * }} meta
  * @param {string} [origin]
@@ -339,12 +461,14 @@ function buildNoscriptHtml(meta, origin) {
  */
 export function renderRouteHtml(templateHtml, meta, origin = SITE_ORIGIN) {
   const cleanOrigin = origin.replace(/\/+$/, '');
-  const canonicalUrl = `${cleanOrigin}/${meta.slug}`;
+  const routePath = meta.routePath ?? meta.slug;
+  const canonicalUrl = `${cleanOrigin}/${routePath}`;
+  const ogLocale = toOpenGraphLocale(meta.locale ?? 'en');
   const escapedTitle = escapeHtml(meta.title);
   const escapedDescription = escapeHtml(meta.description);
   const escapedUrl = escapeHtml(canonicalUrl);
 
-  let html = templateHtml;
+  let html = updateHtmlLocaleAttributes(templateHtml, meta.locale ?? 'en');
 
   html = replaceOrInsertHeadTag(html, /<title>[\s\S]*?<\/title>/i, `<title>${escapedTitle}</title>`);
   html = replaceOrInsertHeadTag(
@@ -374,6 +498,11 @@ export function renderRouteHtml(templateHtml, meta, origin = SITE_ORIGIN) {
   );
   html = replaceOrInsertHeadTag(
     html,
+    /<meta\s+property="og:locale"[^>]*>/i,
+    `<meta property="og:locale" content="${escapeHtml(ogLocale)}" />`,
+  );
+  html = replaceOrInsertHeadTag(
+    html,
     /<meta\s+name="twitter:title"[^>]*>/i,
     `<meta name="twitter:title" content="${escapedTitle}" />`,
   );
@@ -392,6 +521,8 @@ export function renderRouteHtml(templateHtml, meta, origin = SITE_ORIGIN) {
     );
   }
 
+  html = replaceHreflangAlternates(html, meta.alternates ?? []);
+
   const jsonLdScript = `<script type="application/ld+json">${serializeJsonLd(meta.jsonLd)}</script>`;
   html = replaceOrInsertHeadTag(
     html,
@@ -409,6 +540,48 @@ export function renderRouteHtml(templateHtml, meta, origin = SITE_ORIGIN) {
   }
 
   return html;
+}
+
+/**
+ * Escape text for safe interpolation inside XML elements and attributes.
+ * @param {string} value
+ * @returns {string}
+ */
+export function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+/**
+ * Generate `dist/sitemap.xml` with optional `xhtml:link` reciprocal alternate annotations.
+ * @param {Array<{ loc: string, alternates?: Array<{ hreflang: string, href: string }> }>} entries
+ * @returns {string}
+ */
+export function generateSitemapXml(entries) {
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ];
+
+  for (const entry of entries) {
+    lines.push('  <url>');
+    lines.push(`    <loc>${escapeXml(entry.loc)}</loc>`);
+    if (entry.alternates && entry.alternates.length > 0) {
+      for (const alt of entry.alternates) {
+        lines.push(
+          `    <xhtml:link rel="alternate" hreflang="${escapeXml(alt.hreflang)}" href="${escapeXml(alt.href)}" />`,
+        );
+      }
+    }
+    lines.push('  </url>');
+  }
+
+  lines.push('</urlset>');
+  return `${lines.join('\n')}\n`;
 }
 
 /**
