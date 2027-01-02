@@ -16,7 +16,15 @@ import type { Tool } from '@/tools/tools.types';
 const route = useRoute();
 const { t } = useI18n();
 
-const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
+const canonicalToolPath = computed<string>(() =>
+  typeof route.meta.canonicalPath === 'string' ? route.meta.canonicalPath : route.path,
+);
+const i18nKey = computed<string>(() =>
+  canonicalToolPath.value
+    .trim()
+    .replace(/^\/+|\/+$/g, '')
+    .replace(/\//g, ''),
+);
 const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
 const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
 const toolFooter = computed<string>(() => {
@@ -73,7 +81,7 @@ const linkTheme = useTheme();
         </n-h1>
 
         <div>
-          <FavoriteButton :tool="{ name: route.meta.name, path: route.path } as Tool" />
+          <FavoriteButton :tool="{ name: route.meta.name, path: canonicalToolPath } as Tool" />
         </div>
       </div>
 

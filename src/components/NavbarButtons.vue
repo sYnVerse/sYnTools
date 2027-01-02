@@ -8,12 +8,16 @@ import IconInfoCircle from '~icons/tabler/info-circle';
 import IconLanguage from '~icons/tabler/language';
 import IconMoon from '~icons/tabler/moon';
 import IconSun from '~icons/tabler/sun';
-import { appLocales } from '@/plugins/i18n.plugin';
+import { useRoute, useRouter } from 'vue-router';
+import { appLocales, loadLocaleMessages } from '@/plugins/i18n.plugin';
 import { useStyleStore } from '@/stores/style.store';
+import { localeRoutesManifest, resolveLanguageSwitchTarget } from '@/utils/locale-routes';
 
 const styleStore = useStyleStore();
 const { isDarkTheme, themeMode } = toRefs(styleStore);
 const themeVars = useThemeVars();
+const route = useRoute();
+const router = useRouter();
 
 const { locale, t } = useI18n();
 
@@ -58,8 +62,28 @@ const languageOptions = computed(() =>
   })),
 );
 
-function onLanguageSelect(key: string) {
-  locale.value = key;
+async function onLanguageSelect(key: string) {
+  const isTool = Boolean(route.meta?.isTool);
+  const canonicalPath = typeof route.meta?.canonicalPath === 'string' ? route.meta.canonicalPath : route.path;
+  const target = resolveLanguageSwitchTarget({
+    currentPath: route.path,
+    canonicalPath,
+    isTool,
+    targetLocale: key,
+    manifest: localeRoutesManifest,
+    enabledLocales: appLocales,
+  });
+
+  locale.value = target.locale;
+  await loadLocaleMessages(target.locale);
+
+  if (target.navigateTo) {
+    await router.push({
+      path: target.navigateTo,
+      query: route.query,
+      hash: route.hash,
+    });
+  }
 }
 
 // Keep wheel gestures inside the menu even in engines without overscroll-behavior.

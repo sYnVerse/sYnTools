@@ -10,6 +10,8 @@ import { useAppTheme } from './ui/theme/themes';
 import { loadNaiveLocale } from './ui/naive-locales';
 import { getITToolsSetting } from './composable/queryParams';
 import { useRouteHead } from './composable/useRouteHead';
+import { appLocales } from './plugins/i18n.plugin';
+import { localeRoutesManifest, matchPublishedLocalizedRoute } from './utils/locale-routes';
 
 const route = useRoute();
 const { title: pageTitle } = useRouteHead();
@@ -66,9 +68,16 @@ watchEffect(() => {
   });
 });
 
-locale.value = get(getITToolsSetting('default_locale', locale.value));
+const initialPath = typeof window !== 'undefined' ? window.location.pathname : route.path;
+const initialLocalizedMatch = matchPublishedLocalizedRoute(initialPath, localeRoutesManifest, appLocales);
+const storedLocale = useStorage('locale', locale);
+if (initialLocalizedMatch) {
+  locale.value = initialLocalizedMatch.locale;
+} else {
+  locale.value = get(getITToolsSetting('default_locale', locale.value));
+}
 
-syncRef(locale, useStorage('locale', locale));
+syncRef(locale, storedLocale);
 </script>
 
 <template>

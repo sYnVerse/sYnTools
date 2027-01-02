@@ -2,14 +2,17 @@ import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_DESCRIPTION,
   buildAboutJsonLd,
+  buildHreflangAlternates,
   buildToolJsonLd,
   escapeHtml,
   extractAboutMetadata,
   generateLlmsFullTxt,
+  generateSitemapXml,
   normalizeSlug,
   parseToolIndexSource,
   renderRouteHtml,
   serializeJsonLd,
+  toOpenGraphLocale,
   unescapeVueI18nLiterals,
 } from '../../scripts/prerender-tool-meta.core.mjs';
 
@@ -276,6 +279,111 @@ describe('prerender-tool-meta', () => {
         '@type': 'AboutPage',
         url: 'https://tools.christran.io/about',
       });
+    });
+
+    it('renders localized HTML with RTL dir, self-referencing canonical, og:locale, inLanguage JSON-LD, and reciprocal hreflang', () => {
+      const alternates = buildHreflangAlternates('json-prettify', ['ar', 'zh-TW']);
+      expect(alternates).toEqual([
+        { hreflang: 'en', href: 'https://tools.christran.io/json-prettify' },
+        { hreflang: 'x-default', href: 'https://tools.christran.io/json-prettify' },
+        { hreflang: 'ar', href: 'https://tools.christran.io/ar/json-prettify' },
+        { hreflang: 'zh-TW', href: 'https://tools.christran.io/zh-TW/json-prettify' },
+      ]);
+      expect(buildHreflangAlternates('untranslated', [])).toEqual([]);
+      expect(toOpenGraphLocale('zh-TW')).toBe('zh_TW');
+      expect(toOpenGraphLocale('ar')).toBe('ar_AR');
+
+      const arHtml = renderRouteHtml(SAMPLE_TEMPLATE, {
+        slug: 'json-prettify',
+        routePath: 'ar/json-prettify',
+        locale: 'ar',
+        title: 'تنسيق JSON | sYnTools',
+        heading: 'تنسيق JSON',
+        description: 'تنسيق وتحسين JSON في المتصفح.',
+        categoryLabel: 'الويب',
+        alternates,
+        jsonLd: buildToolJsonLd(
+          {
+            slug: 'json-prettify',
+            name: 'تنسيق JSON',
+            description: 'تنسيق وتحسين JSON في المتصفح.',
+            categoryLabel: 'الويب',
+          },
+          'https://tools.christran.io',
+          { locale: 'ar', routePath: 'ar/json-prettify' },
+        ),
+      });
+
+      expect(arHtml).toContain('<html lang="ar" dir="rtl">');
+      expect(arHtml).toContain('<link rel="canonical" href="https://tools.christran.io/ar/json-prettify" />');
+      expect(arHtml).toContain('<meta property="og:url" content="https://tools.christran.io/ar/json-prettify" />');
+      expect(arHtml).toContain('<meta property="og:locale" content="ar_AR" />');
+      expect(arHtml).toContain(
+        '<link rel="alternate" hreflang="en" href="https://tools.christran.io/json-prettify" />',
+      );
+      expect(arHtml).toContain(
+        '<link rel="alternate" hreflang="x-default" href="https://tools.christran.io/json-prettify" />',
+      );
+      expect(arHtml).toContain(
+        '<link rel="alternate" hreflang="ar" href="https://tools.christran.io/ar/json-prettify" />',
+      );
+      expect(arHtml).toContain(
+        '<link rel="alternate" hreflang="zh-TW" href="https://tools.christran.io/zh-TW/json-prettify" />',
+      );
+
+      const jsonLdMatch = arHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+      expect(JSON.parse(jsonLdMatch?.[1] ?? '{}')).toMatchObject({
+        url: 'https://tools.christran.io/ar/json-prettify',
+        inLanguage: 'ar',
+        name: 'تنسيق JSON',
+      });
+
+      const zhTwHtml = renderRouteHtml(SAMPLE_TEMPLATE, {
+        slug: 'json-prettify',
+        routePath: 'zh-TW/json-prettify',
+        locale: 'zh-TW',
+        title: 'JSON 美化 | sYnTools',
+        heading: 'JSON 美化',
+        description: '在瀏覽器中格式化 JSON。',
+        alternates,
+        jsonLd: buildToolJsonLd(
+          {
+            slug: 'json-prettify',
+            name: 'JSON 美化',
+            description: '在瀏覽器中格式化 JSON。',
+            categoryLabel: 'Web',
+          },
+          'https://tools.christran.io',
+          { locale: 'zh-TW', routePath: 'zh-TW/json-prettify' },
+        ),
+      });
+      expect(zhTwHtml).toContain('<html lang="zh-TW" dir="ltr">');
+      expect(zhTwHtml).toContain('<meta property="og:locale" content="zh_TW" />');
+      expect(zhTwHtml).toContain('<link rel="canonical" href="https://tools.christran.io/zh-TW/json-prettify" />');
+    });
+  });
+
+  describe('generateSitemapXml', () => {
+    it('includes qualifying localized URLs with xhtml:link alternates and omits unqualified pairs', () => {
+      const alternates = buildHreflangAlternates('json-prettify', ['zh-TW']);
+      const xml = generateSitemapXml([
+        { loc: 'https://tools.christran.io/' },
+        { loc: 'https://tools.christran.io/json-prettify', alternates },
+        { loc: 'https://tools.christran.io/zh-TW/json-prettify', alternates },
+        { loc: 'https://tools.christran.io/untranslated-tool', alternates: [] },
+      ]);
+
+      expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+      expect(xml).toContain('<loc>https://tools.christran.io/json-prettify</loc>');
+      expect(xml).toContain('<loc>https://tools.christran.io/zh-TW/json-prettify</loc>');
+      expect(xml).toContain(
+        '<xhtml:link rel="alternate" hreflang="zh-TW" href="https://tools.christran.io/zh-TW/json-prettify" />',
+      );
+      expect(xml).toContain(
+        '<xhtml:link rel="alternate" hreflang="x-default" href="https://tools.christran.io/json-prettify" />',
+      );
+      expect(xml).not.toContain('/fr/json-prettify');
+      expect(xml).not.toContain('/zh-TW/untranslated-tool');
     });
   });
 

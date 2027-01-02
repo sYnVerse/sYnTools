@@ -132,6 +132,39 @@ function baseHref(base: string): Plugin {
 // offered at runtime instead of trimming the build.
 const includeLocales = [resolve(__dirname, 'src/tools/*/locales/**'), resolve(__dirname, 'locales/**')];
 
+const LOCALE_MANIFEST_VIRTUAL_ID = 'virtual:locale-routes-manifest';
+const RESOLVED_LOCALE_MANIFEST_ID = `\0${LOCALE_MANIFEST_VIRTUAL_ID}`;
+
+function localeRoutesManifestPlugin(): Plugin {
+  let cachedModule: string | null = null;
+
+  return {
+    name: 'syntools:locale-routes-manifest',
+    resolveId(id) {
+      if (id === LOCALE_MANIFEST_VIRTUAL_ID) {
+        return RESOLVED_LOCALE_MANIFEST_ID;
+      }
+      return null;
+    },
+    async load(id) {
+      if (id !== RESOLVED_LOCALE_MANIFEST_ID) {
+        return null;
+      }
+      if (process.env.VITEST) {
+        return 'export default {"locales":[],"tools":{}};';
+      }
+      if (cachedModule === null) {
+        const mod = (await import('./scripts/locale-completeness.mjs')) as {
+          analyzeLocaleCompleteness: (opts: { rootDir: string }) => { manifest: unknown };
+        };
+        const { manifest } = mod.analyzeLocaleCompleteness({ rootDir: __dirname });
+        cachedModule = `export default ${JSON.stringify(manifest)};`;
+      }
+      return cachedModule;
+    },
+  };
+}
+
 // Extract primary tool routes directly from src/tools/*/index.ts using Node fs/path so
 // vite.config.ts never imports src/tools/index.ts (which pulls in Vue/browser modules).
 function getToolRoutes(): string[] {
@@ -172,6 +205,7 @@ function getToolRoutes(): string[] {
 export default defineConfig({
   plugins: [
     baseHref(baseUrl),
+    localeRoutesManifestPlugin(),
     VueI18n({
       runtimeOnly: true,
       compositionOnly: true,
