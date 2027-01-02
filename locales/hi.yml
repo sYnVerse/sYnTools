@@ -1743,6 +1743,91 @@ tools:
       label-language: "भाषा:"
       label-curl-language-equivalent: "कर्ल भाषा का समकक्ष:"
       label-warnings: "चेतावनी:"
+  loan-calculator:
+    title: ऋण कैलकुलेटर
+    description: ऋण की किस्तों, ब्याज और पूरे भुगतान कार्यक्रम की गणना करें, जिसमें अतिरिक्त भुगतान, शुल्क, केवल ब्याज वाली अवधि और ग्रेगोरियन या जलाली तारीखें शामिल हैं। किस्त के आधार पर राशि, अवधि या ब्याज दर भी पता करें
+    texts:
+      title-loan: ऋण
+      title-more-options: अधिक विकल्प
+      title-extra-payments: अतिरिक्त भुगतान
+      title-summary: सारांश
+      title-schedule: भुगतान कार्यक्रम
+      label-type: ऋण का प्रकार
+      label-unknown: गणना किया जाने वाला मान
+      label-amount: ऋण राशि
+      label-rate: वार्षिक ब्याज दर
+      label-term: अवधि
+      label-duration: "{payments} किस्तें ({years} वर्ष, {months} महीने)"
+      label-regular-payment: नियमित किस्त
+      label-first-payment: पहली किस्त
+      label-frequency: भुगतान की आवृत्ति
+      label-currency: मुद्रा
+      label-no-currency: कोई नहीं
+      label-calendar: कैलेंडर
+      label-start-date: आरंभ तिथि
+      label-first-payment-date: पहली किस्त की तारीख
+      label-interest-only-payments: शुरुआत में केवल ब्याज वाली किस्तें
+      label-day-count: दिन गणना पद्धति
+      label-upfront-fee: शुरुआत में शुल्क
+      label-payment-fee: प्रत्येक किस्त के साथ शुल्क
+      label-end-of-month: महीने के अंतिम दिन भुगतान करें
+      label-extra-amount: राशि
+      label-extra-date: तारीख
+      label-extra-first-date: पहली तारीख
+      label-extra-frequency: आवृत्ति
+      label-extra-count: कितनी बार
+      label-last-payment-date: अंतिम किस्त की तारीख
+      label-total-interest: कुल ब्याज
+      label-total-fees: कुल शुल्क
+      label-total-paid: कुल भुगतान
+      label-remaining-balance: अंत में बकाया राशि
+      label-effective-rate: शुल्क सहित प्रभावी वार्षिक दर
+      label-interest-saved: अतिरिक्त भुगतानों से बचा ब्याज
+      label-payments-saved: कम हुई किस्तें
+      placeholder-first-payment-date: आरंभ के एक अवधि बाद
+      placeholder-extra-count: अंत तक
+      option-annuity: समान किस्तें (एन्युइटी)
+      option-linear: समान मूलधन (रैखिक)
+      option-interest-only: केवल ब्याज
+      option-years: वर्ष
+      option-months: महीने
+      option-once: एक बार
+      option-monthly: मासिक
+      option-quarterly: हर 3 महीने में
+      option-half-yearly: हर 6 महीने में
+      option-yearly: वार्षिक
+      option-gregorian: ग्रेगोरियन
+      option-jalali: जलाली (फ़ारसी)
+      option-30e-360-isda: 30 दिन के महीने (30E/360 ISDA)
+      option-30e-360: 30 दिन के महीने, वास्तविक फ़रवरी (30E/360)
+      option-actual-365: वास्तविक दिन / 365
+      option-actual-360: वास्तविक दिन / 360
+      option-actual-actual: वास्तविक दिन / वास्तविक वर्ष
+      option-shorter-term: ऋण जल्दी समाप्त करें
+      option-lower-payment: अगली किस्तें कम करें
+      option-by-payment: किस्त के अनुसार
+      option-by-year: वर्ष के अनुसार
+      column-date: तारीख
+      column-year: वर्ष
+      column-payment: किस्त
+      column-interest: ब्याज
+      column-principal: मूलधन
+      column-extra: अतिरिक्त भुगतान
+      column-balance: शेष राशि
+      button-add-extra-payment: अतिरिक्त भुगतान जोड़ें
+      button-remove: हटाएं
+      button-reset: रीसेट करें
+      button-download-csv: CSV डाउनलोड करें
+      message-invalid-date: यह तारीख मान्य नहीं है। 2026-12-30 या 1405/10/09 जैसा रूप इस्तेमाल करें
+      message-first-payment-before-start: पहली किस्त ऋण शुरू होने के बाद होनी चाहिए
+      message-extra-before-start: अतिरिक्त भुगतान ऋण शुरू होने के बाद होना चाहिए
+      message-invalid-amount: ऋण राशि 0 से अधिक होनी चाहिए
+      message-invalid-rate: ब्याज दर 0 और 1000 के बीच होनी चाहिए
+      message-invalid-payment: नियमित किस्त 0 से अधिक होनी चाहिए
+      message-invalid-term: अवधि ऐसी होनी चाहिए कि किस्तों की संख्या 1 और {max} के बीच हो
+      message-invalid-interest-only: केवल ब्याज वाली किस्तें कुल किस्तों से कम होनी चाहिए
+      message-payment-too-low: यह किस्त इतनी कम है कि ऋण कभी चुकाया नहीं जा सकेगा
+      message-no-rate: इन किस्तों का कुल योग ऋण राशि के बराबर भी नहीं है
   currency-converter:
     title: मुद्रा परिवर्तक
     description: https://github.com/fawazahmed0/exchange-api का उपयोग करके मुद्रा
@@ -4988,6 +5073,7 @@ tools:
     texts:
       message-this-date-is-invalid-for-this-format: यह तिथि इस प्रारूप के लिए मान्य नहीं है।
       placeholder-put-your-date-string-here: यहां अपनी दिनांक स्ट्रिंग डालें...
+      format-jalali: जलाली
       placeholder-invalid-date: अमान्य दिनांक...
       button-add-timezone: समय क्षेत्र जोड़ें
       placeholder-select-timezone: समय क्षेत्र चुनें...
@@ -5137,26 +5223,28 @@ tools:
     texts:
       label-file: फ़ाइल
       label-content: सामग्री
-      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: "यहां PEM, DER, JKS या PKCS#12 फ़ाइल को ड्रैग और ड्रॉप करें"
+      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: यहां PEM, DER, JKS या PKCS#12 फ़ाइल को ड्रैग और ड्रॉप करें
       label-paste-your-certificate-store: "अपना प्रमाणपत्र/स्टोर यहाँ चिपकाएँ:"
       placeholder-your-certificate-store: आपका प्रमाणपत्र/दुकान...
       label-passphrase-for-encrypted-certificate-store: "पासफ़्रेज़ (एनक्रिप्टेड प्रमाणपत्र/स्टोर के लिए):"
       placeholder-passphrase-for-encrypted-certificate-store: पासफ़्रेज़ (एनक्रिप्टेड प्रमाणपत्र/भंडारण के लिए)...
       label-key-pem: कुंजी (पीईएम)
       label-certificate-pem: प्रमाणपत्र (पीईएम)
-      title-input: "इनपुट"
-      tag-please-provide-an-input: "कृपया इनपुट प्रदान करें।"
+      title-input: इनपुट
+      tag-please-provide-an-input: कृपया इनपुट प्रदान करें।
       status-file-loaded: "फ़ाइल लोड हो गई: {file}"
-      status-content-loaded: "सामग्री लोड हो गई"
+      status-content-loaded: सामग्री लोड हो गई
       status-file-unreadable: "{file} को पढ़ा नहीं जा सका"
-      status-content-unreadable: "सामग्री को पढ़ा नहीं जा सका"
-      status-unreadable-hint: "जाँचें कि फ़ाइल PEM, DER, JKS या PKCS#12 प्रारूप में है। यदि फ़ाइल एन्क्रिप्टेड है, तो पासफ़्रेज़ दर्ज करें।"
-      status-entries-found: "कोई प्रमाणपत्र नहीं मिला | 1 प्रमाणपत्र मिला | {count} प्रमाणपत्र मिले"
-      label-chain: "प्रमाणपत्र शृंखला (1 प्रमाणपत्र) | प्रमाणपत्र शृंखला ({count} प्रमाणपत्र)"
-      label-untitled-certificate: "प्रमाणपत्र"
-      label-private-key: "निजी कुंजी"
-      status-keys-found: "1 निजी कुंजी | {count} निजी कुंजियाँ"
-      key-encrypted-hint: "यह कुंजी एन्क्रिप्टेड है। इसे डिक्रिप्ट करने और संबंधित प्रमाणपत्र से मिलाने के लिए इसका पासफ़्रेज़ दर्ज करें।"
+      status-content-unreadable: सामग्री को पढ़ा नहीं जा सका
+      status-unreadable-hint: जाँचें कि फ़ाइल PEM, DER, JKS या PKCS#12 प्रारूप में है।
+        यदि फ़ाइल एन्क्रिप्टेड है, तो पासफ़्रेज़ दर्ज करें।
+      status-entries-found: कोई प्रमाणपत्र नहीं मिला | 1 प्रमाणपत्र मिला | {count} प्रमाणपत्र मिले
+      label-chain: प्रमाणपत्र शृंखला (1 प्रमाणपत्र) | प्रमाणपत्र शृंखला ({count} प्रमाणपत्र)
+      label-untitled-certificate: प्रमाणपत्र
+      label-private-key: निजी कुंजी
+      status-keys-found: 1 निजी कुंजी | {count} निजी कुंजियाँ
+      key-encrypted-hint: यह कुंजी एन्क्रिप्टेड है। इसे डिक्रिप्ट करने और संबंधित
+        प्रमाणपत्र से मिलाने के लिए इसका पासफ़्रेज़ दर्ज करें।
     text:
       unable-to-get-private-key: निजी कुंजी प्राप्त करने में असमर्थ।
   sip-auth:
@@ -6183,6 +6271,17 @@ tools:
         failed-to-merge-e-n-nwith-input-input: "विलय करने में विफल: {0}\\n\\nइनपुट के साथ: {1}"
     text:
       regenerate-uids: यूआईडी को पुनः उत्पन्न करें
+  unicode-number-converter:
+    title: यूनिकोड संख्या परिवर्तक
+    description: किसी भी लिपि (फ़ारसी, अरबी, हिंदी, चीनी, जापानी, थाई...) की संख्याओं को सामान्य 0-9 अंकों में बदलें, और बाकी पाठ को जैसा है वैसा ही रखें
+    texts:
+      label-input: आपका पाठ
+      placeholder-input: संख्याओं वाला अपना पाठ यहां डालें...
+      label-output: 0-9 अंकों वाला पाठ
+      label-chinese-numerals: चीनी और जापानी संख्यांक (三百二十五 से 325)
+      note-chinese-numerals: सामान्य पाठ के लिए इसे बंद करें, क्योंकि उसमें ये वर्ण शब्दों का भी हिस्सा होते हैं
+      label-separators: अरबी और फ़ारसी विभाजक तथा प्रतिशत चिह्न (۱۲٬۳۴۵٫۶۷ से 12,345.67)
+      label-styled-numbers: सुपरस्क्रिप्ट, सबस्क्रिप्ट और गोले में लिखी संख्याएं (x² से x2, ① से 1)
   integer-base-converter:
     texts:
       label-input-number: इनपुट संख्या
@@ -8292,6 +8391,14 @@ tools:
       title-recombined-secret: पुनर्संयोजित रहस्य
       tag-split-secret: स्प्लिट सीक्रेट
       tag-recombine: पुनः संयोजित
+  secret-key-generator:
+    title: गुप्त कुंजी जनरेटर
+    description: सेशन, टोकन या वेबहुक पर हस्ताक्षर करने के लिए एक यादृच्छिक गुप्त कुंजी बनाएं, उस आकार और एन्कोडिंग में जिसकी आपके एप्लिकेशन को ज़रूरत है
+    texts:
+      label-size: कुंजी का आकार
+      label-size-option: "{bits} बिट ({bytes} बाइट)"
+      label-encoding: एन्कोडिंग
+      button-generate: नई कुंजी बनाएं
   short-urls-expander:
     title: लघु यूआरएल विस्तारक
     description: संक्षिप्त यूआरएल को पूर्ण यूआरएल को लक्षित करने के लिए विस्तारित करें
@@ -8319,10 +8426,7 @@ tools:
       failed: असफल
       no-redirect: कोई पुनर्निर्देशन नहीं
       expanded: विस्तारित
-    externalAccess: यह टूल CORS Anywhere इंस्टेंस (डिफ़ॉल्ट रूप से,
-      https://cors.outils-libre.org) का उपयोग करके HEAD HTTP अनुरोध (कोई डेटा
-      डाउनलोड नहीं किया जाता) भेजता है ताकि HTTP हेडर और रीडायरेक्ट प्राप्त किए
-      जा सकें।
+    externalAccess: यह टूल लिंक को आपके द्वारा कॉन्फ़िगर किए गए CORS Anywhere इंस्टेंस पर भेजता है, जो HTTP हेडर और रीडायरेक्ट पाने के लिए HEAD HTTP अनुरोध करता है (कोई डेटा डाउनलोड नहीं होता)
   copy:
     text:
       copied-to-the-clipboard: क्लिपबोर्ड पर कॉपी हो गई
@@ -8457,11 +8561,13 @@ tools:
     title: एसवीजी पूर्वावलोकनकर्ता
     description: SVG फ़ाइलों का पूर्वावलोकन करें
     texts:
+      message-no-svg: अभी तक कोई SVG लोड नहीं किया गया है
       title-upload-a-svg-file: एक SVG फ़ाइल अपलोड करें
       title-raw-svg-content: "कच्ची SVG सामग्री:"
       placeholder-paste-raw-svg-content-here: यहां मूल SVG सामग्री पेस्ट करें...
       label-select-background: "पृष्ठभूमि का चयन करें:"
       title-svg-preview: SVG पूर्वावलोकन
+      tag-invalid-svg: यह SVG मान्य नहीं है, इसलिए इसे दिखाया नहीं जा सकता।
       tag-const-svgcontent-ref: const svgContent = ref
   tmux-memo:
     title: Tmux कमांड चीटशीट
@@ -10565,6 +10671,131 @@ tools:
       label-input-key: इनपुट कुंजी
       placeholder-paste-ssh-key-here: यहां SSH कुंजी पेस्ट करें...
       title-output-key: आउटपुट कुंजी
+  password-generator:
+    title: पासवर्ड जनरेटर
+    description: अनुकूलित वर्ण सेट और लंबाई के साथ स्थानीय रूप से सुरक्षित यादृच्छिक
+      पासवर्ड उत्पन्न करें।
+    uppercase: अपरकेस (एबीसी...)
+    lowercase: लोअरकेस (abc...)
+    numbers: संख्याएँ (123...)
+    symbols: प्रतीक (!,
+    length: पासवर्ड की लंबाई
+    count: जनरेट किए जाने वाले पासवर्ड की संख्या
+    excludeSimilar: समान वर्णों को बाहर रखें (Il1O0o)
+    customCharacters: अतिरिक्त वर्ण
+    customCharactersPlaceholder: पासवर्ड वर्णमाला में अपने स्वयं के अक्षर जोड़ें
+    passwordPlaceholder: आपका पासवर्ड...
+    copy: प्रतिलिपि
+    refresh: नए पासवर्ड जनरेट करें
+    copied: पासवर्ड क्लिपबोर्ड पर कॉपी हो गया है
+    linkToPassphraseGenerator: क्या आप यादगार पासवर्ड पसंद करते हैं? पासफ़्रेज़
+      जनरेटर का उपयोग करके देखें।
+  matter-qr-code-decoder:
+    title: मैटर क्यूआर कोड डिकोडर
+    description: "मैटर ऑनबोर्डिंग पेलोड (MT:... क्यूआर कोड टेक्स्ट) को उसके घटकों
+      में डिकोड करें: मैनुअल पेयरिंग कोड, पासकोड, डिस्क्रिमिनेटर, विक्रेता और
+      उत्पाद आईडी, खोज क्षमताएं और वैकल्पिक डेटा।"
+    texts:
+      label-matter-qr-code-payload: मैटर क्यूआर कोड पेलोड
+      placeholder-matter-qr-code-payload: एमटी:...
+      hint-qr-code-decoder: क्या आपके पास केवल क्यूआर कोड की छवि है? इसके टेक्स्ट को
+        पढ़ने के लिए इस लिंक का उपयोग करें।
+      link-qr-code-decoder: क्यूआर कोड डिकोडर
+      title-device: डिवाइस {0}
+      title-optional-data: वैकल्पिक डेटा
+      label-manual-pairing-code: मैन्युअल पेयरिंग कोड
+      label-long-manual-pairing-code: मैन्युअल पेयरिंग कोड (विक्रेता/उत्पाद आईडी के साथ)
+      label-passcode: पासकोड (पिन सेट करें)
+      label-discriminator: discriminator
+      label-short-discriminator: लघु विभेदक
+      label-vendor-id: विक्रेता आईडी
+      label-product-id: उत्पाद आयडी
+      label-commissioning-flow: कमीशनिंग प्रवाह
+      label-discovery-capabilities: खोज क्षमताएँ
+      label-version: संस्करण
+      label-raw-payload: कच्चा पेलोड (हेक्स)
+      test-vendor: परीक्षण विक्रेता
+      none: कोई नहीं
+  look-alike-detector:
+    title: समान दिखने वाला डिटेक्टर
+    description: यह यूनिकोड टेक्स्ट या यूआरएल में मिलते-जुलते अक्षरों का पता लगाता
+      है, जिससे संभावित फ़िशिंग प्रयासों या दिखने में समान अक्षरों की पहचान करने
+      में मदद मिलती है।
+    externalAccess: व्यर्थ
+    texts:
+      label-reference-optional: "संदर्भ (वैकल्पिक):"
+      title-result: परिणाम
+      title-url-analysis: यूआरएल विश्लेषण
+      label-hostname: होस्ट का नाम
+      label-unicode-hostname: यूनिकोड होस्टनाम
+      label-ascii-punycode: एएससीआईआई / पुनीकोड
+      label-internationalized-domain: अंतर्राष्ट्रीयकृत डोमेन
+      label-reference-hostname: संदर्भ होस्टनाम
+      label-exact-hostname-match: होस्टनाम का सटीक मिलान
+      title-detected-issues: पहचानी गई समस्याएं
+      title-suspicious-characters: संदिग्ध पात्र
+      title-unicode-scripts: यूनिकोड लिपियाँ
+      title-look-alike-comparison: समान दिखने की तुलना
+      label-original: मूल
+      label-reference: संदर्भ
+      label-comparable-form: तुलनीय रूप
+      label-reference-form: संदर्भ प्रपत्र
+      label-result: परिणाम
+      tag-url-detector: यूआरएल डिटेक्टर
+      tag-unicode-detector: यूनिकोड डिटेक्टर
+      tag-detect-mixed-unicode-scripts: मिश्रित यूनिकोड लिपियों का पता लगाएं
+      tag-detect-invisible-and-formatting-characters: अदृश्य और फ़ॉर्मेटिंग वर्णों का पता लगाएं
+      tag-detect-visually-confusable-characters: दृष्टिगत रूप से भ्रमित करने वाले अक्षरों का पता लगाएं
+      tag-analyze: विश्लेषण करें
+      tag-load-example: उदाहरण लोड करें
+      tag-reset: रीसेट करें
+      tag-no-issues-detected-by-the-enabled-checks: चालू किए गए चेकों द्वारा कोई समस्या नहीं पाई गई
+      tag-no-recognized-letter-scripts: कोई मान्यता प्राप्त अक्षर लिपियाँ नहीं हैं
+      enter-a-legitimate-domain-or-url-to-compare-against: तुलना करने के लिए एक वैध डोमेन या यूआरएल दर्ज करें।
+      enter-the-expected-text-to-compare-against: तुलना करने के लिए अपेक्षित पाठ दर्ज करें।
+      url-or-domain-to-analyze: "विश्लेषण के लिए यूआरएल या डोमेन:"
+      empty-url: खाली यूआरएल
+      unsupported-or-invalid-url: असमर्थित या अमान्य यूआरएल
+      internationalized-domain: अंतर्राष्ट्रीयकृत डोमेन
+      this-domain-contains-an-idn-label-encoded-using-punycode-internationalized-domains-are-not-inherently-malicious-but-their-characters-should-be-inspected:
+        इस डोमेन में पुनीकोड का उपयोग करके एन्कोड किया गया एक आईडीएन लेबल है।
+        अंतर्राष्ट्रीयकृत डोमेन स्वाभाविक रूप से दुर्भावनापूर्ण नहीं होते हैं,
+        लेकिन उनके वर्णों की जांच की जानी चाहिए।
+      different-hostname: अलग होस्टनाम
+      the-entered-hostname-differs-from-the-reference-hostname: दर्ज किया गया होस्टनाम संदर्भ होस्टनाम से भिन्न है।
+      invalid-url: असामान्य यूआरएल
+      enter-a-valid-http-or-https-url-or-hostname: एक मान्य HTTP या HTTPS URL या होस्टनाम दर्ज करें।
+      multiple-unicode-scripts: एकाधिक यूनिकोड लिपियाँ
+      detected-scripts-scripts-join-mixed-scripts-can-indicate-a-spoofing-attempt-although-legitimate-multilingual-text-may-also-use-them:
+        "पहचानी गई लिपियाँ: {0}. मिश्रित लिपियाँ नकली टेक्स्ट बनाने के प्रयास का
+        संकेत दे सकती हैं, हालाँकि वैध बहुभाषी टेक्स्ट भी इनका उपयोग कर सकता
+        है।"
+      invisiblecharacters-length-invisible-or-formatting-character-s-were-detected: "{0} अदृश्य या फ़ॉर्मेटिंग वर्णों का पता चला।"
+      confusablecharacters-length-potentially-confusing-unicode-character-s-were-detected: "{0} संभावित रूप से भ्रामक यूनिकोड वर्णों का पता चला।"
+      text-to-analyze: "विश्लेषण के लिए पाठ:"
+      text-to-analyze-placeholder: यूनिकोड वर्णों वाला पाठ दर्ज करें
+      invisible-characters-detected: अदृश्य अक्षर पाए गए
+      confusable-unicode-characters: भ्रमित करने वाले यूनिकोड वर्ण
+      potential-impersonation-detected: प्रतिरूपण की संभावना का पता चला
+      the-entered-value-differs-from-the-reference-but-produces-the-same-normalized-look-alike-form:
+        दर्ज किया गया मान संदर्भ मान से भिन्न है, लेकिन इससे समान मानकीकृत दिखने
+        वाला प्रपत्र प्राप्त होता है।
+      high-risk-indicators-detected: उच्च जोखिम के संकेतक पाए गए
+      potentially-suspicious-content: संभावित रूप से संदिग्ध सामग्री
+      no-suspicious-indicators-detected: कोई संदिग्ध संकेत नहीं मिले
+      one-or-more-significant-warning-indicators-were-detected: एक या एक से अधिक महत्वपूर्ण चेतावनी संकेतक पाए गए।
+      some-characteristics-require-additional-verification: कुछ विशेषताओं के लिए अतिरिक्त सत्यापन की आवश्यकता होती है।
+      no-issues-were-found-by-the-enabled-checks-this-does-not-establish-that-the-content-is-safe:
+        चालू किए गए परीक्षणों में कोई समस्या नहीं पाई गई। इसका यह अर्थ नहीं है
+        कि सामग्री सुरक्षित है।
+      position: पद
+      character: चरित्र
+      code-point: कोड बिंदु
+      script: लिखी हुई कहानी
+      similar-to: के समान
+      invisible: अदृश्य
+      yes: हाँ
+      no: नहीं
 collapsibleToolMenu:
   text:
     expanding: विस्तार हो रहा है...

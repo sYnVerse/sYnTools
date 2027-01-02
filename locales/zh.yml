@@ -166,6 +166,11 @@ tools:
     length: 密码长度
     count: 要生成的密码数量
     excludeSimilar: 排除易混淆字符（Il1O0o）
+    minLetters: 最少字母数量
+    minNumbers: 最少数字数量
+    minSymbols: 最少特殊符号数量
+    minimumsExceedLength: 最小数量之和超过了密码长度
+    noPasswordGenerated: 当前设置无法生成密码。请至少启用一种字符类型，或调低最小数量。
     customCharacters: 自定义附加字符
     customCharactersPlaceholder: 添加要加入密码字符集的字符
     passwordPlaceholder: 您的密码...
@@ -1632,6 +1637,91 @@ tools:
       label-language: 语言：
       label-curl-language-equivalent: 等效代码：
       label-warnings: 警告：
+  loan-calculator:
+    title: 贷款还款计算器
+    description: 计算贷款的还款额、利息和完整还款计划，支持额外还款、费用、只还利息期以及公历或伊朗历日期。还可根据还款额反推贷款金额、期限或利率
+    texts:
+      title-loan: 贷款
+      title-more-options: 更多选项
+      title-extra-payments: 额外还款
+      title-summary: 摘要
+      title-schedule: 还款计划
+      label-type: 贷款类型
+      label-unknown: 要计算的值
+      label-amount: 贷款金额
+      label-rate: 年利率
+      label-term: 期限
+      label-duration: 共 {payments} 期（{years} 年 {months} 个月）
+      label-regular-payment: 每期还款额
+      label-first-payment: 首期还款额
+      label-frequency: 还款频率
+      label-currency: 货币
+      label-no-currency: 无
+      label-calendar: 历法
+      label-start-date: 开始日期
+      label-first-payment-date: 首次还款日期
+      label-interest-only-payments: 初期只还利息的期数
+      label-day-count: 计息天数规则
+      label-upfront-fee: 初始费用
+      label-payment-fee: 每期费用
+      label-end-of-month: 在每月最后一天还款
+      label-extra-amount: 金额
+      label-extra-date: 日期
+      label-extra-first-date: 首次日期
+      label-extra-frequency: 频率
+      label-extra-count: 次数
+      label-last-payment-date: 最后还款日期
+      label-total-interest: 利息总额
+      label-total-fees: 费用总额
+      label-total-paid: 还款总额
+      label-remaining-balance: 期末仍欠金额
+      label-effective-rate: 实际年利率（含费用）
+      label-interest-saved: 额外还款节省的利息
+      label-payments-saved: 减少的期数
+      placeholder-first-payment-date: 开始日期后一期
+      placeholder-extra-count: 直到结束
+      option-annuity: 等额本息
+      option-linear: 等额本金
+      option-interest-only: 只还利息
+      option-years: 年
+      option-months: 个月
+      option-once: 一次
+      option-monthly: 每月
+      option-quarterly: 每 3 个月
+      option-half-yearly: 每 6 个月
+      option-yearly: 每年
+      option-gregorian: 公历
+      option-jalali: 贾拉利历（伊朗历）
+      option-30e-360-isda: 每月按 30 天（30E/360 ISDA）
+      option-30e-360: 每月按 30 天，二月按实际天数（30E/360）
+      option-actual-365: 实际天数 / 365
+      option-actual-360: 实际天数 / 360
+      option-actual-actual: 实际天数 / 实际年天数
+      option-shorter-term: 提前结清贷款
+      option-lower-payment: 降低后续还款额
+      option-by-payment: 按期
+      option-by-year: 按年
+      column-date: 日期
+      column-year: 年份
+      column-payment: 还款额
+      column-interest: 利息
+      column-principal: 本金
+      column-extra: 额外还款
+      column-balance: 剩余本金
+      button-add-extra-payment: 添加额外还款
+      button-remove: 移除
+      button-reset: 重置
+      button-download-csv: 下载 CSV
+      message-invalid-date: 此日期无效。请使用类似 2026-12-30 或 1405/10/09 的格式
+      message-first-payment-before-start: 首次还款日期必须晚于贷款开始日期
+      message-extra-before-start: 额外还款日期必须晚于贷款开始日期
+      message-invalid-amount: 贷款金额必须大于 0
+      message-invalid-rate: 利率必须介于 0 到 1000 之间
+      message-invalid-payment: 每期还款额必须大于 0
+      message-invalid-term: 期限对应的还款期数必须介于 1 到 {max} 之间
+      message-invalid-interest-only: 只还利息的期数必须少于总期数
+      message-payment-too-low: 还款额过低，永远无法还清贷款
+      message-no-rate: 这些还款的总和甚至不足贷款金额
   currency-converter:
     title: 货币转换器
     description: 使用 https://github.com/fawazahmed0/exchange-api 转换货币值。
@@ -4759,6 +4849,7 @@ tools:
     texts:
       message-this-date-is-invalid-for-this-format: 此日期在此格式下无效
       placeholder-put-your-date-string-here: 在此输入日期字符串...
+      format-jalali: 贾拉利历
       placeholder-invalid-date: 无效日期...
       button-add-timezone: 添加时区
       placeholder-select-timezone: 选择时区...
@@ -4872,26 +4963,26 @@ tools:
     texts:
       label-file: 文件
       label-content: 内容
-      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: "拖放 PEM、DER、JKS 或 PKCS#12 文件至此"
+      title-drag-and-drop-a-pem-der-jks-or-pkcs-12-file-here: 拖放 PEM、DER、JKS 或 PKCS#12 文件至此
       label-paste-your-certificate-store: 粘贴您的证书/密钥库：
       placeholder-your-certificate-store: 您的证书/密钥库...
       label-passphrase-for-encrypted-certificate-store: 密码短语（用于加密的证书/密钥库）：
       placeholder-passphrase-for-encrypted-certificate-store: 密码短语（用于加密的证书/密钥库）...
       label-key-pem: 密钥（PEM）
       label-certificate-pem: 证书（PEM）
-      title-input: "输入"
-      tag-please-provide-an-input: "请提供输入内容。"
-      status-file-loaded: "文件已加载：{file}"
-      status-content-loaded: "内容已加载"
-      status-file-unreadable: "无法读取 {file}"
-      status-content-unreadable: "无法读取内容"
-      status-unreadable-hint: "请确认文件为 PEM、DER、JKS 或 PKCS#12 格式。如果文件已加密，请输入口令。"
-      status-entries-found: "未找到证书 | 找到 1 个证书 | 找到 {count} 个证书"
-      label-chain: "证书链（1 个证书） | 证书链（{count} 个证书）"
-      label-untitled-certificate: "证书"
-      label-private-key: "私钥"
-      status-keys-found: "1 个私钥 | {count} 个私钥"
-      key-encrypted-hint: "此私钥已加密。请输入其口令以解密，并将其与对应的证书匹配。"
+      title-input: 输入
+      tag-please-provide-an-input: 请提供输入内容。
+      status-file-loaded: 文件已加载：{file}
+      status-content-loaded: 内容已加载
+      status-file-unreadable: 无法读取 {file}
+      status-content-unreadable: 无法读取内容
+      status-unreadable-hint: 请确认文件为 PEM、DER、JKS 或 PKCS#12 格式。如果文件已加密，请输入口令。
+      status-entries-found: 未找到证书 | 找到 1 个证书 | 找到 {count} 个证书
+      label-chain: 证书链（1 个证书） | 证书链（{count} 个证书）
+      label-untitled-certificate: 证书
+      label-private-key: 私钥
+      status-keys-found: 1 个私钥 | {count} 个私钥
+      key-encrypted-hint: 此私钥已加密。请输入其口令以解密，并将其与对应的证书匹配。
     text:
       unable-to-get-private-key: 无法获取私钥。
   sip-auth:
@@ -5851,6 +5942,17 @@ tools:
         failed-to-merge-e-n-nwith-input-input: 合并失败：{0}\n\n输入：{1}
     text:
       regenerate-uids: 重新生成 UID
+  unicode-number-converter:
+    title: Unicode 数字转换器
+    description: 将任何文字体系的数字（波斯文、阿拉伯文、印地文、中文、日文、泰文...）转换为常用的 0-9 数字，其余文本保持不变
+    texts:
+      label-input: 您的文本
+      placeholder-input: 请在此处输入包含数字的文本...
+      label-output: 使用 0-9 数字的文本
+      label-chinese-numerals: 中文和日文数字（三百二十五 转换为 325）
+      note-chinese-numerals: 处理普通文本时请关闭此选项，因为这些字符也会出现在词语中
+      label-separators: 阿拉伯文和波斯文的分隔符与百分号（۱۲٬۳۴۵٫۶۷ 转换为 12,345.67）
+      label-styled-numbers: 上标、下标和带圈数字（x² 转换为 x2，① 转换为 1）
   integer-base-converter:
     texts:
       label-input-number: 输入数字
@@ -7826,6 +7928,14 @@ tools:
       title-recombined-secret: 重组后的秘密
       tag-split-secret: 拆分秘密
       tag-recombine: 重组
+  secret-key-generator:
+    title: 密钥生成器
+    description: 生成随机密钥，用于对会话、令牌或 Webhook 进行签名，并可选择应用所需的长度和编码
+    texts:
+      label-size: 密钥长度
+      label-size-option: "{bits} 位（{bytes} 字节）"
+      label-encoding: 编码
+      button-generate: 生成新密钥
   short-urls-expander:
     title: 短链接展开器
     description: 将短链接展开为完整链接
@@ -7851,8 +7961,7 @@ tools:
       failed: 失败
       no-redirect: 无重定向
       expanded: 已展开
-    externalAccess: 此工具使用 CORS Anywhere 实例（默认为 https://cors.outils-libre.org）发送 HTTP
-      HEAD 请求（不下载数据），以获取 HTTP 标头和重定向信息。
+    externalAccess: 此工具会将链接发送到您配置的 CORS Anywhere 实例，由该实例发出 HEAD HTTP 请求（不下载数据）以获取 HTTP 标头和重定向
   copy:
     text:
       copied-to-the-clipboard: 已复制到剪贴板
@@ -7985,11 +8094,13 @@ tools:
     title: SVG 预览器
     description: 预览 SVG 文件
     texts:
+      message-no-svg: 尚未加载 SVG
       title-upload-a-svg-file: 上传 SVG 文件
       title-raw-svg-content: 原始 SVG 内容：
       placeholder-paste-raw-svg-content-here: 请在此处粘贴原始 SVG 内容……
       label-select-background: 选择背景：
       title-svg-preview: SVG 预览
+      tag-invalid-svg: 此 SVG 无效，因此无法显示。
       tag-const-svgcontent-ref: const svgContent = ref
   tmux-memo:
     title: Tmux 命令速查表
@@ -10052,6 +10163,97 @@ tools:
       label-input-key: 输入键
       placeholder-paste-ssh-key-here: 请在此处粘贴SSH密钥……
       title-output-key: 输出键
+  matter-qr-code-decoder:
+    title: Matter二维码解码器
+    description: 将 Matter 入职有效载荷（MT:... 二维码文本）解码为以下组件：手动配对码、密码、鉴别器、供应商和产品 ID、发现功能和可选数据。
+    texts:
+      label-matter-qr-code-payload: Matter二维码有效载荷
+      placeholder-matter-qr-code-payload: 公吨：...
+      hint-qr-code-decoder: 只有二维码图片？用扫描器读取上面的文字
+      link-qr-code-decoder: 二维码解码器
+      title-device: 设备 {0}
+      title-optional-data: 可选数据
+      label-manual-pairing-code: 手动配对码
+      label-long-manual-pairing-code: 手动配对码（含厂商/产品 ID）
+      label-passcode: 密码（设置PIN码）
+      label-discriminator: 歧视者
+      label-short-discriminator: 短鉴别器
+      label-vendor-id: 供应商 ID
+      label-product-id: 产品 ID
+      label-commissioning-flow: 调试流程
+      label-discovery-capabilities: 发现能力
+      label-version: 版本
+      label-raw-payload: 原始有效载荷（十六进制）
+      test-vendor: 测试供应商
+      none: 没有任何
+  look-alike-detector:
+    title: 相似度检测器
+    description: 检测 Unicode 文本或 URL 中的相似字符，帮助识别潜在的网络钓鱼尝试或视觉上相似的字符。
+    externalAccess: 无效的
+    texts:
+      label-reference-optional: 参考资料（可选）：
+      title-result: 结果
+      title-url-analysis: URL 分析
+      label-hostname: 主机名
+      label-unicode-hostname: Unicode 主机名
+      label-ascii-punycode: ASCII/Punycode
+      label-internationalized-domain: 国际化域名
+      label-reference-hostname: 参考主机名
+      label-exact-hostname-match: 主机名完全匹配
+      title-detected-issues: 检测到的问题
+      title-suspicious-characters: 可疑人物
+      title-unicode-scripts: Unicode 脚本
+      title-look-alike-comparison: 相似度比较
+      label-original: 原来的
+      label-reference: 参考
+      label-comparable-form: 类似形式
+      label-reference-form: 参考表格
+      label-result: 结果
+      tag-url-detector: URL检测器
+      tag-unicode-detector: Unicode检测器
+      tag-detect-mixed-unicode-scripts: 检测混合的Unicode脚本
+      tag-detect-invisible-and-formatting-characters: 检测不可见字符和格式化字符
+      tag-detect-visually-confusable-characters: 检测视觉上容易混淆的字符
+      tag-analyze: 分析
+      tag-load-example: 加载示例
+      tag-reset: 重置
+      tag-no-issues-detected-by-the-enabled-checks: 已启用的检查未检测到任何问题。
+      tag-no-recognized-letter-scripts: 没有可识别的字母脚本
+      enter-a-legitimate-domain-or-url-to-compare-against: 请输入一个合法的域名或网址进行比对。
+      enter-the-expected-text-to-compare-against: 请输入要比较的预期文本。
+      url-or-domain-to-analyze: 要分析的网址或域名：
+      empty-url: 空网址
+      unsupported-or-invalid-url: 不支持或无效的 URL
+      internationalized-domain: 国际化域名
+      this-domain-contains-an-idn-label-encoded-using-punycode-internationalized-domains-are-not-inherently-malicious-but-their-characters-should-be-inspected: 此域名包含一个使用 Punycode 编码的 IDN 标签。国际化域名本身并非恶意，但其字符应进行检查。
+      different-hostname: 不同的主机名
+      the-entered-hostname-differs-from-the-reference-hostname: 输入的主机名与参考主机名不同。
+      invalid-url: 无效的URL
+      enter-a-valid-http-or-https-url-or-hostname: 请输入有效的HTTP或HTTPS网址或主机名。
+      multiple-unicode-scripts: 多种Unicode脚本
+      detected-scripts-scripts-join-mixed-scripts-can-indicate-a-spoofing-attempt-although-legitimate-multilingual-text-may-also-use-them: 检测到的脚本：{0}。混合脚本可能表示欺骗尝试，但合法的多语言文本也可能使用它们。
+      invisiblecharacters-length-invisible-or-formatting-character-s-were-detected: 检测到 {0} 个不可见字符或格式化字符。
+      confusablecharacters-length-potentially-confusing-unicode-character-s-were-detected: 检测到 {0} 个可能造成混淆的 Unicode 字符。
+      text-to-analyze: 待分析文本：
+      text-to-analyze-placeholder: 请输入包含 Unicode 字符的文本
+      invisible-characters-detected: 检测到不可见字符
+      confusable-unicode-characters: 易混淆的Unicode字符
+      potential-impersonation-detected: 检测到潜在的冒名顶替行为
+      the-entered-value-differs-from-the-reference-but-produces-the-same-normalized-look-alike-form: 输入的值与参考值不同，但生成的标准化后的形式相同。
+      high-risk-indicators-detected: 检测到高风险指标
+      potentially-suspicious-content: 可能存在可疑内容
+      no-suspicious-indicators-detected: 未检测到可疑迹象
+      one-or-more-significant-warning-indicators-were-detected: 检测到一项或多项重要预警指标。
+      some-characteristics-require-additional-verification: 某些特征需要进一步验证。
+      no-issues-were-found-by-the-enabled-checks-this-does-not-establish-that-the-content-is-safe: 已启用的检查未发现任何问题。但这并不意味着内容是安全的。
+      position: 位置
+      character: 特点
+      code-point: 代码点
+      script: 脚本
+      similar-to: 类似于
+      invisible: 无形的
+      yes: 是的
+      no: 不
 collapsibleToolMenu:
   text:
     expanding: 正在展开……
